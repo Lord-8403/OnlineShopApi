@@ -1,0 +1,13 @@
+﻿namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Update
+{
+    public class UpdateProductInputDto
+    {
+        public string? Id { get; set; }
+        public string? Name { get; set; }
+        public string? Description { get; set; }
+        public int Price { get; set; }
+        public bool IsPublished { get; set; }
+        public int Entity { get; set; }
+        public string? CategoryId { get; set; }
+    }
+}

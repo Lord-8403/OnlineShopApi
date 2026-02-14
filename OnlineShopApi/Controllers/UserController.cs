@@ -1,0 +1,62 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.UserServices.Commonds.Create;
+using OnlineShopApi.Application.Services.UserServices.Commonds.Update;
+using OnlineShopApi.Application.Services.UserServices.Queries.Read;
+using OnlineShopApi.Common.Security;
+
+namespace OnlineShopApi.Presentation.AdminPanel.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class UserController : ControllerBase
+    {
+        private readonly ICreateUserService _createUserService;
+        private readonly IUpdateUserService _updateUserService;
+        private readonly IDeleteUserService _deleteUserService;
+        private readonly IReadUserService _readUserService;
+        public UserController(ICreateUserService createUserService,
+            IUpdateUserService updateUserService,
+            IDeleteUserService deleteUserService,
+            IReadUserService readUserService)
+        {
+            _createUserService = createUserService;
+            _updateUserService = updateUserService;
+            _deleteUserService = deleteUserService;
+            _readUserService = readUserService;
+        }
+        //[AllowAnonymous] -> ویژگی -> [Authorize] -> را لغو می کند 
+
+        [JwtAuthorize("CreateUser")]
+        [HttpPost("Create")]
+        public IActionResult Create([FromForm] CreateUserInputDto model)
+        {
+            var result = _createUserService.CreateUser(model);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("DeleteUser")]
+        [HttpDelete("id")]
+        public IActionResult Delete(string id)
+        {
+            var result = _deleteUserService.DeleteUser(id);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("UpdateUser")]
+        [HttpPut("Update")]
+        public IActionResult Update([FromForm] UpdateUserInputDto model)
+        {
+            var result = _updateUserService.UpdateUser(model);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("ReadUser")]
+        [HttpGet("ReadAll")]
+        public IActionResult ReadUser([FromQuery] ReadUserInputDto input)
+        {
+            var result = _readUserService.ReadUser(input);
+            return Ok(result);
+        }
+    }
+}

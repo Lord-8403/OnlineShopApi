@@ -1,0 +1,11 @@
+﻿namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
+{
+    public class CreateUserInputDto
+    {
+        public string? Name { get; set; }
+        public string? Password { get; set; }
+        public string? Email { get; set; }
+        public string? Phone { get; set; }
+        public string? Role { get; set; }
+    }
+}

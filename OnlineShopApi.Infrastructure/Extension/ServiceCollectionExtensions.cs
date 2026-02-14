@@ -1,0 +1,70 @@
+﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
+using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.Auth.GetRefreshTokenService;
+using OnlineShopApi.Application.Services.Auth.Login;
+using OnlineShopApi.Application.Services.Auth.LogoutService;
+using OnlineShopApi.Application.Services.CartServices.Commands.AddToCart;
+using OnlineShopApi.Application.Services.CartServices.Commands.ChangeQuantity;
+using OnlineShopApi.Application.Services.CartServices.Commands.Pay;
+using OnlineShopApi.Application.Services.CartServices.Commands.RemoveFromCart;
+using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
+using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
+using OnlineShopApi.Application.Services.PermissionServices.Commands.SetPermission;
+using OnlineShopApi.Application.Services.PermissionServices.Queries.ReadAll;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
+using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
+using OnlineShopApi.Application.Services.RoleServices.Commonds.Create;
+using OnlineShopApi.Application.Services.UserServices.Commonds.Create;
+using OnlineShopApi.Application.Services.UserServices.Commonds.Delete;
+using OnlineShopApi.Application.Services.UserServices.Commonds.Update;
+using OnlineShopApi.Application.Services.UserServices.Queries.Read;
+using OnlineShopApi.Common.DateTimes;
+using OnlineShopApi.Common.Security;
+using OnlineShopApi.Domain.Entities;
+using OnlineShopApi.Persistence.Contexts;
+
+namespace OnlineShopApi.Application.Extensions
+{
+    public static class ServiceCollectionExtensions
+    {
+        public static IServiceCollection AddApplicationServices(this IServiceCollection services)
+        {
+            //AddScoped
+            services.AddScoped<ICreateProductService, CreateProductService>();
+            services.AddScoped<IReadProductService, ReadProductService>();
+            services.AddScoped<ICreateUserService, CreateUserService>();
+            services.AddScoped<IDeleteProductService, DeleteProductService>();
+            services.AddScoped<IUpdateProductService, UpdateProductService>();
+            services.AddScoped<IIsPublishedUpdateProductService, IsPublishedUpdateProductService>();
+            services.AddScoped<IAddToCartService, AddToCartService>();
+            services.AddScoped<IPayService, PayService>();
+            services.AddScoped<ICategoryService, CreateCategoryService>();
+            services.AddScoped<IDeleteUserService, DeleteUserService>();
+            services.AddScoped<IUpdateUserService, UpdateUserService>();
+            services.AddScoped<IUpdateProductEntityService, UpdateProductEntityService>();
+            services.AddScoped<IReadUserCartService, ReadUserCartService>();
+            services.AddScoped<ICreateRoleService, CreateRoleService>();
+            services.AddScoped<IChangeQuantityService, ChangeQuantityService>();
+            services.AddScoped<IRemoveFromCartService, RemoveFromCartService>();
+            services.AddScoped<IReadUserService, ReadUserService>();
+            services.AddScoped<ISetPermissionService, SetPermissionService>();
+            services.AddScoped<IGetRefreshToken, GetRefreshToken>();
+            services.AddScoped<ILoginService, LoginService>();
+            services.AddScoped<ILogoutService, LogoutService>();
+            services.AddScoped<IPasswordHasher, PasswordHasher>();
+            services.AddScoped<IReadPermissionService, ReadPermissionService>();
+            services.AddScoped<IMainContext, MainContext>();
+            
+            //AddSingleton
+            services.AddSingleton<IGregorianDateToPersian, GregorianDateToPersian>();
+            services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
+
+            //Other
+
+            return services;
+        }
+    }
+}

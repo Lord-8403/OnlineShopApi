@@ -1,0 +1,65 @@
+﻿using Microsoft.AspNetCore.Identity;
+using OnlineShop.Common.GenericDtos;
+using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Common.Security;
+using OnlineShopApi.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
+{
+    public class CreateUserService : ICreateUserService
+    {
+        private readonly IMainContext _mainContext;
+        private readonly IPasswordHasher _passwordHasher;
+
+        public CreateUserService(IMainContext mainContext, IPasswordHasher passwordHasher)
+        {
+            _mainContext = mainContext;
+            _passwordHasher = passwordHasher;
+        }
+
+        public GenericResultDto CreateUser(CreateUserInputDto input)
+        {
+            var operationResult = new GenericResultDto();
+            var userExist = _mainContext.Users.SingleOrDefault(s => s.Name == input.Name || s.Email == input.Email);
+            var roleExist = _mainContext.Roles.SingleOrDefault(p => p.RoleName == input.Role);
+
+            if (userExist is not null)
+            {
+                return operationResult.OperationFailed("Name or email already is exist!!");
+            }
+
+            if (roleExist is null)
+            {
+                return operationResult.OperationFailed("چنین نقشی موجود نیست");
+            }
+
+            var hash = _passwordHasher.HashPassword(input.Password);
+
+            var newUser = new User
+            {
+                Name = input.Name,
+                Password = hash,
+                Email = input.Email,
+                Phone = input.Phone,
+                Role = input.Role,
+            };
+
+            var newUserInRole = new UserInRole
+            {
+                UserId = newUser.Id,
+                RoleId = roleExist.Id
+            };
+
+            _mainContext.UserInRoles.Add(newUserInRole);
+            _mainContext.Users.Add(newUser);
+            _mainContext.SaveChanges();
+
+            return operationResult.OperationSuccessful("کاربر اضافه شد.");
+        }
+    }
+}

@@ -2,6 +2,7 @@
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.UserServices.Commonds.Create;
 using OnlineShopApi.Application.Services.UserServices.Commonds.Update;
+using OnlineShopApi.Application.Services.UserServices.Queries.Get;
 using OnlineShopApi.Application.Services.UserServices.Queries.Read;
 using OnlineShopApi.Common.Security;
 
@@ -15,15 +16,18 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IUpdateUserService _updateUserService;
         private readonly IDeleteUserService _deleteUserService;
         private readonly IReadUserService _readUserService;
+        private readonly IGetUserService _getUserService;
         public UserController(ICreateUserService createUserService,
             IUpdateUserService updateUserService,
             IDeleteUserService deleteUserService,
-            IReadUserService readUserService)
+            IReadUserService readUserService,
+            IGetUserService getUserService)
         {
             _createUserService = createUserService;
             _updateUserService = updateUserService;
             _deleteUserService = deleteUserService;
             _readUserService = readUserService;
+            _getUserService = getUserService;
         }
         //[AllowAnonymous] -> ویژگی -> [Authorize] -> را لغو می کند 
 
@@ -56,6 +60,14 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult ReadUser([FromQuery] ReadUserInputDto input)
         {
             var result = _readUserService.ReadUser(input);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("GetUser")]
+        [HttpGet]
+        public IActionResult GetUser([FromForm] GetUserInputDto id)
+        {
+            var result = _getUserService.GetUser(id);
             return Ok(result);
         }
     }

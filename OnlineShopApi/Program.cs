@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using OnlineShopApi.Application.Extensions;
@@ -9,8 +9,9 @@ using OnlineShopApi.Common.DateTimes;
 using OnlineShopApi.Persistence.Contexts;
 using System.Text;
 
-
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddEndpointsApiExplorer();
 
 // Add services to the container.
 

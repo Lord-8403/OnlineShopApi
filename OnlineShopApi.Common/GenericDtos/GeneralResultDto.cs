@@ -61,11 +61,11 @@ namespace OnlineShop.Common.GenericDtos
             return this;
         }
 
-        public GenericResultDto<Type> OperationSuccessful(Type Model, string message = "Ok")
+        public GenericResultDto<Type> OperationSuccessful(Type model, string message = "Ok")
         {
             IsSuccess = true;
             Message = message;
-            this.Model = Model;
+            this.Model = model;
             return this;
         }
     }

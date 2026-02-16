@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.OpenApi.Extensions;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using System;

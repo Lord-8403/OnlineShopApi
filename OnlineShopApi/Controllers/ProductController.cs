@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
+using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
+using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Common.Security;
 
@@ -20,13 +22,19 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IUpdateProductService _updateProductService;
         private readonly ICategoryService _createCategoryService;
         private readonly IUpdateProductEntityService _updateProductEntityService;
+        private readonly IGetProductService _getProductService;
+        private readonly IReadCategoryService _readCategoryService;
+        private readonly IEditCategoryService _editCategoryService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
             IIsPublishedUpdateProductService isPublishedUpdateProductService,
             IUpdateProductService updateProductService,
             ICategoryService createCategoryService,
-            IUpdateProductEntityService updateProductEntityService)
+            IUpdateProductEntityService updateProductEntityService,
+            IGetProductService getProductService,
+            IReadCategoryService readCategoryService,
+            IEditCategoryService editCategoryService)
         {
             _createProductService = createProductService;
             _readProductService = readProductService;
@@ -35,6 +43,9 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _updateProductService = updateProductService;
             _createCategoryService = createCategoryService;
             _updateProductEntityService = updateProductEntityService;
+            _getProductService = getProductService;
+            _readCategoryService = readCategoryService;
+            _editCategoryService = editCategoryService;
         }
 
         [JwtAuthorize("CreateProduct")]
@@ -90,6 +101,28 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult UpdateEntity([FromForm] UpdateProductEntityInputDto model)
         {
             var result = _updateProductEntityService.UpdateEntity(model);
+            return Ok(result);
+        }
+
+        [HttpGet]
+        public IActionResult Get([FromForm] GetProductInputDto id)
+        {
+            var result = _getProductService.GetProduct(id);
+            return Ok(result);
+        }
+
+        [HttpGet("ReadCategories")]
+        public IActionResult ReadCategories()
+        {
+            var result = _readCategoryService.RaedCategories();
+            return Ok(result);
+        }
+
+        [JwtAuthorize("UpdateCategory")]
+        [HttpPut("UpdateCategory")]
+        public IActionResult UpdateCategory(EditCategoryInputDto model)
+        {
+            var result = _editCategoryService.EditCategory(model);
             return Ok(result);
         }
     }

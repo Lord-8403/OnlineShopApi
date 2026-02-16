@@ -124,6 +124,5 @@ namespace OnlineShopApi.Common.DateTimes
                 return OperationResult.OperationFailed();
             }
         }
-
     }
 }

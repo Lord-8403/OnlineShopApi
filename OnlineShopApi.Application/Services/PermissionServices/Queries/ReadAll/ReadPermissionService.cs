@@ -1,5 +1,6 @@
 ﻿using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
+using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,18 +19,13 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Queries.ReadAll
 
         public ReadPermissionOutputDto ReadAll(ReadPermissionInputDto model)
         {
-            var permissions = _mainContext.Permissions.Where(p => !p.IsDeleted).AsQueryable();
+            var permissions = _mainContext.Permissions.AsQueryable();
 
-            if (!string.IsNullOrWhiteSpace(model.Search))
-            {
-                permissions = permissions.Where(i => i.Name!.Contains(model.Search) || i.Id.Contains(model.Search));
-            }
-
-            var result = permissions.Select(p => new ReadPermissionDto
-            {
-                Id = p.Id,
-                Name = p.Name,
-            }).ToList();
+             var result = permissions.Select(p => new ReadPermissionDto
+             {
+                 Id = p.Id,
+                 Name = p.Name,
+             }).ToList();
 
             return new ReadPermissionOutputDto
             {

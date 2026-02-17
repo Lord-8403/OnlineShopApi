@@ -24,8 +24,4 @@
     <ProjectReference Include="..\OnlineShopApi.Domain\OnlineShopApi.Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Services\RoleServices\Queries\" />
-  </ItemGroup>
-
 </Project>

@@ -25,12 +25,12 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
         public GenericResultDto CreateUser(CreateUserInputDto input)
         {
             var operationResult = new GenericResultDto();
-            var userExist = _mainContext.Users.SingleOrDefault(s => s.Name == input.Name || s.Email == input.Email);
+            var userExist = _mainContext.Users.SingleOrDefault(s => s.Email == input.Email);
             var roleExist = _mainContext.Roles.SingleOrDefault(p => p.RoleName == input.Role);
 
             if (userExist is not null)
             {
-                return operationResult.OperationFailed("Name or email already is exist!!");
+                return operationResult.OperationFailed("Email already is exist!!");
             }
 
             if (roleExist is null)

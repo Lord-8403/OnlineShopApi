@@ -32,7 +32,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _removeFromCartService = removeFromCartService;
         }
 
-        [JwtAuthorize("AddToCart")]
+        //[JwtAuthorize("AddToCart")]
         [HttpPost("AddToCart")]
         public IActionResult AddToCart([FromForm] AddToCartInputDto product)
         {
@@ -40,7 +40,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("Pay")]
+        //[JwtAuthorize("Pay")]
         [HttpPost("Pay")]
         public IActionResult Pay([FromForm] PayInputDto product)
         {
@@ -48,7 +48,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("ReadCart")]
+        //[JwtAuthorize("ReadCart")]
         [HttpGet("ReadCart")]
         public IActionResult ReadUserCart()
         {
@@ -57,7 +57,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("ChangeQuantity")]
+        //[JwtAuthorize("ChangeQuantity")]
         [HttpPut("ChangeQuantity")]
         public IActionResult ChangeQuantity([FromForm] ChangeQuantityInputDto model)
         {
@@ -65,7 +65,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("RemoveItem")]
+        //[JwtAuthorize("RemoveItem")]
         [HttpDelete("RemoveItem")]
         public IActionResult RemoveItem([FromForm] RemoveFromCartInputDto input)
         {

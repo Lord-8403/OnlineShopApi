@@ -31,7 +31,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         }
         //[AllowAnonymous] -> ویژگی -> [Authorize] -> را لغو می کند 
 
-        [JwtAuthorize("CreateUser")]
+        //[JwtAuthorize("CreateUser")]
         [HttpPost("Create")]
         public IActionResult Create([FromForm] CreateUserInputDto model)
         {
@@ -39,15 +39,15 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("DeleteUser")]
-        [HttpDelete("id")]
-        public IActionResult Delete(string id)
+        //[JwtAuthorize("DeleteUser")]
+        [HttpDelete]
+        public IActionResult Delete([FromForm] string id)
         {
             var result = _deleteUserService.DeleteUser(id);
             return Ok(result);
         }
 
-        [JwtAuthorize("UpdateUser")]
+        //[JwtAuthorize("UpdateUser")]
         [HttpPut("Update")]
         public IActionResult Update([FromForm] UpdateUserInputDto model)
         {
@@ -55,7 +55,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("ReadUser")]
+        //[JwtAuthorize("ReadUser")]
         [HttpGet("ReadAll")]
         public IActionResult ReadUser([FromQuery] ReadUserInputDto input)
         {
@@ -63,7 +63,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("GetUser")]
+        //[JwtAuthorize("GetUser")]
         [HttpGet]
         public IActionResult GetUser([FromForm] GetUserInputDto id)
         {

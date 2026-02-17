@@ -24,7 +24,7 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Queries.ReadAll
              var result = permissions.Select(p => new ReadPermissionDto
              {
                  Id = p.Id,
-                 Name = p.Name,
+                 Name = p.Name
              }).ToList();
 
             return new ReadPermissionOutputDto

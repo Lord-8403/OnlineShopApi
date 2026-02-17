@@ -27,7 +27,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _removePermissionService = removePermissionService;
         }
 
-        [JwtAuthorize("CreateRole")]
+        //[JwtAuthorize("CreateRole")]
         [HttpPost("CreateRole")]
         public IActionResult CreateRole([FromForm] CreateRoleInputDto model)
         {
@@ -35,7 +35,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("ReadPermissions")]
+        //[JwtAuthorize("ReadPermissions")]
         [HttpGet("ReadPermissions")]
         public IActionResult ReadPermissions([FromForm] ReadPermissionInputDto input)
         {
@@ -43,7 +43,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("SetPermission")]
+        //[JwtAuthorize("SetPermission")]
         [HttpPost("SetPermission")]
         public IActionResult SetPermission([FromForm] SetPermissionInputDto input)
         {
@@ -51,7 +51,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("RemovePermission")]
+        //[JwtAuthorize("RemovePermission")]
         [HttpPost("RemovePermission")]
         public IActionResult Remove([FromForm] RemovePermissionInputDto model)
         {

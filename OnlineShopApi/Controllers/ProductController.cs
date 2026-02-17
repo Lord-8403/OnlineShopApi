@@ -50,7 +50,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("CreateProduct")]
         [HttpPost("Create")]
-        public IActionResult Create([FromForm] CreateProductInputDto model)
+        public IActionResult Create([FromBody] CreateProductInputDto model)
         {
             var result = _createProductService.CreateProduct(model);
             return Ok(result);
@@ -66,7 +66,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("DeleteProduct")]
         [HttpDelete("Delete")]
-        public IActionResult Delete([FromBody] DeleteProductInputDto ProductId)
+        public IActionResult Delete([FromQuery] DeleteProductInputDto ProductId)
         {
             var result = _deleteProductService.DeleteProduct(ProductId);
             return Ok(result);
@@ -74,7 +74,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("UpdateProduct")]
         [HttpPut("UpdateIsPublished")]
-        public IActionResult UpdateIsPublished([FromForm] IsPublishedUpdateProductInputDto input)
+        public IActionResult UpdateIsPublished([FromBody] IsPublishedUpdateProductInputDto input)
         {
             var result = _isPublishedUpdateProductService.UpdateIsPublished(input);
             return Ok(result);
@@ -82,7 +82,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("UpdateProduct")]
         [HttpPut("Update")]
-        public IActionResult Update([FromForm] UpdateProductInputDto model)
+        public IActionResult Update([FromBody] UpdateProductInputDto model)
         {
             var result = _updateProductService.UpdateProduct(model);
             return Ok(result);
@@ -90,7 +90,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("CreateCategory")]
         [HttpPost("CreateCategory")]
-        public IActionResult CreateCategory([FromForm] CreateCategoryInputDto input)
+        public IActionResult CreateCategory([FromBody] CreateCategoryInputDto input)
         {
             var result = _createCategoryService.CreateCategory(input);
             return Ok(result);
@@ -98,14 +98,14 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("UpdateProduct")]
         [HttpPut("UpdateEntity")]
-        public IActionResult UpdateEntity([FromForm] UpdateProductEntityInputDto model)
+        public IActionResult UpdateEntity([FromBody] UpdateProductEntityInputDto model)
         {
             var result = _updateProductEntityService.UpdateEntity(model);
             return Ok(result);
         }
 
         [HttpGet]
-        public IActionResult Get([FromForm] GetProductInputDto id)
+        public IActionResult Get([FromQuery] GetProductInputDto id)
         {
             var result = _getProductService.GetProduct(id);
             return Ok(result);
@@ -120,7 +120,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("UpdateCategory")]
         [HttpPut("UpdateCategory")]
-        public IActionResult UpdateCategory(EditCategoryInputDto model)
+        public IActionResult UpdateCategory([FromQuery] EditCategoryInputDto model)
         {
             var result = _editCategoryService.EditCategory(model);
             return Ok(result);

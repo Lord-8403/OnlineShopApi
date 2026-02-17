@@ -21,6 +21,7 @@ using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Application.Services.RoleServices.Commonds.Create;
+using OnlineShopApi.Application.Services.RoleServices.Queries.Roles;
 using OnlineShopApi.Application.Services.UserServices.Commonds.Create;
 using OnlineShopApi.Application.Services.UserServices.Commonds.Delete;
 using OnlineShopApi.Application.Services.UserServices.Commonds.Update;
@@ -66,6 +67,7 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IReadCategoryService, ReadCategoryService>();
             services.AddScoped<IGetUserService, GetUserService>();
             services.AddScoped<IRemovePermissionService, RemovePermissionService>();
+            services.AddScoped<IReadRolesService, ReadRolesService>();
             services.AddScoped<IMainContext, MainContext>();
             
             //AddSingleton

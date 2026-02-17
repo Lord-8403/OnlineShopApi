@@ -16,20 +16,23 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly ISetPermissionService _setPermissionService;
         private readonly IReadPermissionService _readPermissionService;
         private readonly IRemovePermissionService _removePermissionService;
+        private readonly IReadRolesService _readRolesService;
         public RoleController(ICreateRoleService createRoleService,
             ISetPermissionService setPermissionService,
             IReadPermissionService readPermissionService,
-            IRemovePermissionService removePermissionService)
+            IRemovePermissionService removePermissionService,
+            IReadRolesService readRolesService)
         {
             _createRoleService = createRoleService;
             _setPermissionService = setPermissionService;
             _readPermissionService = readPermissionService;
             _removePermissionService = removePermissionService;
+            _readRolesService = readRolesService;
         }
 
         //[JwtAuthorize("CreateRole")]
         [HttpPost("CreateRole")]
-        public IActionResult CreateRole([FromForm] CreateRoleInputDto model)
+        public IActionResult CreateRole([FromBody] CreateRoleInputDto model)
         {
             var result = _createRoleService.CreateRole(model);
             return Ok(result);
@@ -37,7 +40,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("ReadPermissions")]
         [HttpGet("ReadPermissions")]
-        public IActionResult ReadPermissions([FromForm] ReadPermissionInputDto input)
+        public IActionResult ReadPermissions([FromQuery] ReadPermissionInputDto input)
         {
             var result = _readPermissionService.ReadAll(input);
             return Ok(result);
@@ -45,7 +48,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("SetPermission")]
         [HttpPost("SetPermission")]
-        public IActionResult SetPermission([FromForm] SetPermissionInputDto input)
+        public IActionResult SetPermission([FromBody] SetPermissionInputDto input)
         {
             var result = _setPermissionService.Set(input);
             return Ok(result);
@@ -53,9 +56,17 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("RemovePermission")]
         [HttpPost("RemovePermission")]
-        public IActionResult Remove([FromForm] RemovePermissionInputDto model)
+        public IActionResult Remove([FromBody] RemovePermissionInputDto model)
         {
             var result = _removePermissionService.Remove(model);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("ReadRole")]
+        [HttpGet]
+        public IActionResult ReadRole()
+        {
+            var result = _readRolesService.ReadRoles();
             return Ok(result);
         }
     }

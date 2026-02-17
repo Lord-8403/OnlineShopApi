@@ -20,6 +20,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
         public GenericResultDto UpdateUser(UpdateUserInputDto model)
         {
             var operationResult = new GenericResultDto();
+
             var user = _mainContext.Users.SingleOrDefault(u => u.Id.Equals(model.UserId));
 
             if (user is null)
@@ -27,14 +28,8 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
                 return operationResult.OperationFailed("کاربر پیدا نشد");
             }
 
-            var currentNameUser = _mainContext.Users.SingleOrDefault(cu => cu.Id != model.UserId && cu.Name == model.Name);
             var currentEmailUser = _mainContext.Users.SingleOrDefault(cu => cu.Id != model.UserId && cu.Email == model.Email);
             var currentPhoneUser = _mainContext.Users.SingleOrDefault(cu => cu.Id != model.UserId && cu.Phone == model.Phone);
-
-            if (currentNameUser is not null)
-            {
-                operationResult.OperationFailed("این نام قبلا استفاده شده");
-            }
 
             if(currentEmailUser is not null)
             {
@@ -47,7 +42,6 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
             }
 
             user.Name = model.Name;
-            user.Password = model.Password;
             user.Email = model.Email;
             user.Phone = model.Phone;
             user.Role = model.Role;

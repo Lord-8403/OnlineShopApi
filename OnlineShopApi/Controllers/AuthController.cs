@@ -22,14 +22,14 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         }
 
         [HttpPost("GetRefreshToken")]
-        public IActionResult GetRefreshToken(string accessToken)
+        public IActionResult GetRefreshToken([FromBody] string accessToken)
         {
             var result = _getRefreshToken.GetRefresh(accessToken);
             return Ok(result);
         }
 
         [HttpPost("Login")]
-        public IActionResult Login([FromForm] LoginInputDto input)
+        public IActionResult Login([FromBody] LoginInputDto input)
         {
             var result = _loginService.Login(input);
             return Ok(result);

@@ -127,9 +127,9 @@ namespace OnlineShopApi.Common.Security
             {
                 context.Result = new JsonResult("Invalid token signature");
             }
-            catch (Exception)
+            catch (Exception ex)
             {
-                context.Result = new JsonResult("Invalid access token");
+                context.Result = new JsonResult("Invalid access token" + ex.Message);
             }
         }
     }

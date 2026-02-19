@@ -4,6 +4,7 @@ using OnlineShopApi.Application.Services.CartServices.Commands.AddToCart;
 using OnlineShopApi.Application.Services.CartServices.Commands.ChangeQuantity;
 using OnlineShopApi.Application.Services.CartServices.Commands.Pay;
 using OnlineShopApi.Application.Services.CartServices.Commands.RemoveFromCart;
+using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
 using OnlineShopApi.Common.Security;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
@@ -50,10 +51,9 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         //[JwtAuthorize("ReadCart")]
         [HttpGet("ReadCart")]
-        public IActionResult ReadUserCart()
+        public IActionResult ReadUserCart([FromQuery] ReadUserCartInputDto id)
         {
-            var userId = HttpContext.Items["UserId"]?.ToString();
-            var result = _readUserCartService.ReadUserCart(userId!);
+            var result = _readUserCartService.ReadUserCart(id);
             return Ok(result);
         }
 

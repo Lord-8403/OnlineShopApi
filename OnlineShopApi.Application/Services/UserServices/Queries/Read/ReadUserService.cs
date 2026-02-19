@@ -26,9 +26,14 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
         {
             var users = _mainContext.Users.Where(s => !s.IsDeleted);
 
-            if (!string.IsNullOrEmpty(model.SearchText))
+            if (!string.IsNullOrEmpty(model.SearchName))
             {
-                users = users.Where(s => s.Name.Contains(model.SearchText) || s.Email.Contains(model.SearchText)).AsQueryable();
+                users = users.Where(s => s.Name.Contains(model.SearchName) || s.Email.Contains(model.SearchName)).AsQueryable();
+            }
+
+            if (!string.IsNullOrEmpty(model.SearchRole))
+            {
+                users = users.Where(s => s.Role.Contains(model.SearchRole)).AsQueryable();
             }
 
             var FromDateTime = model.FromDateTime.ToGregorainDateTime();

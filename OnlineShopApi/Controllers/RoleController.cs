@@ -38,7 +38,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("ReadPermissions")]
+        [JwtAuthorize("ReadPermissions")]
         [HttpGet("ReadPermissions")]
         public IActionResult ReadPermissions([FromQuery] ReadPermissionInputDto input)
         {

@@ -28,6 +28,16 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 products = products.Where(i => i.Name!.Contains(model.SearchText) || i.Description!.Contains(model.SearchText));
             }
 
+            if (model.FromPrice.HasValue)
+            {
+                products = products.Where(p => p.Price >= model.FromPrice);
+            }
+
+            if (model.ToPrice.HasValue)
+            {
+                products = products.Where(p => p.Price <= model.ToPrice);
+            }
+
             var FromDateTime = model.FromDateTime.ToGregorainDateTime();
             if (FromDateTime.IsSuccess)
             {
@@ -58,7 +68,10 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
 
             return new ReadProductOutputDto
             {
-                Products = Result
+                Products = Result,
+                RowsCount = RowsCount,
+                PageStartRow = PageStartRow,
+                Filter = model
             };
         }
     }

@@ -9,6 +9,6 @@ namespace OnlineShopApi.Application.Interfaces
 {
     public interface IReadUserCartService
     {
-        ReadUserCartOutputDto ReadUserCart(string userId);
+        ReadUserCartOutputDto ReadUserCart(ReadUserCartInputDto id);
     }
 }

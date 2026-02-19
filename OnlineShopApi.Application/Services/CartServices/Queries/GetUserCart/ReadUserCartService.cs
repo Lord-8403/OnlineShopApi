@@ -17,9 +17,9 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart
             _mainContext = mainContext;
         }
 
-        public ReadUserCartOutputDto ReadUserCart(string userId)
+        public ReadUserCartOutputDto ReadUserCart(ReadUserCartInputDto id)
         {
-            var userExist = _mainContext.Users.SingleOrDefault(s => s.Id == userId && !s.IsDeleted);
+            var userExist = _mainContext.Users.SingleOrDefault(s => s.Id == id.UserId && !s.IsDeleted);
 
             if (userExist is null)
             {
@@ -30,7 +30,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart
                 };
             }
 
-            var cartExist = _mainContext.Carts.SingleOrDefault(s => s.UserId == userId && !s.IsDeleted);
+            var cartExist = _mainContext.Carts.SingleOrDefault(s => s.UserId == id.UserId && !s.IsDeleted);
 
             if (cartExist is null)
             {

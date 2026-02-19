@@ -29,11 +29,10 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _readUserService = readUserService;
             _getUserService = getUserService;
         }
-        //[AllowAnonymous] -> ویژگی -> [Authorize] -> را لغو می کند 
 
         //[JwtAuthorize("CreateUser")]
         [HttpPost("Create")]
-        public IActionResult Create([FromBody] CreateUserInputDto model)
+        public IActionResult Create([FromForm] CreateUserInputDto model)
         {
             var result = _createUserService.CreateUser(model);
             return Ok(result);

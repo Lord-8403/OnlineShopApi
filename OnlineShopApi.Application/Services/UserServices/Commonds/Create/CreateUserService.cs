@@ -46,7 +46,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
                 Password = hash,
                 Email = input.Email,
                 Phone = input.Phone,
-                Role = input.Role,
+                Role = roleExist.RoleName,
             };
 
             var newUserInRole = new UserInRole

@@ -26,7 +26,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
         {
             var operationResult = new GenericResultDto();
             var userExist = _mainContext.Users.SingleOrDefault(s => s.Email == input.Email);
-            var roleExist = _mainContext.Roles.SingleOrDefault(p => p.RoleName == input.Role);
+            var roleExist = _mainContext.Roles.SingleOrDefault(p => p.Id == input.Role);
 
             if (userExist is not null)
             {

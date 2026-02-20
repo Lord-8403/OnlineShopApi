@@ -36,24 +36,27 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
                 users = users.Where(s => s.Role.Contains(model.SearchRole)).AsQueryable();
             }
 
-            var FromDateTime = model.FromDateTime.ToGregorainDateTime();
+            var FromDateTime = model.FromDateTime.ToGregorianDateTime();
 
             if (FromDateTime.IsSuccess)
             {
                 users = users.Where(v => v.CreationTime > FromDateTime.Model);
             }
 
-            var ToDateTime = model.ToDateTime.ToGregorainDateTime();
+            var ToDateTime = model.ToDateTime.ToGregorianDateTime();
 
             if (ToDateTime.IsSuccess)
             {
                 users = users.Where(v => v.CreationTime < ToDateTime.Model);
             }
 
-            users = users.ToPaged(model.PageNumber, model.PageSize, out int RowsCount, out int PageStartRow);
+            var userList = users.ToList();
+
             users = users.OrderByDescending(p => p.CreationTime);
 
-            var result = users.Select(u => new ReadUserDto
+            users = users.ToPaged(model.PageNumber, model.PageSize, out int RowsCount, out int PageStartRow);
+
+            var result = userList.Select(u => new ReadUserDto
             {
                 Id = u.Id,
                 Name = u.Name,

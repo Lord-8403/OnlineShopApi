@@ -124,5 +124,51 @@ namespace OnlineShopApi.Common.DateTimes
                 return OperationResult.OperationFailed();
             }
         }
+
+        public static GenericResultDto<DateTime> ToGregorianDateTime(this string? input)
+        {
+            var result = new GenericResultDto<DateTime>();
+
+            try
+            {
+                if (string.IsNullOrWhiteSpace(input))
+                    return result.OperationFailed("Input is empty");
+
+                var parts = input.ToSplitedString();
+
+                if (parts.Count < 3)
+                    return result.OperationFailed("Invalid date format");
+
+                foreach (var p in parts)
+                    if (!p.All(char.IsDigit))
+                        return result.OperationFailed("Invalid numeric format");
+
+                int year = int.Parse(parts[0]);
+                int month = int.Parse(parts[1]);
+                int day = int.Parse(parts[2]);
+
+                int hour = parts.Count > 3 ? int.Parse(parts[3]) : 0;
+                int min = parts.Count > 4 ? int.Parse(parts[4]) : 0;
+                int sec = parts.Count > 5 ? int.Parse(parts[5]) : 0;
+
+                DateTime date;
+
+                if (year > 1500) 
+                {
+                    date = new DateTime(year, month, day, hour, min, sec);
+                }
+                else 
+                {
+                    var pc = new PersianCalendar();
+                    date = new DateTime(year, month, day, hour, min, sec, pc);
+                }
+
+                return result.OperationSuccessful(date);
+            }
+            catch (Exception ex)
+            {
+                return result.OperationFailed("Conversion failed: " + ex.Message);
+            }
+        }
     }
 }

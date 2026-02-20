@@ -38,33 +38,35 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 products = products.Where(p => p.Price <= model.ToPrice);
             }
 
-            var FromDateTime = model.FromDateTime.ToGregorainDateTime();
+            var FromDateTime = model.FromDateTime.ToGregorianDateTime();
             if (FromDateTime.IsSuccess)
             {
                 products = products.Where(v => v.CreationTime > FromDateTime.Model);
             }
 
-            var ToDateTime = model.ToDateTime.ToGregorainDateTime();
+            var ToDateTime = model.ToDateTime.ToGregorianDateTime();
             if (ToDateTime.IsSuccess)
             {
                 products = products.Where(v => v.CreationTime < ToDateTime.Model);
             }
 
-            products = products.ToPaged(model.PageNumber, model.PageSize, out int RowsCount, out int PageStartRow);
+            var productList = products.ToList();
+
             products = products.OrderByDescending(p => p.CreationTime);
 
-            var Result = products
-                .Select(p => new ReadProductDto
-                {
-                    Id = p.Id,
-                    Name = p.Name,
-                    IsPublished = p.IsPublished,
-                    Price = p.Price,
-                    Description = p.Description,
-                    Entity = p.Entity,
-                    CreationTime = _gregorianDateToPersian.ToPersianDateTime(p.CreationTime),
-                    CategoryName = p.CategoryName
-                }).ToList();
+            products = products.ToPaged(model.PageNumber, model.PageSize, out int RowsCount, out int PageStartRow);
+
+            var Result = productList.Select(p => new ReadProductDto
+            {
+                Id = p.Id,
+                Name = p.Name,
+                IsPublished = p.IsPublished,
+                Price = p.Price,
+                Description = p.Description,
+                Entity = p.Entity,
+                CreationTime = _gregorianDateToPersian.ToPersianDateTime(p.CreationTime),
+                CategoryName = p.CategoryName
+            }).ToList();
 
             return new ReadProductOutputDto
             {

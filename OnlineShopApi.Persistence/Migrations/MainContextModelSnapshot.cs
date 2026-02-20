@@ -200,6 +200,9 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<DateTime>("DeletionTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Enum")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -207,9 +210,6 @@ namespace OnlineShopApi.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ShortCut")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");

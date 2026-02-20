@@ -22,6 +22,13 @@ namespace OnlineShopApi.Application.Services.RoleServices.Queries.Roles
 
             var roles = _mainContext.Roles.ToList();
 
+            var roleIds = roles.Select(r => r.Id).ToList();
+
+            var rolePermissions = _mainContext.RoleInPermissions
+                .Where(rp => roleIds.Contains(rp.RoleId))
+                .Select(s => s.PermissionId)
+                .ToList();
+
             if (!roles.Any())
             {
                 return result.OperationFailed("Role not found!!!!");
@@ -30,7 +37,8 @@ namespace OnlineShopApi.Application.Services.RoleServices.Queries.Roles
             var rolesDto = roles.Select(r => new ReadRolesDto
             {
                 RoleId = r.Id,
-                Name = r.RoleName
+                Name = r.RoleName,
+                PermissionId = rolePermissions
             }).ToList();
 
             return result.OperationSuccessful(rolesDto);
@@ -40,6 +48,7 @@ namespace OnlineShopApi.Application.Services.RoleServices.Queries.Roles
     public class ReadRolesDto
     {
         public string? RoleId { get; set; }
-        public string? Name { get; set; }  
+        public string? Name { get; set; }
+        public List<string>? PermissionId { get; set; }
     }
 }

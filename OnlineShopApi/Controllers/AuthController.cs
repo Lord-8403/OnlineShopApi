@@ -29,7 +29,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         }
 
         [HttpPost("Login")]
-        public IActionResult Login([FromForm] LoginInputDto input)
+        public IActionResult Login([FromBody] LoginInputDto input)
         {
             var result = _loginService.Login(input);
             return Ok(result);

@@ -48,7 +48,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _editCategoryService = editCategoryService;
         }
 
-        //[JwtAuthorize("CreateProduct")]
+        [JwtAuthorize("CreateProduct")]
         [HttpPost("Create")]
         public IActionResult Create([FromBody] CreateProductInputDto model)
         {
@@ -56,7 +56,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("ReadProduct")]
+        [JwtAuthorize("ReadProduct")]
         [HttpGet("ReadAll")]
         public IActionResult ReadAll([FromQuery] ReadProductInputDto model)
         {
@@ -64,7 +64,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(users);
         }
 
-        //[JwtAuthorize("DeleteProduct")]
+        [JwtAuthorize("DeleteProduct")]
         [HttpDelete("Delete")]
         public IActionResult Delete([FromQuery] DeleteProductInputDto ProductId)
         {
@@ -72,7 +72,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("UpdateProduct")]
+        [JwtAuthorize("UpdateProduct")]
         [HttpPut("UpdateIsPublished")]
         public IActionResult UpdateIsPublished([FromBody] IsPublishedUpdateProductInputDto input)
         {
@@ -80,7 +80,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("UpdateProduct")]
+        [JwtAuthorize("UpdateProduct")]
         [HttpPut("Update")]
         public IActionResult Update([FromBody] UpdateProductInputDto model)
         {
@@ -88,7 +88,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("CreateCategory")]
+        [JwtAuthorize("CreateCategory")]
         [HttpPost("CreateCategory")]
         public IActionResult CreateCategory([FromBody] CreateCategoryInputDto input)
         {
@@ -96,7 +96,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("UpdateProduct")]
+        [JwtAuthorize("UpdateProduct")]
         [HttpPut("UpdateEntity")]
         public IActionResult UpdateEntity([FromBody] UpdateProductEntityInputDto model)
         {
@@ -118,7 +118,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("UpdateCategory")]
+        [JwtAuthorize("UpdateCategory")]
         [HttpPut("UpdateCategory")]
         public IActionResult UpdateCategory([FromQuery] EditCategoryInputDto model)
         {

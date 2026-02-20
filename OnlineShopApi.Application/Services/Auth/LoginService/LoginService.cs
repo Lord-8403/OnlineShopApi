@@ -29,21 +29,21 @@ namespace OnlineShopApi.Application.Services.Auth.Login
 
             if (user == null)
             {
-                return operationResult.OperationFailed("erfan", "User not found");
+                return operationResult.OperationFailed("نام کاربری پیدا نشد");
             }
 
             var IsPasswordValid = _passwordHasher.VerifyPassword(model.Password, user.Password);
 
             if (!IsPasswordValid)
             {
-                return operationResult.OperationFailed("erfan", "Wrong password");
+                return operationResult.OperationFailed("رمز عبور اشتباه");
             }
 
             var roleId = _mainContext.UserInRoles.Where(x => x.UserId == user.Id).Select(x => x.RoleId).Single();
 
             var permissionIds = _mainContext.RoleInPermissions.Where(x => x.RoleId == roleId).Select(x => x.PermissionId).ToList();
 
-            var permissions = _mainContext.Permissions.Where(p => permissionIds.Contains(p.Id)).Select(p => p.Name).ToList();
+            var permissions = _mainContext.Permissions.Where(p => permissionIds.Contains(p.Id)).Select(p => p.Id).ToList();
 
             var refreshToken = _jwtTokenGenerator.GenerateRefreshToken();
 

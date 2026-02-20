@@ -5,6 +5,7 @@ using OnlineShopApi.Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.ConstrainedExecution;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -13,14 +14,16 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.SetPerm
     public class SetPermissionService : ISetPermissionService
     {
         private readonly IMainContext _mainContext;
-        public SetPermissionService(IMainContext mainContext)
+        private readonly IJwtTokenGenerator _jwtTokenGenerator;
+        public SetPermissionService(IMainContext mainContext, IJwtTokenGenerator jwtTokenGenerator)
         {
             _mainContext = mainContext;
+            _jwtTokenGenerator = jwtTokenGenerator;
         }
 
-        public GenericResultDto Set(SetPermissionInputDto ids)
+        public AuthenticationResultDto Set(SetPermissionInputDto ids)
         {
-            var operationResult = new GenericResultDto();
+            var operationResult = new AuthenticationResultDto();
             
             var role = _mainContext.Roles.SingleOrDefault(s => s.Id == ids.RoleId && !s.IsDeleted);
 

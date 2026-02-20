@@ -10,6 +10,6 @@ namespace OnlineShopApi.Application.Interfaces
 {
     public interface ISetPermissionService
     {
-        public GenericResultDto Set(SetPermissionInputDto ids);
+        public AuthenticationResultDto Set(SetPermissionInputDto ids);
     }
 }

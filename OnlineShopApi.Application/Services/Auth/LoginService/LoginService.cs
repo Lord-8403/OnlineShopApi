@@ -2,6 +2,7 @@
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.Security;
+using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,7 +16,9 @@ namespace OnlineShopApi.Application.Services.Auth.Login
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
         private readonly IPasswordHasher _passwordHasher;
 
-        public LoginService(IMainContext mainContext, IJwtTokenGenerator jwtTokenGenerator, IPasswordHasher passwordHasher)
+        public LoginService(IMainContext mainContext,
+            IJwtTokenGenerator jwtTokenGenerator,
+            IPasswordHasher passwordHasher)
         {
             _mainContext = mainContext;
             _jwtTokenGenerator = jwtTokenGenerator;
@@ -37,6 +40,7 @@ namespace OnlineShopApi.Application.Services.Auth.Login
                     IsSuccess = false,
                     Message = "نام کاربری پیدا نشد",
                     AccessToken = null,
+                    UserId = null
                 };
             }
 
@@ -51,6 +55,7 @@ namespace OnlineShopApi.Application.Services.Auth.Login
                     IsSuccess = false,
                     Message = "رمز عبور اشتباه",
                     AccessToken = null,
+                    UserId = null
                 };
             }
 
@@ -58,7 +63,9 @@ namespace OnlineShopApi.Application.Services.Auth.Login
 
             var permissionIds = _mainContext.RoleInPermissions.Where(x => x.RoleId == roleId).Select(x => x.PermissionId).ToList();
 
-            var permissions = _mainContext.Permissions.Where(p => permissionIds.Contains(p.Id)).Select(p => p.Id).ToList();
+            //var permissions = _mainContext.Permissions.Where(p => permissionIds.Contains(p.Id)).Select(p => p.Id).ToList();
+
+            var permissions = permissionIds.Where(p => Enum.IsDefined(typeof(PermissionsEnum), p)).AsQueryable().ToList();
 
             var refreshToken = _jwtTokenGenerator.GenerateRefreshToken();
 
@@ -72,9 +79,10 @@ namespace OnlineShopApi.Application.Services.Auth.Login
 
             return new LoginOutputDto
             {
-                IsSuccess = false,
+                IsSuccess = true,
                 Message = $"Welcome {user.Name}",
                 AccessToken = accessToken,
+                UserId = user.Id
             };
         }
     }
@@ -85,5 +93,6 @@ public class LoginOutputDto
     public string? AccessToken { get; set; }
     public string? Message { get; set; }
     public bool IsSuccess { get; set; }
+    public string? UserId { get; set; }
 }
 

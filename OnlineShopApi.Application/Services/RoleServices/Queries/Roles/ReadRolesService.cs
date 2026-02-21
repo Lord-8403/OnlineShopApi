@@ -49,6 +49,6 @@ namespace OnlineShopApi.Application.Services.RoleServices.Queries.Roles
     {
         public string? RoleId { get; set; }
         public string? Name { get; set; }
-        public List<string>? PermissionId { get; set; }
+        public List<int?> PermissionId { get; set; }
     }
 }

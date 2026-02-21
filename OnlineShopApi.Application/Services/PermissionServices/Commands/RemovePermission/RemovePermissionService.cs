@@ -1,4 +1,5 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.AspNetCore.Authentication;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Enums;
 using System;
@@ -28,7 +29,10 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.RemoveP
                 return operationResult.OperationFailed("چنین نقشی وجود ندارد");
             }
 
-            var permissions = _mainContext.Permissions.Where(p => ids.PermissionsId.Contains(p.Id)).ToList();
+            //var permissions = _mainContext.Permissions.Where(p => ids.PermissionsId.Contains(p.Id)).ToList();
+            var permissions = ids.PermissionsId.Where(p => Enum.IsDefined(typeof(PermissionsEnum), p)).ToList();
+
+            var permissions2 = Enum.GetValues(typeof(PermissionsEnum));
 
             if (!permissions.Any())
             {
@@ -36,7 +40,7 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.RemoveP
             }
 
             var rolePermissions = _mainContext.RoleInPermissions
-                .Where(x => x.RoleId == role.Id && ids.PermissionsId.Contains(x.PermissionId))
+                .Where(x => x.RoleId == role.Id && ids.PermissionsId.Contains((int)x.PermissionId))
                 .ToList();
 
             _mainContext.RoleInPermissions.RemoveRange(rolePermissions);
@@ -49,6 +53,6 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.RemoveP
     public class RemovePermissionInputDto
     {
         public string? RoleId { get; set; }
-        public List<string>? PermissionsId { get; set; }
+        public List<int>? PermissionsId { get; set; }
     }
 }

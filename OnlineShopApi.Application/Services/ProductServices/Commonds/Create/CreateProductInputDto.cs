@@ -15,7 +15,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Create
         public int Price { get; set; }
         public bool IsPublished { get; set; }
         public int Entity { get; set; }
-        public IFormFile? Image { get; set; }
+        //public IFormFile? Image { get; set; }
         public string? CategoryId { get; set; }
     }
 }

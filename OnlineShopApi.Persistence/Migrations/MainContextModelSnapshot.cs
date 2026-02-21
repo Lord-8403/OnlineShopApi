@@ -304,8 +304,8 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<string>("PermissionId")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("PermissionId")
+                        .HasColumnType("int");
 
                     b.Property<string>("RoleId")
                         .HasColumnType("nvarchar(max)");

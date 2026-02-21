@@ -33,7 +33,8 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
 
             if (!string.IsNullOrEmpty(model.SearchRole))
             {
-                users = users.Where(s => s.Role.Contains(model.SearchRole)).AsQueryable();
+                var role = _mainContext.Roles.SingleOrDefault(r => r.Id == model.SearchRole);
+                users = users.Where(s => s.Role == role.RoleName).AsQueryable();
             }
 
             var FromDateTime = model.FromDateTime.ToGregorianDateTime();

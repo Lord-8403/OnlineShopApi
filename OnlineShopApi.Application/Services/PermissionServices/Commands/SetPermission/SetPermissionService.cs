@@ -2,6 +2,7 @@
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
+using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,28 +25,28 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.SetPerm
         public AuthenticationResultDto Set(SetPermissionInputDto ids)
         {
             var operationResult = new AuthenticationResultDto();
-            
-            var role = _mainContext.Roles.SingleOrDefault(s => s.Id == ids.RoleId && !s.IsDeleted);
+
+            var role = _mainContext.Roles
+                .SingleOrDefault(s => s.Id == ids.RoleId && !s.IsDeleted);
 
             if (role is null)
-            {
                 return operationResult.OperationFailed("چنین نقشی وجود ندارد");
-            }
 
-            var permissions = _mainContext.Permissions.Where(p => !p.IsDeleted && ids.PermissionsId.Contains(p.Id)).ToList();
+            var validPermissions = ids.PermissionsId
+                .Where(p => Enum.IsDefined(typeof(PermissionsEnum), p))
+                .ToList();
 
-            if (!permissions.Any())
-            {
-                return operationResult.OperationFailed("مجوزی پیدا نشد");
-            }
+            var existPermissionIds = _mainContext.RoleInPermissions
+                .Where(x => x.RoleId == ids.RoleId)
+                .Select(i => i.PermissionId) 
+                .ToList();
 
-            var existPermissionIds = _mainContext.RoleInPermissions.Where(x => x.RoleId == role.Id).Select(i => i.PermissionId).ToList();
-
-            var newPermissions = permissions.Where(p => !existPermissionIds.Contains(p.Id))
+            var newPermissions = validPermissions
+                .Where(p => !existPermissionIds.Contains(p))
                 .Select(p => new RoleInPermission
                 {
                     RoleId = ids.RoleId,
-                    PermissionId = p.Id
+                    PermissionId = p
                 })
                 .ToList();
 

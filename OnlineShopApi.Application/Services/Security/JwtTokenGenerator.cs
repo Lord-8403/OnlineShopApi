@@ -45,12 +45,12 @@ public class JwtTokenGenerator : IJwtTokenGenerator
         return accessToken;
     }
 
-    public string GenerateAccessToken(string userId, List<int> permissionIds)
+    public string GenerateAccessToken(string userId, List<int?> permissionIds)
     {
         var claims = new List<Claim>
-    {
+        {
         new Claim(ClaimTypes.NameIdentifier, userId)
-    };
+        };
 
         foreach (var id in permissionIds)
             claims.Add(new Claim("Permission", id.ToString()));
@@ -101,15 +101,15 @@ public class JwtTokenGenerator : IJwtTokenGenerator
             var expClaim = jwtToken.Claims.FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.Exp)?.Value;
 
             if (expClaim == null)
-                return true; 
+                return true;
 
             var expTime = DateTimeOffset.FromUnixTimeSeconds(long.Parse(expClaim)).UtcDateTime;
 
-            return DateTime.UtcNow > expTime; 
+            return DateTime.UtcNow > expTime;
         }
         catch
         {
-            return true; 
+            return true;
         }
     }
 

@@ -83,6 +83,8 @@ public class JwtTokenGenerator : IJwtTokenGenerator
         var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
         var token = new JwtSecurityToken(
+            issuer: _configuration["Jwt:Issuer"],
+            audience: _configuration["Jwt:Audience"],
             expires: DateTime.UtcNow.AddDays(int.Parse(_configuration["Jwt:RefreshTokenExpirationDays"])),
             claims: claims,
             signingCredentials: creds
@@ -91,7 +93,7 @@ public class JwtTokenGenerator : IJwtTokenGenerator
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 
-    public bool IsRefreshTokenExpired(string refreshToken)
+    public bool IsRefreshTokenExpired2(string refreshToken)
     {
         try
         {
@@ -113,14 +115,52 @@ public class JwtTokenGenerator : IJwtTokenGenerator
         }
     }
 
-    public (bool IsExpired, string? UserId) IsAccessTokenExpired(string accessToken)
+    public bool IsRefreshTokenExpired(string refreshToken)
+    {
+        try
+        {
+            var tokenHandler = new JwtSecurityTokenHandler();
+
+            var validationParameters = new TokenValidationParameters
+            {
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(_configuration["Jwt:Key"])),
+
+                ValidateIssuer = true,
+                ValidIssuer = _configuration["Jwt:Issuer"],
+
+                ValidateAudience = true,
+                ValidAudience = _configuration["Jwt:Audience"],
+
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.Zero
+            };
+
+            tokenHandler.ValidateToken(
+                refreshToken,
+                validationParameters,
+                out SecurityToken validatedToken);
+
+            return false; 
+        }
+        catch (SecurityTokenExpiredException)
+        {
+            return true;
+        }
+        catch
+        {
+            return true;
+        }
+    }
+
+    public (bool IsExpired, string? UserId) IsAccessTokenExpired2(string accessToken)
     {
         try
         {
             var handler = new JwtSecurityTokenHandler();
             var jwtToken = handler.ReadJwtToken(accessToken);
 
-            // 🔴 مستقیم از claim exp استفاده کن
             var expClaim = jwtToken.Claims
                 .FirstOrDefault(c => c.Type == JwtRegisteredClaimNames.Exp)
                 ?.Value;
@@ -144,6 +184,49 @@ public class JwtTokenGenerator : IJwtTokenGenerator
         catch
         {
             return (true, null);
+        }
+    }
+
+    public (bool IsExpired, string? UserId) IsAccessTokenExpired(string accessToken)
+    {
+        try
+        {
+            var tokenHandler = new JwtSecurityTokenHandler();
+
+            var validationParameters = new TokenValidationParameters
+            {
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(
+                    Encoding.UTF8.GetBytes(_configuration["Jwt:Key"])),
+
+                ValidateIssuer = true,
+                ValidIssuer = _configuration["Jwt:Issuer"],
+
+                ValidateAudience = true,
+                ValidAudience = _configuration["Jwt:Audience"],
+
+                ValidateLifetime = true,
+                ClockSkew = TimeSpan.Zero 
+            };
+
+            var principal = tokenHandler.ValidateToken(
+                accessToken,
+                validationParameters,
+                out SecurityToken validatedToken);
+
+            var userId = principal.Claims
+                .FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)
+                ?.Value;
+
+            return (false, userId); 
+        }
+        catch (SecurityTokenExpiredException)
+        {
+            return (true, null);
+        }
+        catch (Exception ex) 
+        {
+            return (true, ex.Message);
         }
     }
 }

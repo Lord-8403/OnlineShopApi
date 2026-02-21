@@ -28,7 +28,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
 
             if (existUser == null)
             {
-                return result.OperationFailed("کالا موجود نیست");
+                return result.OperationFailed("کاربر پیدا نشد");
             }
 
             var userDto = new GetUserDto 

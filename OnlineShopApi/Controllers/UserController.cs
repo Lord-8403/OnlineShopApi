@@ -32,7 +32,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("CreateUser")]
         [HttpPost("Create")]
-        public IActionResult Create([FromForm] CreateUserInputDto model)
+        public IActionResult Create([FromBody] CreateUserInputDto model)
         {
             var result = _createUserService.CreateUser(model);
             return Ok(result);

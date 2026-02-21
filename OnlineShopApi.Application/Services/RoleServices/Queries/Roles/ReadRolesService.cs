@@ -16,7 +16,7 @@ namespace OnlineShopApi.Application.Services.RoleServices.Queries.Roles
             _mainContext = mainContext;
         }
 
-        public GenericResultDto<List<ReadRolesDto>> ReadRoles()
+        public GenericResultDto<List<ReadRolesDto>> ReadRoles2()
         {
             var result = new GenericResultDto<List<ReadRolesDto>>();
 
@@ -39,6 +39,34 @@ namespace OnlineShopApi.Application.Services.RoleServices.Queries.Roles
                 RoleId = r.Id,
                 Name = r.RoleName,
                 PermissionId = rolePermissions
+            }).ToList();
+
+            return result.OperationSuccessful(rolesDto);
+        }
+
+        public GenericResultDto<List<ReadRolesDto>> ReadRoles()
+        {
+            var result = new GenericResultDto<List<ReadRolesDto>>();
+
+            var roles = _mainContext.Roles.ToList();
+
+            if (!roles.Any())
+                return result.OperationFailed("Role not found!!!!");
+
+            var roleIds = roles.Select(r => r.Id).ToList();
+
+            var rolePermissions = _mainContext.RoleInPermissions
+                .Where(rp => roleIds.Contains(rp.RoleId))
+                .ToList();
+
+            var rolesDto = roles.Select(r => new ReadRolesDto
+            {
+                RoleId = r.Id,
+                Name = r.RoleName,
+                PermissionId = rolePermissions
+                    .Where(rp => rp.RoleId == r.Id)
+                    .Select(rp => rp.PermissionId)
+                    .ToList()
             }).ToList();
 
             return result.OperationSuccessful(rolesDto);

@@ -22,9 +22,9 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.SetPerm
             _jwtTokenGenerator = jwtTokenGenerator;
         }
 
-        public AuthenticationResultDto Set(SetPermissionInputDto ids)
+        public GenericResultDto Set(SetPermissionInputDto ids)
         {
-            var operationResult = new AuthenticationResultDto();
+            var operationResult = new GenericResultDto();
 
             var role = _mainContext.Roles
                 .SingleOrDefault(s => s.Id == ids.RoleId && !s.IsDeleted);
@@ -54,6 +54,38 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.SetPerm
             _mainContext.SaveChanges();
 
             return operationResult.OperationSuccessful("مجوز ها اضافه شدند");
+        }
+
+        public GenericResultDto Update(SetPermissionInputDto ids)
+        {
+            var operationResult = new GenericResultDto();
+
+            var role = _mainContext.Roles
+                .SingleOrDefault(s => s.Id == ids.RoleId && !s.IsDeleted);
+
+            if (role is null)
+                return operationResult.OperationFailed("چنین نقشی وجود ندارد");
+
+            var oldPermissions = _mainContext.RoleInPermissions.Where(p => role.Id.Contains(p.RoleId)).AsQueryable();
+
+            _mainContext.RoleInPermissions.RemoveRange(oldPermissions);
+
+            var currentPermissions = ids.PermissionsId
+                .Where(p => Enum.IsDefined(typeof(PermissionsEnum), p))
+                .ToList();
+
+            var newPermissions = currentPermissions
+                .Select(p => new RoleInPermission
+                {
+                    RoleId = ids.RoleId,
+                    PermissionId = p
+                })
+                .ToList();
+
+            _mainContext.RoleInPermissions.AddRange(newPermissions);
+            _mainContext.SaveChanges();
+
+            return operationResult.OperationSuccessful("مجوز ها تغییر کردند");
         }
     }
 }

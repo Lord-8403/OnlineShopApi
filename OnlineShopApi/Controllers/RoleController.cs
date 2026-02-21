@@ -50,17 +50,17 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         [HttpPost("SetPermission")]
         public IActionResult SetPermission([FromBody] SetPermissionInputDto input)
         {
-            var result = _setPermissionService.Set(input);
+            var result = _setPermissionService.Update(input);
             return Ok(result);
         }
 
-        [JwtAuthorize("RemovePermission")]
-        [HttpPost("RemovePermission")]
-        public IActionResult Remove([FromBody] RemovePermissionInputDto model)
-        {
-            var result = _removePermissionService.Remove(model);
-            return Ok(result);
-        }
+        //[JwtAuthorize("RemovePermission")]
+        //[HttpPost("RemovePermission")]
+        //public IActionResult Remove([FromBody] RemovePermissionInputDto model)
+        //{
+        //    var result = _removePermissionService.Remove(model);
+        //    return Ok(result);
+        //}
 
         [JwtAuthorize("ReadRole")]
         [HttpGet("readrole")]

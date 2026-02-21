@@ -57,8 +57,6 @@ namespace OnlineShopApi.Application.Services.Auth.GetRefreshTokenService
                 return operationResult.OperationFailed("No permission found");
             }
 
-            //var per = _mainContext.Permissions.Where(z => permissionIds.Contains(z.Id)).Select(n => n.Id).ToList();
-
             var per = permissionIds.Where(p => Enum.IsDefined(typeof(PermissionsEnum), p)).ToList();
 
             if (!per.Any())

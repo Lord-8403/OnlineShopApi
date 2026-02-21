@@ -24,7 +24,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
 
         public ReadUserOutputDto ReadUser(ReadUserInputDto model)
         {
-            var users = _mainContext.Users.Where(s => !s.IsDeleted);
+            var users = _mainContext.Users.Where(s => !s.IsDeleted).AsQueryable();
 
             if (!string.IsNullOrEmpty(model.SearchName))
             {

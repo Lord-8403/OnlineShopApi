@@ -22,21 +22,36 @@ namespace OnlineShopApi.Application.Services.Auth.Login
             _passwordHasher = passwordHasher;
         }
 
-        public AuthenticationResultDto Login(LoginInputDto model)
+        public LoginOutputDto Login(LoginInputDto model)
         {
-            var operationResult = new AuthenticationResultDto();
+            var operationResult = new LoginOutputDto();
+
             var user = _mainContext.Users.SingleOrDefault(p => p.Email == model.Email && !p.IsDeleted);
 
             if (user == null)
             {
-                return operationResult.OperationFailed("نام کاربری پیدا نشد");
+                //return operationResult.OperationFailed("نام کاربری پیدا نشد");
+
+                return new LoginOutputDto
+                {
+                    IsSuccess = false,
+                    Message = "نام کاربری پیدا نشد",
+                    AccessToken = null,
+                };
             }
 
             var IsPasswordValid = _passwordHasher.VerifyPassword(model.Password, user.Password);
 
             if (!IsPasswordValid)
             {
-                return operationResult.OperationFailed("رمز عبور اشتباه");
+                //return operationResult.OperationFailed("رمز عبور اشتباه");
+
+                return new LoginOutputDto
+                {
+                    IsSuccess = false,
+                    Message = "رمز عبور اشتباه",
+                    AccessToken = null,
+                };
             }
 
             var roleId = _mainContext.UserInRoles.Where(x => x.UserId == user.Id).Select(x => x.RoleId).Single();
@@ -53,8 +68,22 @@ namespace OnlineShopApi.Application.Services.Auth.Login
             _mainContext.Users.Update(user);
             _mainContext.SaveChanges();
 
-            return operationResult.OperationSuccessful(accessToken, $"Welcome {user.Name}");
+            //return operationResult.OperationSuccessful(accessToken, $"Welcome {user.Name}");
+
+            return new LoginOutputDto
+            {
+                IsSuccess = false,
+                Message = $"Welcome {user.Name}",
+                AccessToken = accessToken,
+            };
         }
     }
+}
+
+public class LoginOutputDto
+{
+    public string? AccessToken { get; set; }
+    public string? Message { get; set; }
+    public bool IsSuccess { get; set; }
 }
 

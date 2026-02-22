@@ -28,13 +28,16 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
 
             if (!string.IsNullOrEmpty(model.SearchName))
             {
-                users = users.Where(s => s.Name.Contains(model.SearchName) || s.Email.Contains(model.SearchName)).AsQueryable();
+                users = users.Where(s => s.Name.Contains(model.SearchName) || s.Email.Contains(model.SearchName));
             }
 
             if (!string.IsNullOrEmpty(model.SearchRole))
             {
                 var role = _mainContext.Roles.SingleOrDefault(r => r.Id == model.SearchRole);
-                users = users.Where(s => s.Role == role.RoleName).AsQueryable();
+                if (role is not null)
+                {
+                    users = users.Where(s => s.Role == role.RoleName);
+                }
             }
 
             var FromDateTime = model.FromDateTime.ToGregorianDateTime();
@@ -51,13 +54,11 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
                 users = users.Where(v => v.CreationTime < ToDateTime.Model);
             }
 
-            var userList = users.ToList();
-
             users = users.OrderByDescending(p => p.CreationTime);
 
             users = users.ToPaged(model.PageNumber, model.PageSize, out int RowsCount, out int PageStartRow);
 
-            var result = userList.Select(u => new ReadUserDto
+            var result = users.Select(u => new ReadUserDto
             {
                 Id = u.Id,
                 Name = u.Name,

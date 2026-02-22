@@ -33,8 +33,6 @@ namespace OnlineShopApi.Application.Services.Auth.Login
 
             if (user == null)
             {
-                //return operationResult.OperationFailed("نام کاربری پیدا نشد");
-
                 return new LoginOutputDto
                 {
                     IsSuccess = false,
@@ -48,8 +46,6 @@ namespace OnlineShopApi.Application.Services.Auth.Login
 
             if (!IsPasswordValid)
             {
-                //return operationResult.OperationFailed("رمز عبور اشتباه");
-
                 return new LoginOutputDto
                 {
                     IsSuccess = false,
@@ -63,8 +59,6 @@ namespace OnlineShopApi.Application.Services.Auth.Login
 
             var permissionIds = _mainContext.RoleInPermissions.Where(x => x.RoleId == roleId).Select(x => x.PermissionId).ToList();
 
-            //var permissions = _mainContext.Permissions.Where(p => permissionIds.Contains(p.Id)).Select(p => p.Id).ToList();
-
             var permissions = permissionIds.Where(p => Enum.IsDefined(typeof(PermissionsEnum), p)).AsQueryable().ToList();
 
             var refreshToken = _jwtTokenGenerator.GenerateRefreshToken();
@@ -74,8 +68,6 @@ namespace OnlineShopApi.Application.Services.Auth.Login
             user.RefreshToken = refreshToken;
             _mainContext.Users.Update(user);
             _mainContext.SaveChanges();
-
-            //return operationResult.OperationSuccessful(accessToken, $"Welcome {user.Name}");
 
             return new LoginOutputDto
             {

@@ -50,13 +50,11 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 products = products.Where(v => v.CreationTime < ToDateTime.Model);
             }
 
-            var productList = products.ToList();
-
             products = products.OrderByDescending(p => p.CreationTime);
 
             products = products.ToPaged(model.PageNumber, model.PageSize, out int RowsCount, out int PageStartRow);
 
-            var Result = productList.Select(p => new ReadProductDto
+            var Result = products.Select(p => new ReadProductDto
             {
                 Id = p.Id,
                 Name = p.Name,

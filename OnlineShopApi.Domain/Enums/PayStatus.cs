@@ -8,6 +8,8 @@ namespace OnlineShopApi.Domain.Enums
 {
     public enum PayStatus
     {
-
+        Finish = 0,
+        Fail = 1,
+        InProcess = 2
     }
 }

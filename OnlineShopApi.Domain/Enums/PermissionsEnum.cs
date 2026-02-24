@@ -9,6 +9,14 @@ namespace OnlineShopApi.Domain.Enums
     public enum PermissionsEnum
     {
         CreateUser = 1,
+        UpdateUser = 2,
+        DeleteUser = 3,
+        ReadUser = 4,
+        CreateProduct = 5,
+        UpdateProduct = 6,
+        DeleteProduct = 7,
+        ReadProduct = 8,
+        CreateRole = 9,
         UpdateRole = 10,
         DeleteRole = 11,
         ReadRole = 12,
@@ -18,7 +26,6 @@ namespace OnlineShopApi.Domain.Enums
         ReadPermissions = 17,
         SetPermission = 18,
         ReadUserCart = 19,
-        UpdateUser = 2,
         AddToCart = 20,
         Pay = 21,
         ReadCart = 22,
@@ -26,12 +33,6 @@ namespace OnlineShopApi.Domain.Enums
         RemoveItem = 24,
         GetUser = 25,
         RemovePermission = 26,
-        DeleteUser = 3,
-        ReadUser = 4,
-        CreateProduct = 5,
-        UpdateProduct = 6,
-        DeleteProduct = 7,
-        ReadProduct = 8,
-        CreateRole = 9,
+        GetDashbord = 27
     }
 }

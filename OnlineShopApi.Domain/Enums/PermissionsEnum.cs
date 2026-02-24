@@ -33,6 +33,6 @@ namespace OnlineShopApi.Domain.Enums
         RemoveItem = 24,
         GetUser = 25,
         RemovePermission = 26,
-        GetDashbord = 27
+        GetDashboard = 27
     }
 }

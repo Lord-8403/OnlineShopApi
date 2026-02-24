@@ -71,7 +71,7 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IGetUserService, GetUserService>();
             services.AddScoped<IRemovePermissionService, RemovePermissionService>();
             services.AddScoped<IReadRolesService, ReadRolesService>();
-            services.AddScoped<IDashbordQuery, DashbordQuery>();
+            services.AddScoped<IDashboardQuery, DashbordQuery>();
             services.AddScoped<IMainContext, MainContext>();
 
             //AddSingleton

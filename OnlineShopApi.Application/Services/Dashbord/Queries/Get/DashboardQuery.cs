@@ -8,19 +8,19 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OnlineShopApi.Application.Services.Dashbord.Queries.Get
+namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
 {
-    public class DashbordQuery : IDashbordQuery
+    public class DashboardQuery : IDashboardQuery
     {
         private readonly IMainContext _mainContext;
-        public DashbordQuery(IMainContext mainContext)
+        public DashboardQuery(IMainContext mainContext)
         {
             _mainContext = mainContext;
         }
 
-        public GenericResultDto<DashbordQueryOutputDto> Get()
+        public GenericResultDto<DashboardQueryOutputDto> Get()
         {
-            var result = new GenericResultDto<DashbordQueryOutputDto>();
+            var result = new GenericResultDto<DashboardQueryOutputDto>();
 
             try
             {
@@ -115,7 +115,7 @@ namespace OnlineShopApi.Application.Services.Dashbord.Queries.Get
                     .OrderBy(d => d.Label)
                     .ToList();
 
-                var output = new DashbordQueryOutputDto
+                var output = new DashboardQueryOutputDto
                 { 
                     TotalSales = totalSales,
                     Orders = totalOrders,
@@ -155,7 +155,7 @@ namespace OnlineShopApi.Application.Services.Dashbord.Queries.Get
         }
     }
 
-    public class DashbordQueryOutputDto
+    public class DashboardQueryOutputDto
     {
         public int TotalSales { get; set; }
         public int Orders { get; set; }

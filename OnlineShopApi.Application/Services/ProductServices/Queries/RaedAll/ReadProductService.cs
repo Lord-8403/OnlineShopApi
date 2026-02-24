@@ -56,10 +56,10 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
 
             var Result = products.Select(p => new ReadProductDto
             {
-                Id = p.Id,
-                Name = p.Name,
+                ProductId = p.Id,
+                ProductName = p.Name,
                 IsPublished = p.IsPublished,
-                Price = p.Price,
+                ProductPrice = p.Price,
                 Description = p.Description,
                 Entity = p.Entity,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(p.CreationTime),

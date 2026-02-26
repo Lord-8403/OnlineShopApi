@@ -22,6 +22,42 @@ namespace OnlineShopApi.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.Asset", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AssetType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Usage")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Assets");
+                });
+
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Cart", b =>
                 {
                     b.Property<string>("Id")
@@ -141,9 +177,11 @@ namespace OnlineShopApi.Persistence.Migrations
                         .HasColumnType("int");
 
                     b.Property<string>("UserId")
-                        .HasColumnType("nvarchar(max)");
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Orders");
                 });
@@ -222,6 +260,9 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("AssetId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<string>("CategoryId")
                         .HasColumnType("nvarchar(450)");
 
@@ -256,6 +297,8 @@ namespace OnlineShopApi.Persistence.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AssetId");
 
                     b.HasIndex("CategoryId");
 
@@ -320,6 +363,9 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("AssetId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<DateTime>("CreationTime")
                         .HasColumnType("datetime2");
 
@@ -351,6 +397,8 @@ namespace OnlineShopApi.Persistence.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AssetId");
 
                     b.ToTable("Users");
                 });
@@ -411,6 +459,15 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.Order", b =>
+                {
+                    b.HasOne("OnlineShopApi.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.OrderItem", b =>
                 {
                     b.HasOne("OnlineShopApi.Domain.Entities.Order", "Order")
@@ -428,11 +485,26 @@ namespace OnlineShopApi.Persistence.Migrations
 
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Product", b =>
                 {
+                    b.HasOne("OnlineShopApi.Domain.Entities.Asset", "Asset")
+                        .WithMany()
+                        .HasForeignKey("AssetId");
+
                     b.HasOne("OnlineShopApi.Domain.Entities.Category", "Category")
                         .WithMany("Products")
                         .HasForeignKey("CategoryId");
 
+                    b.Navigation("Asset");
+
                     b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.User", b =>
+                {
+                    b.HasOne("OnlineShopApi.Domain.Entities.Asset", "Asset")
+                        .WithMany()
+                        .HasForeignKey("AssetId");
+
+                    b.Navigation("Asset");
                 });
 
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.UserInRole", b =>

@@ -1,7 +1,10 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Common.DateTimes;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -16,17 +19,21 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
     {
         private readonly IMainContext _mainContext;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
-        public GetProductService(IMainContext mainContext, IGregorianDateToPersian gregorianDateToPersian)
+        private readonly FileConfiguration _file;
+        public GetProductService(IMainContext mainContext,
+            IGregorianDateToPersian gregorianDateToPersian,
+            IOptions<FileConfiguration> file)
         {
             _mainContext = mainContext;
             _gregorianDateToPersian = gregorianDateToPersian;
+            _file = file.Value;
         }
 
         public GenericResultDto<GetProductDto> GetProduct(GetProductInputDto input)
         {
             var result = new GenericResultDto<GetProductDto>();
 
-            var existProduct = _mainContext.Products.SingleOrDefault(p => p.Id == input.ProductId && !p.IsDeleted);
+            var existProduct = _mainContext.Products.Include(p => p.Asset).SingleOrDefault(p => p.Id == input.ProductId && !p.IsDeleted);
 
             if (existProduct is null)
             {
@@ -41,6 +48,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
                 Price = existProduct.Price,
                 Description = existProduct.Description,
                 Entity = existProduct.Entity,
+                Path = existProduct.Asset != null ? _file.ToUri(existProduct.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.CreationTime),
                 DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.DeletionTime)
             };
@@ -64,5 +72,6 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
         public int Entity { get; set; }
         public string? CreationTime { get; set; }
         public string? DeletionTime { get; set; }
+        public Uri? Path { get; set; }
     }
 }

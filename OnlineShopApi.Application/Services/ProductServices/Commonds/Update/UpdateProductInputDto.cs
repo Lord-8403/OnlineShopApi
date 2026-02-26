@@ -8,6 +8,7 @@
         public int Price { get; set; }
         public bool IsPublished { get; set; }
         public int Entity { get; set; }
+        public string? AssetId { get; set; }
         public string? CategoryId { get; set; }
     }
 }

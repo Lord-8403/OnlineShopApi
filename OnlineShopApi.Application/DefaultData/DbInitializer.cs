@@ -46,6 +46,7 @@ public static class DbInitializer
         {
             Name = "arsam",
             Email = "arsam",
+            Phone = "0917",
             Password = hash.HashPassword("asd"),
             Role = role.RoleName
         };

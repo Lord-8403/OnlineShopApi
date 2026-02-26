@@ -48,6 +48,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
                 Password = hash,
                 Email = input.Email,
                 Phone = input.Phone,
+                AssetId = input.AssetId,
                 Role = roleExist.RoleName,
             };
 

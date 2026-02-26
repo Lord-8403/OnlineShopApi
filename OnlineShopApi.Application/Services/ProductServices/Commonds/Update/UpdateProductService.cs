@@ -37,6 +37,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Update
             currentProduct.Price = input.Price;
             currentProduct.IsPublished = input.IsPublished;
             currentProduct.Entity = input.Entity;
+            currentProduct.AssetId = input.AssetId;
             currentProduct.CategoryId = input.CategoryId;
 
             _mainContext.Products.Update(currentProduct);

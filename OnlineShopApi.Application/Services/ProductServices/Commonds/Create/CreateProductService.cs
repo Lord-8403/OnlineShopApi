@@ -45,6 +45,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Create
                 Entity = input.Entity,
                 IsPublished = input.IsPublished,
                 CategoryId = input.CategoryId,
+                AssetId = input.AssetId,
                 CategoryName = category.Name
             };
 

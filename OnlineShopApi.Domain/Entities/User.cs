@@ -14,6 +14,8 @@ namespace OnlineShopApi.Domain.Entities
         public string? Phone { get; set; }
         public string? Role { get; set; }
         public string? RefreshToken { get; set; }
+        public string? AssetId { get; set; }
+        public Asset Asset { get; set; }
         public Cart? Cart { get; set; }
         public UserInRole? UserInRole { get; set; }
     }

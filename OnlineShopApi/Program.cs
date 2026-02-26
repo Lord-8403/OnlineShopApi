@@ -6,6 +6,7 @@ using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Common.DateTimes;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Persistence.Contexts;
 using System.Text;
 
@@ -41,7 +42,10 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-// Add services to the container.
+builder.Services.Configure<FileConfiguration>(d =>
+{
+    d.Root = builder.Environment.WebRootPath;
+});
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi

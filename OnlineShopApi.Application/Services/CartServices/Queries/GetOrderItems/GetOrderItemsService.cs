@@ -1,0 +1,53 @@
+﻿using OnlineShop.Common.GenericDtos;
+using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Domain.Entities;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems
+{
+    public class GetOrderItemsService : IGetOrderItemsService
+    {
+        private readonly IMainContext _mainContext;
+        public GetOrderItemsService(IMainContext mainContext)
+        {
+            _mainContext = mainContext;
+        }
+
+        public GenericResultDto<List<GetOrderItemsDto>> Get(GetOrderItemsInputDto input)
+        {
+            var result = new GenericResultDto<List<GetOrderItemsDto>>();
+
+            var items = _mainContext.OrderItems.Where(oi => oi.OrderId == input.OrderId)
+                .Select(o => new GetOrderItemsDto
+                {
+                    ProductName = o.Product.Name,
+                    Quantity = o.Quantity,
+                    UnitPrice = o.UnitPrice,
+                })
+                .ToList(); ;
+
+            if (!items.Any())
+            {
+                return result.OperationFailed("سبد شما خالی میباشد");
+            }
+
+            return result.OperationSuccessful(items);
+        }
+    }
+
+    public class GetOrderItemsInputDto
+    {
+        public string OrderId { get; set; }
+    }
+
+    public class GetOrderItemsDto
+    {
+        public int Quantity { get; set; }
+        public int UnitPrice { get; set; }
+        public string? ProductName { get; set; }
+    }
+}

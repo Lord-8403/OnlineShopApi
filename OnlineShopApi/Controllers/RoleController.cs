@@ -30,7 +30,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _readRolesService = readRolesService;
         }
 
-        //[JwtAuthorize("CreateRole")]
+        [JwtAuthorize("CreateRole")]
         [HttpPost("CreateRole")]
         public IActionResult CreateRole([FromBody] CreateRoleInputDto model)
         {
@@ -46,24 +46,24 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("SetPermission")]
+        [JwtAuthorize("SetPermission")]
         [HttpPost("SetPermission")]
         public IActionResult SetPermission([FromBody] SetPermissionInputDto input)
         {
-            var result = _setPermissionService.Set(input);
+            var result = _setPermissionService.Update(input);
             return Ok(result);
         }
 
         //[JwtAuthorize("RemovePermission")]
-        [HttpPost("RemovePermission")]
-        public IActionResult Remove([FromBody] RemovePermissionInputDto model)
-        {
-            var result = _removePermissionService.Remove(model);
-            return Ok(result);
-        }
+        //[HttpPost("RemovePermission")]
+        //public IActionResult Remove([FromBody] RemovePermissionInputDto model)
+        //{
+        //    var result = _removePermissionService.Remove(model);
+        //    return Ok(result);
+        //}
 
         [JwtAuthorize("ReadRole")]
-        [HttpGet]
+        [HttpGet("readrole")]
         public IActionResult ReadRole()
         {
             var result = _readRolesService.ReadRoles();

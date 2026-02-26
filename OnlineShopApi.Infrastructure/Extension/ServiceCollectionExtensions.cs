@@ -12,6 +12,7 @@ using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
 using OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll;
+using OnlineShopApi.Application.Services.Dashbord.Queries.Get;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.RemovePermission;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.SetPermission;
 using OnlineShopApi.Application.Services.PermissionServices.Queries.ReadAll;
@@ -22,6 +23,8 @@ using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Application.Services.RoleServices.Commonds.Create;
 using OnlineShopApi.Application.Services.RoleServices.Queries.Roles;
+using OnlineShopApi.Application.Services.Security;
+using OnlineShopApi.Application.Services.Security.Cach;
 using OnlineShopApi.Application.Services.UserServices.Commonds.Create;
 using OnlineShopApi.Application.Services.UserServices.Commonds.Delete;
 using OnlineShopApi.Application.Services.UserServices.Commonds.Update;
@@ -68,11 +71,13 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IGetUserService, GetUserService>();
             services.AddScoped<IRemovePermissionService, RemovePermissionService>();
             services.AddScoped<IReadRolesService, ReadRolesService>();
+            services.AddScoped<IDashboardQuery, DashbordQuery>();
             services.AddScoped<IMainContext, MainContext>();
-            
+
             //AddSingleton
             services.AddSingleton<IGregorianDateToPersian, GregorianDateToPersian>();
             services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
+            services.AddSingleton<IPolicyCache, PolicyCache>();
 
             //Other
 

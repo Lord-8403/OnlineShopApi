@@ -9,6 +9,6 @@ namespace OnlineShopApi.Domain.Entities
     public class RoleInPermission : BaseEntity
     {
         public string? RoleId { get; set; }
-        public string? PermissionId { get; set; }
+        public int? PermissionId { get; set; }
     }
 }

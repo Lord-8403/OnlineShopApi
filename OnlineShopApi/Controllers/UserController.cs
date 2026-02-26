@@ -30,15 +30,15 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _getUserService = getUserService;
         }
 
-        //[JwtAuthorize("CreateUser")]
+        [JwtAuthorize("CreateUser")]
         [HttpPost("Create")]
-        public IActionResult Create([FromForm] CreateUserInputDto model)
+        public IActionResult Create([FromBody] CreateUserInputDto model)
         {
             var result = _createUserService.CreateUser(model);
             return Ok(result);
         }
 
-        //[JwtAuthorize("DeleteUser")]
+        [JwtAuthorize("DeleteUser")]
         [HttpDelete]
         public IActionResult Delete([FromQuery] string id)
         {
@@ -46,7 +46,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("UpdateUser")]
+        [JwtAuthorize("UpdateUser")]
         [HttpPut("Update")]
         public IActionResult Update([FromBody] UpdateUserInputDto model)
         {
@@ -54,7 +54,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("ReadUser")]
+        [JwtAuthorize("ReadUser")]
         [HttpGet("ReadAll")]
         public IActionResult ReadUser([FromQuery] ReadUserInputDto input)
         {
@@ -62,7 +62,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("GetUser")]
+        [JwtAuthorize("GetUser")]
         [HttpGet]
         public IActionResult GetUser([FromQuery] GetUserInputDto id)
         {

@@ -61,7 +61,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart
 
             var result = CartItems.Select(p => new ReadUserCartDto
             {
-                productId = p.ProductId,
+                ProductId = p.ProductId,
                 ProductName = p.ProductName,
                 ProductPrice = p.UnitPrice,
                 Quantity = p.Quantity,

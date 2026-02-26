@@ -10,6 +10,6 @@ namespace OnlineShopApi.Application.Interfaces
 {
     public interface ILoginService
     {
-        public AuthenticationResultDto Login(LoginInputDto model);
+        public LoginOutputDto Login(LoginInputDto model);
     }
 }

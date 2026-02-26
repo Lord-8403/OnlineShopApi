@@ -23,6 +23,13 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
 
             var user = _mainContext.Users.SingleOrDefault(u => u.Id.Equals(model.UserId));
 
+            var role = _mainContext.Roles.SingleOrDefault(r => r.Id == model.Role);
+
+            if (role is null)
+            {
+                return operationResult.OperationFailed("چنین نقشی وجود ندارد");
+            }
+
             if (user is null)
             {
                 return operationResult.OperationFailed("کاربر پیدا نشد");
@@ -44,7 +51,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
             user.Name = model.Name;
             user.Email = model.Email;
             user.Phone = model.Phone;
-            user.Role = model.Role;
+            user.Role = role.RoleName;
 
             _mainContext.Users.Update(user);
             _mainContext.SaveChanges();

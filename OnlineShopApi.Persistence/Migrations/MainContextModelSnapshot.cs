@@ -134,8 +134,8 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<string>("Status")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
 
                     b.Property<int>("TotalAmount")
                         .HasColumnType("int");
@@ -200,6 +200,9 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<DateTime>("DeletionTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<int>("Enum")
+                        .HasColumnType("int");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
@@ -207,9 +210,6 @@ namespace OnlineShopApi.Persistence.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ShortCut")
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
@@ -304,8 +304,8 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
-                    b.Property<string>("PermissionId")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("PermissionId")
+                        .HasColumnType("int");
 
                     b.Property<string>("RoleId")
                         .HasColumnType("nvarchar(max)");

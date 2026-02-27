@@ -1,7 +1,10 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.DateTimes;
 using OnlineShopApi.Common.Pagination;
+using OnlineShopApi.Common.Upload;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,14 +17,16 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
     {
         private readonly IMainContext _context;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
-        public ReadProductService(IMainContext context, IGregorianDateToPersian gregorianDateToPersian)
+        private readonly FileConfiguration _file;
+        public ReadProductService(IMainContext context, IGregorianDateToPersian gregorianDateToPersian, IOptions<FileConfiguration> file)
         {
             _context = context;
             _gregorianDateToPersian = gregorianDateToPersian;
+            _file = file.Value;
         }
         public ReadProductOutputDto ReadAll(ReadProductInputDto model)
         {
-            var products = _context.Products.Where(d => !d.IsDeleted).AsQueryable();
+            var products = _context.Products.Include(p => p.Asset).Where(d => !d.IsDeleted).AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(model.SearchText))
             {
@@ -62,6 +67,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 ProductPrice = p.Price,
                 Description = p.Description,
                 Entity = p.Entity,
+                Path = p.Asset != null ? _file.ToUri(p.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(p.CreationTime),
                 CategoryName = p.CategoryName
             }).ToList();

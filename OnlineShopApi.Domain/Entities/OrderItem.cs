@@ -12,7 +12,7 @@ namespace OnlineShopApi.Domain.Entities
         public string? ProductId { get; set; }
         public string? ProductName { get; set; }
         public int Quantity { get; set; }
-        public int UnitPrice { get; set; }
+        public decimal UnitPrice { get; set; }
         public Order? Order { get; set; }
         public Product? Product { get; set; }
     }

@@ -40,7 +40,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.Pay
                     return operationResult.OperationFailed("سبد خرید پیدا نشد.");
                 }
 
-                int totalAmount = 0;
+                decimal totalAmount = 0;
 
                 var cartItems = _mainContext.CartItems.Where(s => s.CartId.Equals(cart.Id) && !s.IsDeleted).ToList();
 

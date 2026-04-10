@@ -34,7 +34,7 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
                     .Where(o => !o.IsDeleted)
                     .ToList();
 
-                int totalSales = orders.Sum(o => o.TotalAmount);
+                decimal totalSales = orders.Sum(o => o.TotalAmount);
 
                 int totalOrders = orders.Count;
 
@@ -157,17 +157,17 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
 
     public class DashboardQueryOutputDto
     {
-        public int TotalSales { get; set; }
+        public decimal TotalSales { get; set; }
         public int Orders { get; set; }
         public int TotalProducts { get; set; }
         public int TotalUsers { get; set; }
-        public int TotalStock { get; set; }
+        public decimal TotalStock { get; set; }
 
         public List<TopProductDto> TopSellingProducts { get; set; }
 
         public List<TopCustomerDto> TopCustomers { get; set; }
 
-        public int TodaySales { get; set; }
+        public decimal TodaySales { get; set; }
         public List<ChartDataPointDto> WeekSalesChart { get; set; }
         public List<ChartDataPointDto> MonthSalesChart { get; set; }
         public List<ChartDataPointDto> YearSalesChart { get; set; }
@@ -179,8 +179,8 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
     {
         public string? ProductId { get; set; }
         public string? ProductName { get; set; }
-        public int TotalSold { get; set; }
-        public int TotalRevenue { get; set; }
+        public decimal TotalSold { get; set; }
+        public decimal TotalRevenue { get; set; }
     }
 
     public class TopCustomerDto
@@ -188,12 +188,12 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
         public string? UserId { get; set; }
         public string? UserName { get; set; }
         public int TotalOrders { get; set; }
-        public int TotalSpent { get; set; }
+        public decimal TotalSpent { get; set; }
     }
 
     public class ChartDataPointDto
     {
         public string Label { get; set; } 
-        public int Value { get; set; }      
+        public decimal Value { get; set; }      
     }
 }

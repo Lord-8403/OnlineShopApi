@@ -278,6 +278,9 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Discount")
+                        .HasColumnType("int");
+
                     b.Property<int>("Entity")
                         .HasColumnType("int");
 

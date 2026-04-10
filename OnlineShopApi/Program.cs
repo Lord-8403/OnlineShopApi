@@ -47,11 +47,6 @@ builder.Services.Configure<FileConfiguration>(d =>
     d.Root = builder.Environment.WebRootPath;
 });
 
-//builder.Services.Configure<FileConfiguration>(d =>
-//{
-//    d.BaseUrl = "https://localhost:5253";
-//});
-
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();

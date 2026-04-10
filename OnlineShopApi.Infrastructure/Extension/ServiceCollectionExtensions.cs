@@ -21,6 +21,7 @@ using OnlineShopApi.Application.Services.PermissionServices.Commands.RemovePermi
 using OnlineShopApi.Application.Services.PermissionServices.Commands.SetPermission;
 using OnlineShopApi.Application.Services.PermissionServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
@@ -81,6 +82,7 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IGetAssetService, GetAssetService>();
             services.AddScoped<IGetUserOrdersService, GetUserOrdersService>();
             services.AddScoped<IGetOrderItemsService, GetOrderItemsService>();
+            services.AddScoped<IDefineDiscountService, DefineDiscountService>();
             services.AddScoped<IMainContext, MainContext>();
 
             //AddSingleton

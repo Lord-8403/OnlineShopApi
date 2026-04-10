@@ -52,7 +52,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart
                 };
             }
 
-            int totalAmount = 0;
+            decimal totalAmount = 0;
 
             foreach (var item in CartItems)
             {

@@ -47,7 +47,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems
     public class GetOrderItemsDto
     {
         public int Quantity { get; set; }
-        public int UnitPrice { get; set; }
+        public decimal UnitPrice { get; set; }
         public string? ProductName { get; set; }
     }
 }

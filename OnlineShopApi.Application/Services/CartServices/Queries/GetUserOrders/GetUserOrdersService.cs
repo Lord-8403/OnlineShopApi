@@ -49,7 +49,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetPayStatus
     public class GetUserOrdersDto
     {
         public string OrderId { get; set; }
-        public int TotalAmount { get; set; }
+        public decimal TotalAmount { get; set; }
         public PayStatus Status { get; set; }
         public DateTime CreationTime { get; set; }
     }

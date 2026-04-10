@@ -10,7 +10,7 @@ namespace OnlineShopApi.Domain.Entities
     public class Order : BaseEntity
     {
         public string? UserId { get; set; }
-        public int TotalAmount { get; set; }
+        public decimal TotalAmount { get; set; }
         public PayStatus Status { get; set; }
         public User User { get; set; }
         public List<OrderItem> OrderItems { get; set; }

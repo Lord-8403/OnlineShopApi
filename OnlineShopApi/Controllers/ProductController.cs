@@ -3,6 +3,7 @@ using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
@@ -25,6 +26,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IGetProductService _getProductService;
         private readonly IReadCategoryService _readCategoryService;
         private readonly IEditCategoryService _editCategoryService;
+        private readonly IDefineDiscountService _defineDiscountService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
@@ -34,7 +36,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             IUpdateProductEntityService updateProductEntityService,
             IGetProductService getProductService,
             IReadCategoryService readCategoryService,
-            IEditCategoryService editCategoryService)
+            IEditCategoryService editCategoryService,
+            IDefineDiscountService defineDiscountService)
         {
             _createProductService = createProductService;
             _readProductService = readProductService;
@@ -46,6 +49,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _getProductService = getProductService;
             _readCategoryService = readCategoryService;
             _editCategoryService = editCategoryService;
+            _defineDiscountService = defineDiscountService;
         }
 
         [JwtAuthorize("CreateProduct")]
@@ -123,6 +127,14 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult UpdateCategory([FromQuery] EditCategoryInputDto model)
         {
             var result = _editCategoryService.EditCategory(model);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("DefineDiscount")]
+        [HttpPost("DefineDiscount")]
+        public IActionResult DefineDiscount(DefineDiscountInputDto model)
+        {
+            var result = _defineDiscountService.Define(model);
             return Ok(result);
         }
     }

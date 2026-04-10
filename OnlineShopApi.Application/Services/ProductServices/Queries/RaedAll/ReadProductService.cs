@@ -67,6 +67,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 ProductPrice = p.Price,
                 Description = p.Description,
                 Entity = p.Entity,
+                Discount = p.Discount,
                 Path = p.Asset != null ? _file.ToUri(p.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(p.CreationTime),
                 CategoryName = p.CategoryName

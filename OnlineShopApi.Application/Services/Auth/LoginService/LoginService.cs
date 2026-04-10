@@ -64,7 +64,7 @@ namespace OnlineShopApi.Application.Services.Auth.Login
             var refreshToken = _jwtTokenGenerator.GenerateRefreshToken();
 
             var accessToken = _jwtTokenGenerator.GenerateAccessToken(user.Id.ToString(), permissions);
-            
+
             user.RefreshToken = refreshToken;
             _mainContext.Users.Update(user);
             _mainContext.SaveChanges();

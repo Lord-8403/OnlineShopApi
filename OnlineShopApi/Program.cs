@@ -102,9 +102,9 @@ app.MapGet("/", context =>
     return Task.CompletedTask;
 });
 
-app.UseHttpsRedirection();
-
 app.UseCors("AllowAll");
+
+//app.UseHttpsRedirection();
 
 app.UseStaticFiles();
 

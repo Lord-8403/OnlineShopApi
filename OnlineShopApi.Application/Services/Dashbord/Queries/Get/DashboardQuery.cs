@@ -151,7 +151,7 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
         {
             string[] months = { "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
                                "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند" };
-            return months[month - 1];
+            return months[month - 3];
         }
     }
 

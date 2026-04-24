@@ -20,13 +20,13 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Update
         {
             var operationResult = new GenericResultDto();
 
-            var currentProduct = _mainContext.Products.SingleOrDefault(s => s.Id.Equals(input.Id));
+            var currentProduct = _mainContext.Products.SingleOrDefault(s => s.Id.Equals(input.ProductId));
             if(currentProduct is null)
             {
                 return operationResult.OperationFailed("چنین کالایی وجود ندارد!");
             }
 
-            var isExistUser = _mainContext.Products.SingleOrDefault(p => p.Id != input.Id && p.Name.Equals(input.Name));
+            var isExistUser = _mainContext.Products.SingleOrDefault(p => p.Id != input.ProductId && p.Name.Equals(input.Name));
             if (isExistUser is not null)
             {
                 return operationResult.OperationFailed("نام کالا تکراری است!");

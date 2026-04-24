@@ -70,7 +70,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 Discount = p.Discount,
                 Path = p.Asset != null ? _file.ToUri(p.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(p.CreationTime),
-                CategoryName = p.CategoryName
+                CategoryId = p.Category.Id
             }).ToList();
 
             return new ReadProductOutputDto

@@ -11,6 +11,6 @@
         public decimal Discount { get; set; }
         public Uri? Path { get; set; }
         public string? CreationTime { get; set; }
-        public string? CategoryName { get; set; }
+        public string? CategoryId { get; set; }
     }
 }

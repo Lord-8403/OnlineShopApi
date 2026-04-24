@@ -64,7 +64,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 ProductId = p.Id,
                 ProductName = p.Name,
                 IsPublished = p.IsPublished,
-                ProductPrice = p.Price,
+                Price = p.Price,
                 Description = p.Description,
                 Entity = p.Entity,
                 Discount = p.Discount,

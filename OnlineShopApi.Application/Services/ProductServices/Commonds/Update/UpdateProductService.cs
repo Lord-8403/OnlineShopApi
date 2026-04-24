@@ -26,13 +26,14 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Update
                 return operationResult.OperationFailed("چنین کالایی وجود ندارد!");
             }
 
-            var isExistUser = _mainContext.Products.SingleOrDefault(p => p.Id != input.ProductId && p.Name.Equals(input.Name));
+            var isExistUser = _mainContext.Products.SingleOrDefault(p => p.Id != input.ProductId && p.Name.Equals(input.ProductName));
+            
             if (isExistUser is not null)
             {
                 return operationResult.OperationFailed("نام کالا تکراری است!");
             }
 
-            currentProduct.Name = input.Name;
+            currentProduct.Name = input.ProductName;
             currentProduct.Description = input.Description;
             currentProduct.Price = input.Price;
             currentProduct.IsPublished = input.IsPublished;

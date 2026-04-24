@@ -104,19 +104,30 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
                     .OrderBy(d => d.Label)
                     .ToList();
 
+                //var yearSales = orders
+                //    .Where(o => o.CreationTime >= startOfYear)
+                //    .GroupBy(o => o.CreationTime.Month)
+                //    .Select(g => new ChartDataPointDto
+                //    {
+                //        Label = GetMonthName(g.Key),
+                //        Value = g.Sum(o => o.TotalAmount)
+                //    })
+                //    .OrderBy(d => d.Label)
+                //    .ToList();
+
+
                 var yearSales = orders
-                    .Where(o => o.CreationTime >= startOfYear)
-                    .GroupBy(o => o.CreationTime.Month)
-                    .Select(g => new ChartDataPointDto
-                    {
-                        Label = GetMonthName(g.Key),
-                        Value = g.Sum(o => o.TotalAmount)
-                    })
-                    .OrderBy(d => d.Label)
-                    .ToList();
+                 .GroupBy(o => new { o.CreationTime.Year, o.CreationTime.Month })
+                 .Select(g => new ChartDataPointDto
+                 {
+                     Label = $"{g.Key.Year} - {GetMonthName(g.Key.Month)}",
+                     Value = g.Sum(o => o.TotalAmount)
+                 })
+                 .OrderBy(d => d.Label)
+                 .ToList();
 
                 var output = new DashboardQueryOutputDto
-                { 
+                {
                     TotalSales = totalSales,
                     Orders = totalOrders,
                     TotalProducts = totalProducts,
@@ -193,7 +204,7 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
 
     public class ChartDataPointDto
     {
-        public string Label { get; set; } 
-        public decimal Value { get; set; }      
+        public string Label { get; set; }
+        public decimal Value { get; set; }
     }
 }

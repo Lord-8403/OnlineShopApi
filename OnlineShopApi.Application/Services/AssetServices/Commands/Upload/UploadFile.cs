@@ -29,7 +29,7 @@ namespace OnlineShopApi.Common.Upload
                 string extension = Path.GetExtension(file.FileName);
                 string filePath = Path.Combine(usage.ToString(), type.ToString(), fileName + extension);
                 using FileStream output = File.Create(Path.Combine(root, fileName + extension));
-                file.CopyToAsync(output);
+                file.CopyTo(output);
                 return filePath;
             }
             catch (Exception ex)

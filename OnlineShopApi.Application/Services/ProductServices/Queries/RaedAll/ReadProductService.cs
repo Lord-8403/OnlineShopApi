@@ -65,12 +65,15 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 ProductName = p.Name,
                 IsPublished = p.IsPublished,
                 Price = p.Price,
-                Description = p.Description,
+                //Description = p.Description,
+                AssetId = p.AssetId,
                 Entity = p.Entity,
                 Discount = p.Discount,
+                PADD = p.PADD,
                 Path = p.Asset != null ? _file.ToUri(p.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(p.CreationTime),
-                CategoryId = p.Category.Id
+                CategoryId = p.Category.Id,
+                CategoryName = p.Category.Name,
             }).ToList();
 
             return new ReadProductOutputDto

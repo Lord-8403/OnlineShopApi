@@ -14,6 +14,10 @@ namespace OnlineShopApi.Domain.Entities
 
         [Precision(18, 4)]
         public decimal Price { get; set; }
+
+        //PriceAfterDefineDiscount
+        [Precision(18, 4)]
+        public decimal PADD { get; set; }
         public string? Description { get; set; }
         public int Entity { get; set; }
         public string? CategoryId { get; set; }

@@ -37,7 +37,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDisc
 
                 s = item.Price - p;
 
-                item.Discount = s;
+                item.PADD = s;
             }
 
             _mainContext.Products.UpdateRange(products);

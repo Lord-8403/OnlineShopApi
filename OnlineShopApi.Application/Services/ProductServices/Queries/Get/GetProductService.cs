@@ -48,6 +48,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
                 Price = existProduct.Price,
                 Description = existProduct.Description,
                 Entity = existProduct.Entity,
+                PADD = existProduct.PADD,
                 Path = existProduct.Asset != null ? _file.ToUri(existProduct.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.CreationTime),
                 DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.DeletionTime)
@@ -72,6 +73,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
         public int Entity { get; set; }
         public string? CreationTime { get; set; }
         public string? DeletionTime { get; set; }
+        public decimal PADD { get; set; }
         public Uri? Path { get; set; }
     }
 }

@@ -65,7 +65,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
                 Email = u.Email,
                 Phone = u.Phone,
                 RoleName = u.Role,
-                RoleId = u.UserInRole.RoleId,
+                //RoleId = u.UserInRole.RoleId,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(u.CreationTime),
             }).ToList();
 

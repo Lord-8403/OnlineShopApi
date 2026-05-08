@@ -2,6 +2,8 @@
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Create;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Update;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;

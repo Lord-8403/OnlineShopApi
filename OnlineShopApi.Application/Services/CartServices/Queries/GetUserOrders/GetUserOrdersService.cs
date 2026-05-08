@@ -3,6 +3,7 @@ using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -43,6 +44,9 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetPayStatus
 
     public class GetUserOrdersInputDto
     {
+        [Required(ErrorMessage = "شناسه کاربر الزامی است")]
+        [RegularExpression(@"\S+", ErrorMessage = "شناسه کاربر نمی‌تواند فقط شامل فاصله یا خالی باشد")]
+        [MaxLength(50, ErrorMessage = "شناسه کاربر حداکثر 50 کاراکتر می‌تواند باشد")]
         public string UserId { get; set; }
     }
 

@@ -8,6 +8,7 @@ using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -60,6 +61,9 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
 
     public class GetProductInputDto
     {
+        [Required(ErrorMessage = "شناسه محصول الزامی است")]
+        [RegularExpression(@"\S+", ErrorMessage = "شناسه محصول نمی‌تواند خالی یا فقط شامل فاصله باشد")]
+        [MaxLength(50, ErrorMessage = "شناسه محصول حداکثر 50 کاراکتر می‌تواند باشد")]
         public string ProductId { get; set; }
     }
 

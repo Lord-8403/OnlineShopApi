@@ -1,6 +1,7 @@
 ﻿using Microsoft.IdentityModel.Abstractions;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.UserServices.Commands.Update;
 using System;
 using System.Collections.Generic;
 using System.Linq;

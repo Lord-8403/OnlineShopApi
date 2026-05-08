@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.UserServices.Commands.Create;
 using OnlineShopApi.Common.Security;
 using OnlineShopApi.Domain.Entities;
 using System;

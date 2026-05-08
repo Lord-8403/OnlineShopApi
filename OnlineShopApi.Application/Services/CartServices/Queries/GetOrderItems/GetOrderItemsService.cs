@@ -3,6 +3,7 @@ using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -41,6 +42,9 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems
 
     public class GetOrderItemsInputDto
     {
+        [Required(ErrorMessage = "شناسه الزامی است")]
+        [RegularExpression(@"\S+", ErrorMessage = "شناسه نمی‌تواند فقط شامل فاصله یا خالی باشد")]
+        [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
         public string OrderId { get; set; }
     }
 

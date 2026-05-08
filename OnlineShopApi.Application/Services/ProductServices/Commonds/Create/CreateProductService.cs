@@ -1,5 +1,6 @@
 ﻿using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Create;
 using OnlineShopApi.Domain.Entities;
 using System;
 using System.Collections.Generic;

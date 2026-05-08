@@ -22,12 +22,17 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDisc
         {
             var result = new GenericResultDto();
 
-            if (model.Discount > 100 && model.Discount < 0)
+            if (model.Discount > 100 || model.Discount < 0)
             {
                 return result.OperationFailed("لطفا عددی بین 0 تا 100 را برای اعمال تخفیف وارد کنید");
             }
 
             var products = _mainContext.Products.Where(p => !p.IsDeleted && model.ProductId.Contains(p.Id)).AsQueryable();
+
+            if (!products.Any())
+            {
+                return result.OperationFailed("چنین کالایی وجود ندارد");
+            }
 
             decimal p = 0, s = 0;
 
@@ -50,6 +55,6 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDisc
     public class DefineDiscountInputDto
     {
         public List<string> ProductId { get; set; }
-        public decimal Discount { get; set; }
+        public decimal Discount { get; set; } = 0;
     }
 }

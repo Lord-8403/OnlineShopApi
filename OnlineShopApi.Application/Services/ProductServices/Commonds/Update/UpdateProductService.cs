@@ -41,6 +41,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Update
             currentProduct.Entity = input.Entity;
             currentProduct.AssetId = input.AssetId;
             currentProduct.CategoryId = input.CategoryId;
+            currentProduct.Discount = input.Discount;
 
             _mainContext.Products.Update(currentProduct);
             _mainContext.SaveChanges();

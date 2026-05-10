@@ -44,7 +44,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
                 Name = existUser.Name,
                 Email = existUser.Email,
                 Phone = existUser.Phone,
-                Role = existUser.Role,
+                Role = $"{existUser.Role} + {existUser.UserInRole.RoleId}",
                 Path = existUser.Asset != null ? _file.ToUri(existUser.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existUser.CreationTime),
                 DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existUser.DeletionTime)

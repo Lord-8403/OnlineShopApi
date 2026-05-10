@@ -52,7 +52,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
             user.Name = model.Name;
             user.Email = model.Email;
             user.Phone = model.Phone;
-            user.AssetId = model.AssetId;
+            //user.AssetId = model.AssetId;
             user.Role = role.RoleName;
 
             _mainContext.Users.Update(user);

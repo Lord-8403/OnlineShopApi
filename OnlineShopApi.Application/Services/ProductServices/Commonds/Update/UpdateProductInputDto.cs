@@ -35,5 +35,8 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commands.Update
         [RegularExpression(@"\S+", ErrorMessage = "شناسه دسته‌بندی نمی‌تواند خالی یا فقط شامل فاصله باشد")]
         [MaxLength(50, ErrorMessage = "شناسه دسته‌بندی حداکثر 50 کاراکتر می‌تواند باشد")]
         public string CategoryId { get; set; }
+
+        [Range(0, 100, ErrorMessage = "تعداد موجودی باید بین 0 تا 100 باشد")]
+        public decimal Discount { get; set; }
     }
 }

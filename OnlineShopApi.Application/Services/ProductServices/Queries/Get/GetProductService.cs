@@ -50,9 +50,11 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
                 Description = existProduct.Description,
                 Entity = existProduct.Entity,
                 PADD = existProduct.PADD,
+                Category = $"{existProduct.CategoryName} + {existProduct.CategoryId}",
                 Path = existProduct.Asset != null ? _file.ToUri(existProduct.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.CreationTime),
-                DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.DeletionTime)
+                DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.DeletionTime),
+                AssetId = existProduct.AssetId
             };
 
             return result.OperationSuccessful(productDto);
@@ -79,5 +81,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
         public string? DeletionTime { get; set; }
         public decimal PADD { get; set; }
         public Uri? Path { get; set; }
+        public string Category { get; set; }
+        public string AssetId { get; set; }
     }
 }

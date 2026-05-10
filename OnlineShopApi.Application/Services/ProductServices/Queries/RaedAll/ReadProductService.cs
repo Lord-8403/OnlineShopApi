@@ -33,6 +33,11 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 products = products.Where(i => i.Name!.Contains(model.SearchText) || i.Description!.Contains(model.SearchText));
             }
 
+            if (!string.IsNullOrWhiteSpace(model.Category))
+            {
+                products = products.Where(p => p.CategoryId.Contains(model.Category));
+            }
+
             if (model.FromPrice.HasValue)
             {
                 products = products.Where(p => p.Price >= model.FromPrice);

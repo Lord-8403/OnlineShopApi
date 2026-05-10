@@ -50,7 +50,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
                 Description = existProduct.Description,
                 Entity = existProduct.Entity,
                 PADD = existProduct.PADD,
-                Category = $"{existProduct.CategoryName} + {existProduct.CategoryId}",
+                Category = $"name: {existProduct.CategoryName}, id: {existProduct.CategoryId}",
                 Path = existProduct.Asset != null ? _file.ToUri(existProduct.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.CreationTime),
                 DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.DeletionTime),

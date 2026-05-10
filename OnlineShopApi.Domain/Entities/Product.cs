@@ -25,10 +25,11 @@ namespace OnlineShopApi.Domain.Entities
 
         [Precision(18, 4)]
         public decimal Discount { get; set; }
-        //public int? Rate { get; set; }
+        public double? AverageRating  { get; set; }
         public string? AssetId { get; set; }
         public Asset Asset { get; set; }
         public Category? Category { get; set; }
         public ICollection<CartItem> CartItems { get; set; } = new List<CartItem>();
+        public ICollection<Rating> Ratings { get; set; } = new List<Rating>();
     }
 }

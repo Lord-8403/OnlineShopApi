@@ -59,6 +59,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
                 Entity = existProduct.Entity,
                 PADD = existProduct.PADD,
                 Category = cate,
+                Rate = existProduct.AverageRating,
                 Path = existProduct.Asset != null ? _file.ToUri(existProduct.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.CreationTime),
                 DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.DeletionTime),
@@ -89,7 +90,8 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
         public string? DeletionTime { get; set; }
         public decimal PADD { get; set; }
         public Uri? Path { get; set; }
-        public Category? Category { get; set; } 
+        public double? Rate { get; set; }
+        public Category? Category { get; set; }
         public string AssetId { get; set; }
     }
 

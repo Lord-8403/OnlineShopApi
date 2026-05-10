@@ -7,6 +7,7 @@ using OnlineShopApi.Application.Services.ProductServices.Commands.Update;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.Rate;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
@@ -29,6 +30,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IReadCategoryService _readCategoryService;
         private readonly IEditCategoryService _editCategoryService;
         private readonly IDefineDiscountService _defineDiscountService;
+        private readonly IRatingProductService _ratingProductService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
@@ -39,7 +41,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             IGetProductService getProductService,
             IReadCategoryService readCategoryService,
             IEditCategoryService editCategoryService,
-            IDefineDiscountService defineDiscountService)
+            IDefineDiscountService defineDiscountService,
+            IRatingProductService ratingProductService)
         {
             _createProductService = createProductService;
             _readProductService = readProductService;
@@ -52,6 +55,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _readCategoryService = readCategoryService;
             _editCategoryService = editCategoryService;
             _defineDiscountService = defineDiscountService;
+            _ratingProductService = ratingProductService;
         }
 
         [JwtAuthorize("CreateProduct")]
@@ -137,6 +141,13 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult DefineDiscount(DefineDiscountInputDto model)
         {
             var result = _defineDiscountService.Define(model);
+            return Ok(result);
+        }
+
+        [HttpPost("RatingProduct")]
+        public IActionResult Rating(RatingProductInputDto model)
+        {
+            var result = _ratingProductService.Rating(model);
             return Ok(result);
         }
     }

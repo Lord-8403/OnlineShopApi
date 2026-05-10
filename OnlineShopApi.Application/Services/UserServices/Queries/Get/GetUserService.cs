@@ -45,13 +45,19 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
                 return result.OperationFailed(" نقش کاربر پیدا نشد");
             }
 
+            var role = new Role
+            {
+                Name = existUser.Role,
+                Id = userRole.RoleId
+            };
+
             var userDto = new GetUserDto
             {
                 Id = existUser.Id,
                 Name = existUser.Name,
                 Email = existUser.Email,
                 Phone = existUser.Phone,
-                Role = $"name: {existUser.Role}, id: {userRole.RoleId}",
+                Role = role,
                 Path = existUser.Asset != null ? _file.ToUri(existUser.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existUser.CreationTime),
                 DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existUser.DeletionTime)
@@ -72,9 +78,15 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
         public string? Name { get; set; }
         public string? Email { get; set; }
         public string? Phone { get; set; }
-        public string? Role { get; set; }
         public string? CreationTime { get; set; }
         public string? DeletionTime { get; set; }
+        public Role Role { get; set; }
         public Uri? Path { get; set; }
+    }
+
+    public class Role
+    {
+        public string Name { get; set; }
+        public string Id { get; set; }
     }
 }

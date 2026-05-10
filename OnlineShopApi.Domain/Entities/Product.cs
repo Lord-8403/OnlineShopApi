@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace OnlineShopApi.Domain.Entities
 {
     public class Product : BaseEntity
-    {   
+    {
         public string? Name { get; set; }
         public bool IsPublished { get; set; }
 
@@ -25,6 +25,7 @@ namespace OnlineShopApi.Domain.Entities
 
         [Precision(18, 4)]
         public decimal Discount { get; set; }
+        //public int? Rate { get; set; }
         public string? AssetId { get; set; }
         public Asset Asset { get; set; }
         public Category? Category { get; set; }

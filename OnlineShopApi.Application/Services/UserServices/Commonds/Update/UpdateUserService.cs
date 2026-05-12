@@ -24,7 +24,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
 
             var user = _mainContext.Users.SingleOrDefault(u => u.Id.Equals(model.UserId));
 
-            var role = _mainContext.Roles.SingleOrDefault(r => r.Id == model.Role);
+            var role = _mainContext.Roles.SingleOrDefault(r => r.Id == model.RoleId);
 
             if (role is null)
             {
@@ -49,11 +49,14 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
                 operationResult.OperationFailed("شماره تلفن تکراری می باشد");
             }
 
+            var userInRole = _mainContext.UserInRoles.SingleOrDefault(r => r.UserId == model.UserId);
+
             user.Name = model.Name;
             user.Email = model.Email;
             user.Phone = model.Phone;
             //user.AssetId = model.AssetId;
             user.Role = role.RoleName;
+            userInRole.RoleId = model.RoleId;
 
             _mainContext.Users.Update(user);
             _mainContext.SaveChanges();

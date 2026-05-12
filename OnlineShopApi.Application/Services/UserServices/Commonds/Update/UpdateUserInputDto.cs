@@ -31,6 +31,6 @@ namespace OnlineShopApi.Application.Services.UserServices.Commands.Update
         [Required(ErrorMessage = "نقش کاربر الزامی است")]
         [RegularExpression(@"\S+", ErrorMessage = "نقش کاربر نمی‌تواند خالی یا فقط شامل فاصله باشد")]
         [MaxLength(50, ErrorMessage = "نقش کاربر حداکثر 50 کاراکتر می‌تواند باشد")]
-        public string Role { get; set; }
+        public string RoleId { get; set; }
     }
 }

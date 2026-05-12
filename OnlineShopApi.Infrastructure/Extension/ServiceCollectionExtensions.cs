@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.AssetServices.Commands.Upload;
+using OnlineShopApi.Application.Services.AssetServices.Queries.Get;
 using OnlineShopApi.Application.Services.Auth.GetRefreshTokenService;
 using OnlineShopApi.Application.Services.Auth.Login;
 using OnlineShopApi.Application.Services.Auth.LogoutService;
@@ -8,16 +10,20 @@ using OnlineShopApi.Application.Services.CartServices.Commands.AddToCart;
 using OnlineShopApi.Application.Services.CartServices.Commands.ChangeQuantity;
 using OnlineShopApi.Application.Services.CartServices.Commands.Pay;
 using OnlineShopApi.Application.Services.CartServices.Commands.RemoveFromCart;
+using OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems;
+using OnlineShopApi.Application.Services.CartServices.Queries.GetPayStatus;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
 using OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll;
-using OnlineShopApi.Application.Services.Dashbord.Queries.Get;
+using OnlineShopApi.Application.Services.Dashboard.Queries.Get;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.RemovePermission;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.SetPermission;
 using OnlineShopApi.Application.Services.PermissionServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.Rate;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
@@ -32,6 +38,7 @@ using OnlineShopApi.Application.Services.UserServices.Queries.Get;
 using OnlineShopApi.Application.Services.UserServices.Queries.Read;
 using OnlineShopApi.Common.DateTimes;
 using OnlineShopApi.Common.Security;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 using OnlineShopApi.Persistence.Contexts;
 
@@ -71,13 +78,20 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IGetUserService, GetUserService>();
             services.AddScoped<IRemovePermissionService, RemovePermissionService>();
             services.AddScoped<IReadRolesService, ReadRolesService>();
-            services.AddScoped<IDashboardQuery, DashbordQuery>();
+            services.AddScoped<IDashboardQuery, DashboardQuery>();
+            services.AddScoped<IUploadAsset, UploadAsset>();
+            services.AddScoped<IGetAssetService, GetAssetService>();
+            services.AddScoped<IGetUserOrdersService, GetUserOrdersService>();
+            services.AddScoped<IGetOrderItemsService, GetOrderItemsService>();
+            services.AddScoped<IDefineDiscountService, DefineDiscountService>();
+            services.AddScoped<IRatingProductService, RatingProductService>();
             services.AddScoped<IMainContext, MainContext>();
 
             //AddSingleton
             services.AddSingleton<IGregorianDateToPersian, GregorianDateToPersian>();
             services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
             services.AddSingleton<IPolicyCache, PolicyCache>();
+            services.AddSingleton<IUploadFile, UploadFile>();
 
             //Other
 

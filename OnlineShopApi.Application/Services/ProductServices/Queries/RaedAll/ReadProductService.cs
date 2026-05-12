@@ -1,7 +1,10 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.DateTimes;
 using OnlineShopApi.Common.Pagination;
+using OnlineShopApi.Common.Upload;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,18 +17,25 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
     {
         private readonly IMainContext _context;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
-        public ReadProductService(IMainContext context, IGregorianDateToPersian gregorianDateToPersian)
+        private readonly FileConfiguration _file;
+        public ReadProductService(IMainContext context, IGregorianDateToPersian gregorianDateToPersian, IOptions<FileConfiguration> file)
         {
             _context = context;
             _gregorianDateToPersian = gregorianDateToPersian;
+            _file = file.Value;
         }
         public ReadProductOutputDto ReadAll(ReadProductInputDto model)
         {
-            var products = _context.Products.Where(d => !d.IsDeleted).AsQueryable();
+            var products = _context.Products.Include(p => p.Asset).Where(d => !d.IsDeleted).AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(model.SearchText))
             {
                 products = products.Where(i => i.Name!.Contains(model.SearchText) || i.Description!.Contains(model.SearchText));
+            }
+
+            if (!string.IsNullOrWhiteSpace(model.Category))
+            {
+                products = products.Where(p => p.CategoryId.Contains(model.Category));
             }
 
             if (model.FromPrice.HasValue)
@@ -59,11 +69,16 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 ProductId = p.Id,
                 ProductName = p.Name,
                 IsPublished = p.IsPublished,
-                ProductPrice = p.Price,
-                Description = p.Description,
+                Price = p.Price,
+                //Description = p.Description,
+                AssetId = p.AssetId,
                 Entity = p.Entity,
+                Discount = p.Discount,
+                PADD = p.PADD,
+                Path = p.Asset != null ? _file.ToUri(p.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(p.CreationTime),
-                CategoryName = p.CategoryName
+                CategoryId = p.Category.Id,
+                CategoryName = p.Category.Name,
             }).ToList();
 
             return new ReadProductOutputDto

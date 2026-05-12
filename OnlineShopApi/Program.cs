@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using OnlineShopApi.Application.Extensions;
@@ -6,10 +7,21 @@ using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Common.DateTimes;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Persistence.Contexts;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 104857600; // 100 مگابایت
+});
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = 104857600; // 100 مگابایت
+});
 
 builder.Services.AddEndpointsApiExplorer();
 
@@ -41,7 +53,10 @@ builder.Services.AddSwaggerGen(options =>
     });
 });
 
-// Add services to the container.
+builder.Services.Configure<FileConfiguration>(d =>
+{
+    d.Root = builder.Environment.WebRootPath;
+});
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -98,9 +113,11 @@ app.MapGet("/", context =>
     return Task.CompletedTask;
 });
 
+app.UseCors("AllowAll");
+
 //app.UseHttpsRedirection();
 
-app.UseCors("AllowAll");
+app.UseStaticFiles();
 
 app.UseAuthentication();
 

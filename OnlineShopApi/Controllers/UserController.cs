@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopApi.Application.Interfaces;
-using OnlineShopApi.Application.Services.UserServices.Commonds.Create;
-using OnlineShopApi.Application.Services.UserServices.Commonds.Update;
+using OnlineShopApi.Application.Services.UserServices.Commands.Create;
+using OnlineShopApi.Application.Services.UserServices.Commands.Update;
 using OnlineShopApi.Application.Services.UserServices.Queries.Get;
 using OnlineShopApi.Application.Services.UserServices.Queries.Read;
 using OnlineShopApi.Common.Security;

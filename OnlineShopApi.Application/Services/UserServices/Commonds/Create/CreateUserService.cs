@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.UserServices.Commands.Create;
 using OnlineShopApi.Common.Security;
 using OnlineShopApi.Domain.Entities;
 using System;
@@ -26,7 +27,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
         {
             var operationResult = new GenericResultDto();
 
-            var userExist = _mainContext.Users.SingleOrDefault(s => s.Email == input.Email);
+            var userExist = _mainContext.Users.SingleOrDefault(s => s.Email == input.Email && !s.IsDeleted);
 
             var roleExist = _mainContext.Roles.SingleOrDefault(p => p.Id == input.RoleId);
 
@@ -48,6 +49,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
                 Password = hash,
                 Email = input.Email,
                 Phone = input.Phone,
+                AssetId = input.AssetId,
                 Role = roleExist.RoleName,
             };
 

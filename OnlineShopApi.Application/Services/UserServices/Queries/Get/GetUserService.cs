@@ -1,6 +1,9 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.DateTimes;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -14,30 +17,48 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
     {
         private readonly IMainContext _mainContext;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
-        public GetUserService(IMainContext mainContext, IGregorianDateToPersian gregorianDateToPersian)
+        private readonly FileConfiguration _file;
+        public GetUserService(IMainContext mainContext,
+            IGregorianDateToPersian gregorianDateToPersian,
+             IOptions<FileConfiguration> file)
         {
             _mainContext = mainContext;
             _gregorianDateToPersian = gregorianDateToPersian;
+            _file = file.Value;
         }
 
         public GenericResultDto<GetUserDto> GetUser(GetUserInputDto input)
         {
             var result = new GenericResultDto<GetUserDto>();
 
-            var existUser = _mainContext.Users.SingleOrDefault(p => p.Id == input.UserId && !p.IsDeleted);
+            var existUser = _mainContext.Users.Include(u => u.Asset).SingleOrDefault(p => p.Id == input.UserId && !p.IsDeleted);
+
+            var userRole = _mainContext.UserInRoles.SingleOrDefault(uir => uir.UserId == existUser.Id);
 
             if (existUser == null)
             {
                 return result.OperationFailed("کاربر پیدا نشد");
             }
 
-            var userDto = new GetUserDto 
-            { 
+            if (userRole == null)
+            {
+                return result.OperationFailed(" نقش کاربر پیدا نشد");
+            }
+
+            var role = new Role
+            {
+                Name = existUser.Role,
+                Id = userRole.RoleId
+            };
+
+            var userDto = new GetUserDto
+            {
                 Id = existUser.Id,
                 Name = existUser.Name,
                 Email = existUser.Email,
                 Phone = existUser.Phone,
-                Role = existUser.Role,
+                Role = role,
+                Path = existUser.Asset != null ? _file.ToUri(existUser.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existUser.CreationTime),
                 DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existUser.DeletionTime)
             };
@@ -57,8 +78,15 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
         public string? Name { get; set; }
         public string? Email { get; set; }
         public string? Phone { get; set; }
-        public string? Role { get; set; }
         public string? CreationTime { get; set; }
         public string? DeletionTime { get; set; }
+        public Role Role { get; set; }
+        public Uri? Path { get; set; }
+    }
+
+    public class Role
+    {
+        public string Name { get; set; }
+        public string Id { get; set; }
     }
 }

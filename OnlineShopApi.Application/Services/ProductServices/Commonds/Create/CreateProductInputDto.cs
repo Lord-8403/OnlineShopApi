@@ -1,21 +1,36 @@
 ﻿using Microsoft.AspNetCore.Http;
 using OnlineShopApi.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
 
-namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Create
+namespace OnlineShopApi.Application.Services.ProductServices.Commands.Create
 {
     public class CreateProductInputDto
     {
-        public string? Name { get; set; }
+        [Required(ErrorMessage = "نام محصول الزامی است")]
+        [RegularExpression(@"\S+", ErrorMessage = "نام محصول نمی‌تواند خالی یا فقط شامل فاصله باشد")]
+        [MinLength(2, ErrorMessage = "نام محصول باید حداقل 2 کاراکتر باشد")]
+        [MaxLength(100, ErrorMessage = "نام محصول حداکثر 100 کاراکتر می‌تواند باشد")]
+        public string Name { get; set; }
+
+        [MaxLength(1000, ErrorMessage = "توضیحات محصول حداکثر 1000 کاراکتر می‌تواند باشد")]
         public string? Description { get; set; }
-        public int Price { get; set; }
+
+        [Required(ErrorMessage = "قیمت محصول الزامی است")]
+        [Range(0, 1000000000, ErrorMessage = "قیمت محصول باید بین 0 تا 1,000,000,000 باشد")]
+        public decimal Price { get; set; }
+
         public bool IsPublished { get; set; }
+
+        [Required(ErrorMessage = "تعداد موجودی الزامی است")]
+        [Range(0, 100000, ErrorMessage = "تعداد موجودی باید بین 0 تا 100,000 باشد")]
         public int Entity { get; set; }
-        //public IFormFile? Image { get; set; }
+
+        [MaxLength(50, ErrorMessage = "شناسه فایل حداکثر 50 کاراکتر می‌تواند باشد")]
+        public string? AssetId { get; set; }
+
+        [Required(ErrorMessage = "شناسه دسته‌بندی الزامی است")]
+        [RegularExpression(@"\S+", ErrorMessage = "شناسه دسته‌بندی نمی‌تواند خالی یا فقط شامل فاصله باشد")]
+        [MaxLength(50, ErrorMessage = "شناسه دسته‌بندی حداکثر 50 کاراکتر می‌تواند باشد")]
         public string? CategoryId { get; set; }
     }
 }

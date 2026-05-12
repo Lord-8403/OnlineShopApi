@@ -4,6 +4,8 @@ using OnlineShopApi.Application.Services.CartServices.Commands.AddToCart;
 using OnlineShopApi.Application.Services.CartServices.Commands.ChangeQuantity;
 using OnlineShopApi.Application.Services.CartServices.Commands.Pay;
 using OnlineShopApi.Application.Services.CartServices.Commands.RemoveFromCart;
+using OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems;
+using OnlineShopApi.Application.Services.CartServices.Queries.GetPayStatus;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
 using OnlineShopApi.Common.Security;
 
@@ -18,19 +20,25 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IReadUserCartService _readUserCartService;
         private readonly IChangeQuantityService _changeQuantityService;
         private readonly IRemoveFromCartService _removeFromCartService;
+        private readonly IGetUserOrdersService _getUserOrdersService;
+        private readonly IGetOrderItemsService _getOrderItemsService;
 
         public CartController(
             IAddToCartService addToCartService,
             IPayService payService,
             IReadUserCartService readUserCartService,
             IChangeQuantityService changeQuantityService,
-            IRemoveFromCartService removeFromCartService)
+            IRemoveFromCartService removeFromCartService,
+            IGetUserOrdersService getUserOrdersService,
+            IGetOrderItemsService getOrderItemsService)
         {
             _addToCartService = addToCartService;
             _payService = payService;
             _readUserCartService = readUserCartService;
             _changeQuantityService = changeQuantityService;
             _removeFromCartService = removeFromCartService;
+            _getUserOrdersService = getUserOrdersService;
+            _getOrderItemsService = getOrderItemsService;
         }
 
         [JwtAuthorize("AddToCart")]
@@ -70,6 +78,20 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult RemoveItem([FromBody] RemoveFromCartInputDto input)
         {
             var result = _removeFromCartService.RemoveItem(input);
+            return Ok(result);
+        }
+
+        [HttpGet("GetOrders")]
+        public IActionResult GetOrder([FromQuery] GetUserOrdersInputDto input)
+        {
+            var result = _getUserOrdersService.Get(input);
+            return Ok(result);
+        }
+
+        [HttpGet("GetOrderItems")]
+        public IActionResult GetOrderItems([FromQuery] GetOrderItemsInputDto input)
+        {
+            var result = _getOrderItemsService.Get(input);
             return Ok(result);
         }
     }

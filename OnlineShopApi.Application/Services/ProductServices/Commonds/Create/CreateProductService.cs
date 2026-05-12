@@ -1,5 +1,6 @@
 ﻿using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Create;
 using OnlineShopApi.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -45,6 +46,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Create
                 Entity = input.Entity,
                 IsPublished = input.IsPublished,
                 CategoryId = input.CategoryId,
+                AssetId = input.AssetId,
                 CategoryName = category.Name
             };
 

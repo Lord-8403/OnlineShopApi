@@ -30,26 +30,25 @@ namespace OnlineShopApi.Application.Services.Auth.Login
             var operationResult = new LoginOutputDto();
 
             var user = _mainContext.Users.SingleOrDefault(p => p.Email == model.Email && !p.IsDeleted);
-
+            
             if (user == null)
             {
                 return new LoginOutputDto
                 {
                     IsSuccess = false,
-                    Message = "نام کاربری پیدا نشد",
+                    Message = "نام کاربری یا رمز عبور اشتباه است",
                     AccessToken = null,
                     UserId = null
                 };
             }
-
             var IsPasswordValid = _passwordHasher.VerifyPassword(model.Password, user.Password);
 
-            if (!IsPasswordValid)
+            if (!IsPasswordValid || user == null)
             {
                 return new LoginOutputDto
                 {
                     IsSuccess = false,
-                    Message = "رمز عبور اشتباه",
+                    Message = "نام کاربری یا رمز عبور اشتباه است",
                     AccessToken = null,
                     UserId = null
                 };
@@ -64,7 +63,7 @@ namespace OnlineShopApi.Application.Services.Auth.Login
             var refreshToken = _jwtTokenGenerator.GenerateRefreshToken();
 
             var accessToken = _jwtTokenGenerator.GenerateAccessToken(user.Id.ToString(), permissions);
-            
+
             user.RefreshToken = refreshToken;
             _mainContext.Users.Update(user);
             _mainContext.SaveChanges();

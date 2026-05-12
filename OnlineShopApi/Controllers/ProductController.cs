@@ -2,8 +2,12 @@
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Create;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Update;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.Rate;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
@@ -25,6 +29,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IGetProductService _getProductService;
         private readonly IReadCategoryService _readCategoryService;
         private readonly IEditCategoryService _editCategoryService;
+        private readonly IDefineDiscountService _defineDiscountService;
+        private readonly IRatingProductService _ratingProductService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
@@ -34,7 +40,9 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             IUpdateProductEntityService updateProductEntityService,
             IGetProductService getProductService,
             IReadCategoryService readCategoryService,
-            IEditCategoryService editCategoryService)
+            IEditCategoryService editCategoryService,
+            IDefineDiscountService defineDiscountService,
+            IRatingProductService ratingProductService)
         {
             _createProductService = createProductService;
             _readProductService = readProductService;
@@ -46,6 +54,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _getProductService = getProductService;
             _readCategoryService = readCategoryService;
             _editCategoryService = editCategoryService;
+            _defineDiscountService = defineDiscountService;
+            _ratingProductService = ratingProductService;
         }
 
         [JwtAuthorize("CreateProduct")]
@@ -123,6 +133,21 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult UpdateCategory([FromQuery] EditCategoryInputDto model)
         {
             var result = _editCategoryService.EditCategory(model);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("DefineDiscount")]
+        [HttpPost("DefineDiscount")]
+        public IActionResult DefineDiscount(DefineDiscountInputDto model)
+        {
+            var result = _defineDiscountService.Define(model);
+            return Ok(result);
+        }
+
+        [HttpPost("RatingProduct")]
+        public IActionResult Rating(RatingProductInputDto model)
+        {
+            var result = _ratingProductService.Rating(model);
             return Ok(result);
         }
     }

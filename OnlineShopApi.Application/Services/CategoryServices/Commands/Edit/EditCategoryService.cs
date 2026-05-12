@@ -2,6 +2,7 @@
 using OnlineShopApi.Application.Interfaces;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -30,6 +31,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Edit
             category.Name = dto.CategoryName;
 
             _mainContext.Categories.Update(category);
+            _mainContext.SaveChanges();
 
             return result.OperationSuccessful("نام جدید ثبت شد");
         }
@@ -37,7 +39,15 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Edit
 
     public class EditCategoryInputDto
     {
+        [Required(ErrorMessage = "شناسه الزامی است")]
+        [RegularExpression(@"\S+", ErrorMessage = "شناسه نمی‌تواند فقط شامل فاصله یا خالی باشد")]
+        [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
         public string? CategoryId { get; set; }
-        public string? CategoryName { get; set; }
+
+        [Required(ErrorMessage = "نام دسته‌بندی الزامی است")]
+        [RegularExpression(@"\S+", ErrorMessage = "نام دسته‌بندی نمی‌تواند خالی یا فقط فاصله باشد")]
+        [MinLength(2, ErrorMessage = "نام دسته‌بندی باید حداقل 2 کاراکتر باشد")]
+        [MaxLength(100, ErrorMessage = "نام دسته‌بندی حداکثر 100 کاراکتر می‌تواند باشد")]
+        public string CategoryName { get; set; }
     }
 }

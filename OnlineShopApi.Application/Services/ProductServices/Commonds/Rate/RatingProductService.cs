@@ -1,14 +1,10 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Rate
+namespace OnlineShopApi.Application.Services.ProductServices.Commands.Rate
 {
     public class RatingProductService : IRatingProductService
     {
@@ -22,83 +18,65 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Rate
         {
             var result = new GenericResultDto();
 
-            if (string.IsNullOrEmpty(model.ProductId))
-            {
-
-                return result.OperationFailed("شناسه کالا معتبر نیست");
-            }
-
-            if (string.IsNullOrEmpty(model.UserId))
-            {
-
-                return result.OperationFailed("شناسه کاربر معتبر نیست");
-            }
-
             var existProduct = _mainContext.Products.SingleOrDefault(p => p.Id == model.ProductId && !p.IsDeleted);
-
+            
             if (existProduct is null)
-            {
-                return result.OperationFailed("کالای مورد نظر یافت نشد");
-            }
+                return result.OperationFailed("کالای مورد نظر پیدا نشد");
 
             var existUser = _mainContext.Users.SingleOrDefault(u => u.Id == model.UserId && !u.IsDeleted);
-
+            
             if (existUser is null)
+                return result.OperationFailed("کاربر پیدا نشد");
+
+            var existingComment = _mainContext.CommentRatings.SingleOrDefault(c => c.UserId == model.UserId && c.ProductId == model.ProductId && !c.IsDeleted);
+
+            if (existingComment is not null)
             {
-                return result.OperationFailed("کاربر یافت نشد");
+                return result.OperationFailed("شما قبلا درباره این محصول دیدگاه ثبت کردید");
+            }
+            else
+            {
+                var newComment = new CommentRating
+                {
+                    UserId = model.UserId,
+                    ProductId = model.ProductId,
+                    Rating = model.Score,
+                    Comment = model.Comment
+                };
+                _mainContext.CommentRatings.Add(newComment);
             }
 
-            var duplicatePoints = _mainContext.Ratings.SingleOrDefault(dp => dp.UserId == model.UserId && dp.ProductId == model.ProductId);
-
-            if (duplicatePoints is not null)
-            {
-                duplicatePoints.Value = model.Score;
-                _mainContext.Ratings.Update(duplicatePoints);
-                _mainContext.SaveChanges(); 
-
-                var AllRates = _mainContext.Ratings.Where(r => r.ProductId == model.ProductId);
-                var NewAverage = AllRates.Any() ? AllRates.Average(v => v.Value) : model.Score;
-
-                existProduct.AverageRating = NewAverage;
-                _mainContext.Products.Update(existProduct);
-                _mainContext.SaveChanges();
-
-                return result.OperationSuccessful("امتیاز شما ثبت شد");
-            }
-
-            var newRating = new Rating
-            {
-                UserId = model.UserId,
-                ProductId = model.ProductId,
-                Value = model.Score
-            };
-
-            _mainContext.Ratings.Add(newRating);
             _mainContext.SaveChanges();
 
-            var allRates = _mainContext.Ratings.Where(r => model.ProductId == r.ProductId);
+            var allRatings = _mainContext.CommentRatings
+                .Where(c => c.ProductId == model.ProductId && !c.IsDeleted)
+                .Select(c => (double)c.Rating)
+                .ToList();
 
-            var newAverage = allRates.Any() ? allRates.Average(v => v.Value) : model.Score;
+            var newAverage = allRatings.Any() ? allRatings.Average() : model.Score;
 
             existProduct.AverageRating = newAverage;
-
             _mainContext.Products.Update(existProduct);
             _mainContext.SaveChanges();
 
             return result.OperationSuccessful("امتیاز شما ثبت شد");
         }
     }
+
     public class RatingProductInputDto
     {
-        [RegularExpression(@"\S+", ErrorMessage = "شناسه کالا نمی‌تواند خالی یا فقط شامل فاصله باشد")]
+        [Required(ErrorMessage = "شناسه محصول الزامی است")]
         [MaxLength(50, ErrorMessage = "شناسه کالا حداکثر 50 کاراکتر می‌تواند باشد")]
         public string? ProductId { get; set; }
 
-        [RegularExpression(@"\S+", ErrorMessage = "شناسه کاربر نمی‌تواند خالی یا فقط شامل فاصله باشد")]
+        [Required(ErrorMessage = "شناسه کاربر الزامی است")]
         [MaxLength(50, ErrorMessage = "شناسه کاربر حداکثر 50 کاراکتر می‌تواند باشد")]
         public string? UserId { get; set; }
 
-        [Range(0, 5, ErrorMessage = "امتیاز باید از 1 تا 5 باشد")]
+        [Range(1, 5, ErrorMessage = "امتیاز باید از 1 تا 5 باشد")]
         public int Score { get; set; }
+
+        [MaxLength(1000, ErrorMessage = "نظر شما حداکثر 1000 کاراکتر می‌تواند باشد")]
+        public string Comment { get; set; }
     }
 }

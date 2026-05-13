@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Abstractions;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;

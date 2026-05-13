@@ -39,17 +39,22 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
             var currentEmailUser = _mainContext.Users.SingleOrDefault(cu => cu.Id != model.UserId && cu.Email == model.Email);
             var currentPhoneUser = _mainContext.Users.SingleOrDefault(cu => cu.Id != model.UserId && cu.Phone == model.Phone);
 
-            if(currentEmailUser is not null)
+            if (currentEmailUser is not null)
             {
                 operationResult.OperationFailed("ایمیل تکراری می باشد");
             }
 
-            if(currentPhoneUser is not null)
+            if (currentPhoneUser is not null)
             {
                 operationResult.OperationFailed("شماره تلفن تکراری می باشد");
             }
 
             var userInRole = _mainContext.UserInRoles.SingleOrDefault(r => r.UserId == model.UserId);
+
+            if (userInRole is null)
+            {
+                return operationResult.OperationFailed("not found");
+            }
 
             user.Name = model.Name;
             user.Email = model.Email;

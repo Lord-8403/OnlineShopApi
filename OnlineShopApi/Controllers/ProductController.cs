@@ -7,7 +7,7 @@ using OnlineShopApi.Application.Services.ProductServices.Commands.Update;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
-using OnlineShopApi.Application.Services.ProductServices.Commonds.Rate;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Rate;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;

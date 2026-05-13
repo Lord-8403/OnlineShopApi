@@ -1,5 +1,5 @@
 ﻿using OnlineShop.Common.GenericDtos;
-using OnlineShopApi.Application.Services.ProductServices.Commonds.Rate;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Rate;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -12,7 +12,7 @@ using OnlineShopApi.Persistence.Contexts;
 namespace OnlineShopApi.Persistence.Migrations
 {
     [DbContext(typeof(MainContext))]
-    [Migration("20260420193128_Init")]
+    [Migration("20260513101945_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -157,6 +157,48 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.ToTable("Categories");
                 });
 
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.CommentRating", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Comment")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ProductId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<double>("Rating")
+                        .HasColumnType("float");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("UserId");
+
+                    b.HasIndex("ProductId", "Rating");
+
+                    b.ToTable("CommentRatings");
+                });
+
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Order", b =>
                 {
                     b.Property<string>("Id")
@@ -269,6 +311,9 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<string>("AssetId")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<double?>("AverageRating")
+                        .HasColumnType("float");
+
                     b.Property<string>("CategoryId")
                         .HasColumnType("nvarchar(450)");
 
@@ -302,6 +347,10 @@ namespace OnlineShopApi.Persistence.Migrations
 
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("PADD")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Price")
                         .HasPrecision(18, 4)
@@ -470,6 +519,25 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.CommentRating", b =>
+                {
+                    b.HasOne("OnlineShopApi.Domain.Entities.Product", "Product")
+                        .WithMany("CommentRatings")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("OnlineShopApi.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Order", b =>
                 {
                     b.HasOne("OnlineShopApi.Domain.Entities.User", "User")
@@ -543,6 +611,8 @@ namespace OnlineShopApi.Persistence.Migrations
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Product", b =>
                 {
                     b.Navigation("CartItems");
+
+                    b.Navigation("CommentRatings");
                 });
 
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.User", b =>

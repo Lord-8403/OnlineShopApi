@@ -12,6 +12,8 @@ using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Common.Security;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.EditComment;
+using OnlineShopApi.Application.Services.ProductServices.Queries.GetComments;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 {
@@ -31,6 +33,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IEditCategoryService _editCategoryService;
         private readonly IDefineDiscountService _defineDiscountService;
         private readonly IRatingProductService _ratingProductService;
+        private readonly IEditCommentService _editCommentService;
+        private readonly IGetCommentsService _getCommentsService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
@@ -42,7 +46,9 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             IReadCategoryService readCategoryService,
             IEditCategoryService editCategoryService,
             IDefineDiscountService defineDiscountService,
-            IRatingProductService ratingProductService)
+            IRatingProductService ratingProductService,
+            IEditCommentService editCommentService,
+            IGetCommentsService getCommentsService)
         {
             _createProductService = createProductService;
             _readProductService = readProductService;
@@ -56,6 +62,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _editCategoryService = editCategoryService;
             _defineDiscountService = defineDiscountService;
             _ratingProductService = ratingProductService;
+            _editCommentService = editCommentService;
+            _getCommentsService = getCommentsService;
         }
 
         [JwtAuthorize("CreateProduct")]
@@ -148,6 +156,20 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult Rating(RatingProductInputDto model)
         {
             var result = _ratingProductService.Rating(model);
+            return Ok(result);
+        }
+
+        [HttpPut("EditComment")]
+        public IActionResult UpdateComment(EditCommentInputDto input)
+        {
+            var result = _editCommentService.EditComment(input);
+            return Ok(result);
+        }
+
+        [HttpGet("GetComments")]
+        public IActionResult GetComments(GetCommentsInputDto model)
+        {
+            var result = _getCommentsService.GetComments(model);
             return Ok(result);
         }
     }

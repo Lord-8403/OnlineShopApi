@@ -40,7 +40,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commands.Rate
                 {
                     UserId = model.UserId,
                     ProductId = model.ProductId,
-                    Rating = model.Score,
+                    Rate = model.Score,
                     Comment = model.Comment
                 };
                 _mainContext.CommentRatings.Add(newComment);
@@ -50,7 +50,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commands.Rate
 
             var allRatings = _mainContext.CommentRatings
                 .Where(c => c.ProductId == model.ProductId && !c.IsDeleted)
-                .Select(c => (double)c.Rating)
+                .Select(c => (double)c.Rate)
                 .ToList();
 
             var newAverage = allRatings.Any() ? allRatings.Average() : model.Score;

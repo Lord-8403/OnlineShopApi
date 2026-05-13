@@ -41,6 +41,8 @@ using OnlineShopApi.Common.Security;
 using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 using OnlineShopApi.Persistence.Contexts;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.EditComment;
+using OnlineShopApi.Application.Services.ProductServices.Queries.GetComments;
 
 namespace OnlineShopApi.Application.Extensions
 {
@@ -85,6 +87,8 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IGetOrderItemsService, GetOrderItemsService>();
             services.AddScoped<IDefineDiscountService, DefineDiscountService>();
             services.AddScoped<IRatingProductService, RatingProductService>();
+            services.AddScoped<IEditCommentService, EditCommentService>();
+            services.AddScoped<IGetCommentsService, GetCommentsService>();
             services.AddScoped<IMainContext, MainContext>();
 
             //AddSingleton

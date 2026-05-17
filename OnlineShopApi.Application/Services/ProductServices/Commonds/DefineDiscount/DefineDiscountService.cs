@@ -34,21 +34,29 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDisc
                 return result.OperationFailed("چنین کالایی وجود ندارد");
             }
 
-            decimal p = 0, s = 0;
-
-            foreach (var item in products)
+            try
             {
-                p = (item.Price * model.Discount) / 100;
+                decimal p = 0, s = 0;
 
-                s = item.Price - p;
+                foreach (var item in products)
+                {
+                    p = (item.Price * model.Discount) / 100;
 
-                item.PADD = s;
+                    s = item.Price - p;
+
+                    item.PADD = s;
+                    _mainContext.Products.Update(item);
+                }
+
+                //_mainContext.Products.UpdateRange(products);
+                _mainContext.SaveChanges();
+
+                return result.OperationSuccessful("تخفیف با موفقیت اعمال شد");
             }
-
-            _mainContext.Products.UpdateRange(products);
-            _mainContext.SaveChanges();
-
-            return result.OperationSuccessful("تخفیف با موفقیت اعمال شد");
+            catch (Exception ex)
+            {
+                return result.OperationFailed(ex.Message);
+            }
         }
     }
 

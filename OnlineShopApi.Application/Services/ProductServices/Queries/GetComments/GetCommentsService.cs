@@ -1,4 +1,5 @@
-﻿using OnlineShopApi.Application.Interfaces;
+﻿using OnlineShop.Common.GenericDtos;
+using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.DateTimes;
 using System;
 using System.Collections.Generic;
@@ -19,9 +20,9 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.GetComments
             _gregorianDateToPersian = gregorianDateToPersian;
         }
 
-        public GetCommentsOutputDto GetComments(GetCommentsInputDto model)
+        public GenericResultDto<List<GetCommentsDto>> GetComments(GetCommentsInputDto model)
         {
-            var result = new GetCommentsOutputDto();
+            var result = new GenericResultDto<List<GetCommentsDto>>();
 
             var comments = _mainContext.CommentRatings.Where(c => c.ProductId == model.ProductId);
 
@@ -37,13 +38,15 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.GetComments
                 UserId = c.UserId,
                 Comment = c.Comment,
                 Rate = c.Rate,
-                DateTime = c.CreationTime,
+                CreateTime = _gregorianDateToPersian.ToPersianDateTime(c.CreationTime),
+                DeletionTime = _gregorianDateToPersian.ToPersianDateTime(c.DeletionTime),
+                UpdateTime = _gregorianDateToPersian.ToPersianDateTime(c.Updatetime),
                 UserName = c.User.Name
             }).ToList();
 
-            return new GetCommentsOutputDto
+            return new GenericResultDto<List<GetCommentsDto>>
             {
-                Queries = query
+                Model = query
             };
         }
     }
@@ -57,17 +60,14 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.GetComments
         public string ProductId { get; set; }
     }
 
-    public class GetCommentsOutputDto
-    {
-        public List<GetCommentsDto> Queries { get; set; }
-    }
-
     public class GetCommentsDto
     {
         public string UserId { get; set; }
         public string UserName { get; set; }
         public string Comment { get; set; }
         public double Rate { get; set; }
-        public DateTime DateTime { get; set; }
+        public string CreateTime { get; set; }
+        public string UpdateTime { get; set; }
+        public string DeletionTime { get; set; }
     }
 }

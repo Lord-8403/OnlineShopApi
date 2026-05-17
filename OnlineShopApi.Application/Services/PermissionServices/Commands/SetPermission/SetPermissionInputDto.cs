@@ -6,7 +6,6 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.SetPerm
     public class SetPermissionInputDto
     {
         [Required(ErrorMessage = "شناسه الزامی است")]
-        [RegularExpression(@"\S+", ErrorMessage = "شناسه نمی‌تواند فقط شامل فاصله یا خالی باشد")]
         [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
         public string RoleId { get; set; }
         public List<int>? PermissionsId { get; set; }

@@ -11,7 +11,7 @@ namespace OnlineShopApi.Domain.Entities
 {
     [Index(nameof(ProductId))]
     [Index(nameof(UserId))]
-    [Index(nameof(ProductId), nameof(Rating))]
+    [Index(nameof(ProductId), nameof(Rate))]
     public class CommentRating : BaseEntity
     {
         public string ProductId { get; set; }

@@ -138,7 +138,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("UpdateCategory")]
         [HttpPut("UpdateCategory")]
-        public IActionResult UpdateCategory([FromQuery] EditCategoryInputDto model)
+        public IActionResult UpdateCategory([FromBody] EditCategoryInputDto model)
         {
             var result = _editCategoryService.EditCategory(model);
             return Ok(result);
@@ -146,28 +146,28 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("DefineDiscount")]
         [HttpPost("DefineDiscount")]
-        public IActionResult DefineDiscount(DefineDiscountInputDto model)
+        public IActionResult DefineDiscount([FromBody] DefineDiscountInputDto model)
         {
             var result = _defineDiscountService.Define(model);
             return Ok(result);
         }
 
         [HttpPost("RatingProduct")]
-        public IActionResult Rating(RatingProductInputDto model)
+        public IActionResult Rating([FromBody] RatingProductInputDto model)
         {
             var result = _ratingProductService.Rating(model);
             return Ok(result);
         }
 
         [HttpPut("EditComment")]
-        public IActionResult UpdateComment(EditCommentInputDto input)
+        public IActionResult UpdateComment([FromBody] EditCommentInputDto input)
         {
             var result = _editCommentService.EditComment(input);
             return Ok(result);
         }
 
         [HttpGet("GetComments")]
-        public IActionResult GetComments(GetCommentsInputDto model)
+        public IActionResult GetComments([FromQuery] GetCommentsInputDto model)
         {
             var result = _getCommentsService.GetComments(model);
             return Ok(result);

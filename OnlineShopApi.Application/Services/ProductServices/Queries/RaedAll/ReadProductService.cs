@@ -38,6 +38,13 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 products = products.Where(p => p.CategoryId.Contains(model.Category));
             }
 
+            if (model.isPublished)
+            {
+                products = products.Where(p => p.IsPublished);
+            }
+
+            products = products.Where(p => !p.IsPublished);
+
             if (model.FromPrice.HasValue)
             {
                 products = products.Where(p => p.Price >= model.FromPrice);
@@ -70,7 +77,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 ProductName = p.Name,
                 IsPublished = p.IsPublished,
                 Price = p.Price,
-                //Description = p.Description,
+                Description = p.Description,
                 AssetId = p.AssetId,
                 Entity = p.Entity,
                 Discount = p.Discount,

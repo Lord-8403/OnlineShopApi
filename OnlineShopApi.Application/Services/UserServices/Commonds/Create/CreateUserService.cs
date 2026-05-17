@@ -27,13 +27,19 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
         {
             var operationResult = new GenericResultDto();
 
-            var userExist = _mainContext.Users.SingleOrDefault(s => s.Email == input.Email && !s.IsDeleted);
+            var userEmailExist = _mainContext.Users.SingleOrDefault(s => s.Email == input.Email && !s.IsDeleted);
+            var userNameExist = _mainContext.Users.SingleOrDefault(s => s.Name == input.Name && !s.IsDeleted);
 
             var roleExist = _mainContext.Roles.SingleOrDefault(p => p.Id == input.RoleId);
 
-            if (userExist is not null)
+            if (userEmailExist is not null)
             {
                 return operationResult.OperationFailed("Email already is exist!!");
+            }
+
+            if (userNameExist is not null)
+            {
+                return operationResult.OperationFailed("UserName is already exist!!");
             }
 
             if (roleExist is null)

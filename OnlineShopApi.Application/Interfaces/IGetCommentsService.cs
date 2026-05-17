@@ -1,4 +1,5 @@
-﻿using OnlineShopApi.Application.Services.ProductServices.Queries.GetComments;
+﻿using OnlineShop.Common.GenericDtos;
+using OnlineShopApi.Application.Services.ProductServices.Queries.GetComments;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,6 @@ namespace OnlineShopApi.Application.Interfaces
 {
     public interface IGetCommentsService
     {
-        public GetCommentsOutputDto GetComments(GetCommentsInputDto model);
+        public GenericResultDto<List<GetCommentsDto>> GetComments(GetCommentsInputDto model);
     }
 }

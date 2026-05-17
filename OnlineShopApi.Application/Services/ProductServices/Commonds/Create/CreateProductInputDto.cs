@@ -7,7 +7,6 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commands.Create
     public class CreateProductInputDto
     {
         [Required(ErrorMessage = "نام محصول الزامی است")]
-        [RegularExpression(@"\S+", ErrorMessage = "نام محصول نمی‌تواند خالی یا فقط شامل فاصله باشد")]
         [MinLength(2, ErrorMessage = "نام محصول باید حداقل 2 کاراکتر باشد")]
         [MaxLength(100, ErrorMessage = "نام محصول حداکثر 100 کاراکتر می‌تواند باشد")]
         public string Name { get; set; }
@@ -29,7 +28,6 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commands.Create
         public string? AssetId { get; set; }
 
         [Required(ErrorMessage = "شناسه دسته‌بندی الزامی است")]
-        [RegularExpression(@"\S+", ErrorMessage = "شناسه دسته‌بندی نمی‌تواند خالی یا فقط شامل فاصله باشد")]
         [MaxLength(50, ErrorMessage = "شناسه دسته‌بندی حداکثر 50 کاراکتر می‌تواند باشد")]
         public string? CategoryId { get; set; }
     }

@@ -178,8 +178,11 @@ namespace OnlineShopApi.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<double>("Rating")
+                    b.Property<double>("Rate")
                         .HasColumnType("float");
+
+                    b.Property<DateTime>("Updatetime")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("UserId")
                         .IsRequired()
@@ -189,9 +192,10 @@ namespace OnlineShopApi.Persistence.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("UserId")
+                        .IsUnique();
 
-                    b.HasIndex("ProductId", "Rating");
+                    b.HasIndex("ProductId", "Rate");
 
                     b.ToTable("CommentRatings");
                 });
@@ -525,8 +529,8 @@ namespace OnlineShopApi.Persistence.Migrations
                         .IsRequired();
 
                     b.HasOne("OnlineShopApi.Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
+                        .WithOne("CommentRating")
+                        .HasForeignKey("OnlineShopApi.Domain.Entities.CommentRating", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -615,6 +619,9 @@ namespace OnlineShopApi.Persistence.Migrations
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.User", b =>
                 {
                     b.Navigation("Cart");
+
+                    b.Navigation("CommentRating")
+                        .IsRequired();
 
                     b.Navigation("UserInRole");
                 });

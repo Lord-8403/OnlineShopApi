@@ -1,5 +1,7 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.Extensions.Options;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -29,7 +31,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems
                     Quantity = o.Quantity,
                     UnitPrice = o.UnitPrice,
                 })
-                .ToList(); ;
+                .ToList();
 
             if (!items.Any())
             {
@@ -43,7 +45,6 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems
     public class GetOrderItemsInputDto
     {
         [Required(ErrorMessage = "شناسه الزامی است")]
-        [RegularExpression(@"\S+", ErrorMessage = "شناسه نمی‌تواند فقط شامل فاصله یا خالی باشد")]
         [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
         public string OrderId { get; set; }
     }

@@ -4,6 +4,7 @@ using OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn;
 using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComment;
 using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
+using OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 {
@@ -15,12 +16,18 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IEditCommentService _editCommentService;
         private readonly IGetCommentsService _getCommentsService;
         private readonly IReplyCommentService _replyCommentService;
-        public CommentController(IRatingProductService ratingProductService, IEditCommentService editCommentService, IGetCommentsService getCommentsService, IReplyCommentService replyCommentService)
+        private readonly IReadCommentService _readCommentService;
+        public CommentController(IRatingProductService ratingProductService,
+            IEditCommentService editCommentService,
+            IGetCommentsService getCommentsService,
+            IReplyCommentService replyCommentService,
+            IReadCommentService readCommentService)
         {
             _ratingProductService = ratingProductService;
             _editCommentService = editCommentService;
             _getCommentsService = getCommentsService;
             _replyCommentService = replyCommentService;
+            _readCommentService = readCommentService;
         }
 
         [HttpPost("RatingProduct")]
@@ -48,6 +55,13 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult Reply([FromBody] ReplyCommentInputDto model)
         {
             var result = _replyCommentService.ReplyToComment(model);
+            return Ok(result);
+        }
+
+        [HttpPost("AllComments")]
+        public IActionResult AllComments(ReadCommentInputDto model)
+        {
+            var result = _readCommentService.AllComments(model);
             return Ok(result);
         }
     }

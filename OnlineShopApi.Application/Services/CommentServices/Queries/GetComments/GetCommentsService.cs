@@ -35,6 +35,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.GetComments
 
             var query = comments.Select(c => new GetCommentsDto
             {
+                CommentId = c.Id,
                 UserId = c.UserId,
                 Comment = c.Comment,
                 Rate = c.Rate,
@@ -46,6 +47,8 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.GetComments
 
             return new GenericResultDto<List<GetCommentsDto>>
             {
+                IsSuccess = true,
+                Message = "کامنت ها دریافت شدند",
                 Model = query
             };
         }
@@ -62,6 +65,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.GetComments
 
     public class GetCommentsDto
     {
+        public string CommentId { get; set; }
         public string UserId { get; set; }
         public string UserName { get; set; }
         public string Comment { get; set; }

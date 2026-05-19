@@ -28,6 +28,9 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
         {
             var products = _context.Products.Include(p => p.Asset).Where(d => !d.IsDeleted).AsQueryable();
 
+            var minPrice = products.Any() ? products.Min(p => p.Price) : 0;
+            var maxPrice = products.Any() ? products.Max(p => p.Price) : 0;
+
             if (!string.IsNullOrWhiteSpace(model.SearchText))
             {
                 products = products.Where(i => i.Name!.Contains(model.SearchText) || i.Description!.Contains(model.SearchText));
@@ -38,7 +41,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 products = products.Where(p => p.CategoryId.Contains(model.Category));
             }
 
-            if (model.isPublished)
+            if (model.IsPublished)
             {
                 products = products.Where(p => p.IsPublished);
             }
@@ -47,7 +50,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 products = products.Where(p => !p.IsPublished);
             }
 
-            if (model.isDeleted)
+            if (model.IsDeleted)
             {
                 products = products.Where(p => p.IsDeleted);
             }
@@ -99,8 +102,6 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 CategoryName = p.Category.Name,
             }).ToList();
 
-            var minPrice = products.Min(p => p.Price);
-            var maxPrice = products.Max(p => p.Price);
             var productCount = products.Count();
 
             return new ReadProductOutputDto

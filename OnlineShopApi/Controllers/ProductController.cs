@@ -7,13 +7,13 @@ using OnlineShopApi.Application.Services.ProductServices.Commands.Update;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
-using OnlineShopApi.Application.Services.ProductServices.Commands.Rate;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Common.Security;
-using OnlineShopApi.Application.Services.ProductServices.Commonds.EditComment;
-using OnlineShopApi.Application.Services.ProductServices.Queries.GetComments;
+using OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn;
+using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
+using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 {
@@ -32,9 +32,6 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IReadCategoryService _readCategoryService;
         private readonly IEditCategoryService _editCategoryService;
         private readonly IDefineDiscountService _defineDiscountService;
-        private readonly IRatingProductService _ratingProductService;
-        private readonly IEditCommentService _editCommentService;
-        private readonly IGetCommentsService _getCommentsService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
@@ -45,10 +42,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             IGetProductService getProductService,
             IReadCategoryService readCategoryService,
             IEditCategoryService editCategoryService,
-            IDefineDiscountService defineDiscountService,
-            IRatingProductService ratingProductService,
-            IEditCommentService editCommentService,
-            IGetCommentsService getCommentsService)
+            IDefineDiscountService defineDiscountService)
         {
             _createProductService = createProductService;
             _readProductService = readProductService;
@@ -61,9 +55,6 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _readCategoryService = readCategoryService;
             _editCategoryService = editCategoryService;
             _defineDiscountService = defineDiscountService;
-            _ratingProductService = ratingProductService;
-            _editCommentService = editCommentService;
-            _getCommentsService = getCommentsService;
         }
 
         [JwtAuthorize("CreateProduct")]
@@ -149,27 +140,6 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult DefineDiscount([FromBody] DefineDiscountInputDto model)
         {
             var result = _defineDiscountService.Define(model);
-            return Ok(result);
-        }
-
-        [HttpPost("RatingProduct")]
-        public IActionResult Rating([FromBody] RatingProductInputDto model)
-        {
-            var result = _ratingProductService.Rating(model);
-            return Ok(result);
-        }
-
-        [HttpPut("EditComment")]
-        public IActionResult UpdateComment([FromBody] EditCommentInputDto input)
-        {
-            var result = _editCommentService.EditComment(input);
-            return Ok(result);
-        }
-
-        [HttpGet("GetComments")]
-        public IActionResult GetComments([FromQuery] GetCommentsInputDto model)
-        {
-            var result = _getCommentsService.GetComments(model);
             return Ok(result);
         }
     }

@@ -40,6 +40,15 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
                 }
             }
 
+            if (model.IsDeleted)
+            {
+                users = users.Where(u => u.IsDeleted);
+            }
+            else
+            {
+                users = users.Where(u => !u.IsDeleted);
+            }
+
             var FromDateTime = model.FromDateTime.ToGregorianDateTime();
 
             if (FromDateTime.IsSuccess)

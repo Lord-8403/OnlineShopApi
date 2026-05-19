@@ -1,5 +1,5 @@
 ﻿using OnlineShop.Common.GenericDtos;
-using OnlineShopApi.Application.Services.ProductServices.Queries.GetComments;
+using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
 using System;
 using System.Collections.Generic;
 using System.Linq;

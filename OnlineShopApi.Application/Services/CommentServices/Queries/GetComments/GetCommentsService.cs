@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OnlineShopApi.Application.Services.ProductServices.Queries.GetComments
+namespace OnlineShopApi.Application.Services.CommentServices.Queries.GetComments
 {
     public class GetCommentsService : IGetCommentsService
     {

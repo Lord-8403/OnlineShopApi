@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OnlineShopApi.Application.Services.ProductServices.Commonds.EditComment
+namespace OnlineShopApi.Application.Services.CommentServices.Commands.EditComment
 {
     public class EditCommentService : IEditCommentService
     {

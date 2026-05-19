@@ -42,8 +42,19 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
             {
                 products = products.Where(p => p.IsPublished);
             }
+            else
+            {
+                products = products.Where(p => !p.IsPublished);
+            }
 
-            products = products.Where(p => !p.IsPublished);
+            if (model.isDeleted)
+            {
+                products = products.Where(p => p.IsDeleted);
+            }
+            else
+            {
+                products = products.Where(p => !p.IsDeleted);
+            }
 
             if (model.FromPrice.HasValue)
             {
@@ -88,12 +99,19 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 CategoryName = p.Category.Name,
             }).ToList();
 
+            var minPrice = products.Min(p => p.Price);
+            var maxPrice = products.Max(p => p.Price);
+            var productCount = products.Count();
+
             return new ReadProductOutputDto
             {
                 Products = Result,
                 RowsCount = RowsCount,
                 PageStartRow = PageStartRow,
-                Filter = model
+                Filter = model,
+                MinPrice = minPrice,
+                MaxPrice = maxPrice,
+                ProductCounts = productCount
             };
         }
     }

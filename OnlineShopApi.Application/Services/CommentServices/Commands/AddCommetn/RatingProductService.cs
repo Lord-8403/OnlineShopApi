@@ -4,7 +4,7 @@ using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
 using System.ComponentModel.DataAnnotations;
 
-namespace OnlineShopApi.Application.Services.ProductServices.Commands.Rate
+namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn
 {
     public class RatingProductService : IRatingProductService
     {

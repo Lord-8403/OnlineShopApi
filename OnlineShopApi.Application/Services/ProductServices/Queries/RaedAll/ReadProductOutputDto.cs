@@ -6,5 +6,8 @@
         public ReadProductInputDto? Filter { get; set; }
         public int RowsCount { get; set; }
         public int PageStartRow { get; set; }
+        public decimal MaxPrice { get; set; }
+        public decimal MinPrice { get; set; }
+        public int ProductCounts { get; set; }
     }
 }

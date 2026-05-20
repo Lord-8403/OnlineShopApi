@@ -19,36 +19,28 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn
             var result = new GenericResultDto();
 
             var existProduct = _mainContext.Products.SingleOrDefault(p => p.Id == model.ProductId && !p.IsDeleted);
-            
+
             if (existProduct is null)
                 return result.OperationFailed("کالای مورد نظر پیدا نشد");
 
             var existUser = _mainContext.Users.SingleOrDefault(u => u.Id == model.UserId && !u.IsDeleted);
-            
+
             if (existUser is null)
                 return result.OperationFailed("کاربر پیدا نشد");
 
-            var existingComment = _mainContext.CommentRatings.SingleOrDefault(c => c.UserId == model.UserId && c.ProductId == model.ProductId && !c.IsDeleted);
+            var newComment = new Comments
+            {
+                UserId = model.UserId,
+                ProductId = model.ProductId,
+                Rate = model.Score,
+                Comment = model.Comment
+            };
 
-            if (existingComment is not null)
-            {
-                return result.OperationFailed("شما قبلا درباره این محصول دیدگاه ثبت کردید");
-            }
-            else
-            {
-                var newComment = new CommentRating
-                {
-                    UserId = model.UserId,
-                    ProductId = model.ProductId,
-                    Rate = model.Score,
-                    Comment = model.Comment
-                };
-                _mainContext.CommentRatings.Add(newComment);
-            }
+            _mainContext.Comments.Add(newComment);
 
             _mainContext.SaveChanges();
 
-            var allRatings = _mainContext.CommentRatings
+            var allRatings = _mainContext.Comments
                 .Where(c => c.ProductId == model.ProductId && !c.IsDeleted)
                 .Select(c => (double)c.Rate)
                 .ToList();

@@ -154,13 +154,13 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.ToTable("Categories");
                 });
 
-            modelBuilder.Entity("OnlineShopApi.Domain.Entities.CommentRating", b =>
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.CommentInReply", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("Comment")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("CommentsId")
+                        .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("CreationTime")
                         .HasColumnType("datetime2");
@@ -173,6 +173,102 @@ namespace OnlineShopApi.Persistence.Migrations
 
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
+
+                    b.Property<string>("ParentCommentId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ReplyId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommentsId");
+
+                    b.ToTable("CommentInReply");
+                });
+
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.CommentRatings", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CommentsId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DisLike")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Like")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ParentCommentId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("UpdateTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommentsId");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("CommentRatings");
+                });
+
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.Comments", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Comment")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CommentsId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("DisLike")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Like")
+                        .HasColumnType("int");
 
                     b.Property<string>("ProductId")
                         .IsRequired()
@@ -190,14 +286,14 @@ namespace OnlineShopApi.Persistence.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CommentsId");
+
                     b.HasIndex("ProductId");
 
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.HasIndex("ProductId", "Rate");
-
-                    b.ToTable("CommentRatings");
+                    b.ToTable("Comments");
                 });
 
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Order", b =>
@@ -520,17 +616,45 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("OnlineShopApi.Domain.Entities.CommentRating", b =>
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.CommentInReply", b =>
                 {
+                    b.HasOne("OnlineShopApi.Domain.Entities.Comments", null)
+                        .WithMany("CommentInReply")
+                        .HasForeignKey("CommentsId");
+                });
+
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.CommentRatings", b =>
+                {
+                    b.HasOne("OnlineShopApi.Domain.Entities.Comments", "Comments")
+                        .WithMany("Ratings")
+                        .HasForeignKey("CommentsId");
+
+                    b.HasOne("OnlineShopApi.Domain.Entities.User", "User")
+                        .WithOne("CommentRatings")
+                        .HasForeignKey("OnlineShopApi.Domain.Entities.CommentRatings", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Comments");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.Comments", b =>
+                {
+                    b.HasOne("OnlineShopApi.Domain.Entities.Comments", null)
+                        .WithMany("Replies")
+                        .HasForeignKey("CommentsId");
+
                     b.HasOne("OnlineShopApi.Domain.Entities.Product", "Product")
-                        .WithMany("CommentRatings")
+                        .WithMany("Comments")
                         .HasForeignKey("ProductId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("OnlineShopApi.Domain.Entities.User", "User")
-                        .WithOne("CommentRating")
-                        .HasForeignKey("OnlineShopApi.Domain.Entities.CommentRating", "UserId")
+                        .WithOne("Comments")
+                        .HasForeignKey("OnlineShopApi.Domain.Entities.Comments", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -604,6 +728,15 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Navigation("Products");
                 });
 
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.Comments", b =>
+                {
+                    b.Navigation("CommentInReply");
+
+                    b.Navigation("Ratings");
+
+                    b.Navigation("Replies");
+                });
+
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Order", b =>
                 {
                     b.Navigation("OrderItems");
@@ -613,14 +746,17 @@ namespace OnlineShopApi.Persistence.Migrations
                 {
                     b.Navigation("CartItems");
 
-                    b.Navigation("CommentRatings");
+                    b.Navigation("Comments");
                 });
 
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.User", b =>
                 {
                     b.Navigation("Cart");
 
-                    b.Navigation("CommentRating")
+                    b.Navigation("CommentRatings")
+                        .IsRequired();
+
+                    b.Navigation("Comments")
                         .IsRequired();
 
                     b.Navigation("UserInRole");

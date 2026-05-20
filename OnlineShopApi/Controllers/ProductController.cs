@@ -65,7 +65,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("ReadProduct")]
+        //[JwtAuthorize("ReadProduct")]
         [HttpGet("ReadAll")]
         public IActionResult ReadAll([FromQuery] ReadProductInputDto model)
         {
@@ -120,6 +120,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
+        [JwtAuthorize("ReadCategories")]
         [HttpGet("ReadCategories")]
         public IActionResult ReadCategories()
         {

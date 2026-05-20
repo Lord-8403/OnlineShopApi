@@ -29,7 +29,7 @@ namespace OnlineShopApi.Application.Services.Auth.Login
         {
             var operationResult = new LoginOutputDto();
 
-            var user = _mainContext.Users.SingleOrDefault(p => p.Email == model.Email && !p.IsDeleted);
+            var user = _mainContext.Users.SingleOrDefault(p => p.Name ==model.UserNameOrEmail || p.Email == model.UserNameOrEmail && !p.IsDeleted);
             
             if (user == null)
             {

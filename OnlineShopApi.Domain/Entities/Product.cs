@@ -30,6 +30,6 @@ namespace OnlineShopApi.Domain.Entities
         public Asset Asset { get; set; }
         public Category? Category { get; set; }
         public ICollection<CartItem> CartItems { get; set; } = new List<CartItem>();
-        public ICollection<CommentRating> CommentRatings { get; set; } = new List<CommentRating>();
+        public ICollection<Comments> Comments { get; set; } = new List<Comments>();
     }
 }

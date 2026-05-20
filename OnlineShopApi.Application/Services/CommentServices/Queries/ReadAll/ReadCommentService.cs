@@ -1,4 +1,5 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.DateTimes;
 using OnlineShopApi.Domain.Entities;
@@ -24,16 +25,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
         {
             var result = new List<ReadCommentDto>();
 
-            var queries = _mainContext.CommentRatings.AsQueryable();
-
-            if (filter.isDeleted)
-            {
-                queries = queries.Where(q => q.IsDeleted);
-            }
-            else
-            {
-                queries = queries.Where(q => !q.IsDeleted);
-            }
+            var queries = _mainContext.Comments.Include(q => q.User).Include(q => q.Product).AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(filter.UserId))
             {
@@ -66,7 +58,10 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
                 Rate = x.Rate,
                 ProductId = x.ProductId,
                 CommentId = x.Id,
-                ParentId = x.ParentCommentId
+                Like = x.Like,
+                DisLike = x.DisLike,
+                User = x.User != null ? x.User.Name : null,
+                Product =x.Product != null ? x.Product.Name : null
             }).ToList();
 
             return new GenericResultDto<List<ReadCommentDto>>
@@ -82,7 +77,6 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
     {
         public string? UserId { get; set; }
         public string? Comment { get; set; }
-        public bool IsDeleted { get; set; }
         public string? FromDateTime { get; set; }
         public string? ToDateTime { get; set; }
     }
@@ -91,9 +85,12 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
     {
         public string UserId { get; set; }
         public string ProductId { get; set; }
+        public string User { get; set; }
+        public string Product { get; set; }
         public string CommentId { get; set; }
-        public string? ParentId { get; set; }
         public string Comment { get; set; }
         public double Rate { get; set; }
+        public int Like { get; set; }
+        public int DisLike { get; set; }
     }
 }

@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace OnlineShopApi.Application.Services.CommentServices.Commands.DeleteComment
 {
-    public class DeleteCommentService
+    public class DeleteCommentService : IDeleteCommentService
     {
         private readonly IMainContext _mainContext;
         public DeleteCommentService(IMainContext mainContext)
@@ -20,24 +20,24 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.DeleteComm
         {
             var result = new GenericResultDto();
 
-            var currentComment = _mainContext.CommentRatings.SingleOrDefault(c => c.Id == id.CommentId);
+            var currentComment = _mainContext.Comments.SingleOrDefault(c => c.Id == id.CommentId);
 
-            if (currentComment is null)
+            var currentReply = _mainContext.CommentRatings.SingleOrDefault(c => c.Id == id.CommentId);
+
+            if (currentComment is null && currentReply is null)
             {
                 return result.OperationFailed("کامنت پیدا نشد");
             }
 
-            var replies = _mainContext.CommentRatings.Where(r => r.ParentCommentId.Contains(id.CommentId));
+            var replies = _mainContext.CommentInReply.Where(r => r.ParentCommentId.Contains(id.CommentId) || r.ReplyId.Contains(id.CommentId));
 
             foreach (var item in replies)
             {
-                item.IsDeleted = true;
-                _mainContext.CommentRatings.Update(item);
+                _mainContext.CommentInReply.Remove(item);
             }
 
-            currentComment.IsDeleted = true;
-
-            _mainContext.CommentRatings.Update(currentComment);
+            _mainContext.Comments.Remove(currentComment);
+            _mainContext.CommentRatings.Remove(currentReply);
             _mainContext.SaveChanges();
 
             return result.OperationSuccessful("کامنت حذف شد");

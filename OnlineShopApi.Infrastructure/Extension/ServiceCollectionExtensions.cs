@@ -17,9 +17,11 @@ using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
 using OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn;
+using OnlineShopApi.Application.Services.CommentServices.Commands.DeleteComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComment;
 using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
+using OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.Dashboard.Queries.Get;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.RemovePermission;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.SetPermission;
@@ -91,6 +93,8 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IEditCommentService, EditCommentService>();
             services.AddScoped<IGetCommentsService, GetCommentsService>();
             services.AddScoped<IReplyCommentService, ReplyCommentService>();
+            services.AddScoped<IReadCommentService, ReadCommentService>();
+            services.AddScoped<IDeleteCommentService, DeleteCommentService>();
             services.AddScoped<IMainContext, MainContext>();
 
             //AddSingleton

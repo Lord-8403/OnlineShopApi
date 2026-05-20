@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn;
+using OnlineShopApi.Application.Services.CommentServices.Commands.DeleteComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComment;
 using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
@@ -17,19 +18,23 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IGetCommentsService _getCommentsService;
         private readonly IReplyCommentService _replyCommentService;
         private readonly IReadCommentService _readCommentService;
+        private readonly IDeleteCommentService _deleteCommentService;
         public CommentController(IRatingProductService ratingProductService,
             IEditCommentService editCommentService,
             IGetCommentsService getCommentsService,
             IReplyCommentService replyCommentService,
-            IReadCommentService readCommentService)
+            IReadCommentService readCommentService,
+            IDeleteCommentService deleteCommentService)
         {
             _ratingProductService = ratingProductService;
             _editCommentService = editCommentService;
             _getCommentsService = getCommentsService;
             _replyCommentService = replyCommentService;
             _readCommentService = readCommentService;
+            _deleteCommentService = deleteCommentService;
         }
 
+        [JwtAuthorize("RatingProduct")]
         [HttpPost("RatingProduct")]
         public IActionResult Rating([FromBody] RatingProductInputDto model)
         {
@@ -37,6 +42,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
+        [JwtAuthorize("EditComment")]
         [HttpPut("EditComment")]
         public IActionResult UpdateComment([FromBody] EditCommentInputDto input)
         {
@@ -44,6 +50,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
+        [JwtAuthorize("GetComments")]
         [HttpGet("GetComments")]
         public IActionResult GetComments([FromQuery] GetCommentsInputDto model)
         {
@@ -51,6 +58,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
+        [JwtAuthorize("Reply")]
         [HttpPost("Reply")]
         public IActionResult Reply([FromBody] ReplyCommentInputDto model)
         {
@@ -58,10 +66,19 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [HttpPost("AllComments")]
-        public IActionResult AllComments(ReadCommentInputDto model)
+        [JwtAuthorize("AllComments")]
+        [HttpGet("AllComments")]
+        public IActionResult AllComments([FromQuery] ReadCommentInputDto model)
         {
             var result = _readCommentService.AllComments(model);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("DeleteComment")]
+        [HttpDelete("DeleteComment")]
+        public IActionResult DeleteComment([FromQuery] DeleteCommentInputDto id)
+        {
+            var result = _deleteCommentService.DeleteComment(id);
             return Ok(result);
         }
     }

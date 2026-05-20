@@ -45,6 +45,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDisc
                     s = item.Price - p;
 
                     item.PADD = s;
+                    item.Discount = model.Discount;
                     _mainContext.Products.Update(item);
                 }
 

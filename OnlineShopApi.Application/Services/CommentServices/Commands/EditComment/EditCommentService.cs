@@ -28,37 +28,40 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.EditCommen
                 return result.OperationFailed("کاربر پیدا نشد");
             }
 
-            var existProduct = _mainContext.Products.SingleOrDefault(u => u.Id == model.ProductId && !u.IsDeleted);
+            var currentComment = _mainContext.Comments.SingleOrDefault(c => c.Id == model.CommentId && c.UserId == model.UserId);
 
-            if (existProduct is null)
+            if (currentComment is not null)
             {
-                return result.OperationFailed("کالا پیدا نشد");
+                currentComment.Comment = model.Comment;
+                currentComment.Rate = model.Score;
+                currentComment.Updatetime = DateTime.Now;
+
+                _mainContext.Comments.Update(currentComment);
+                _mainContext.SaveChanges();
+
+                return result.OperationSuccessful("تغییر انجام شد");
             }
 
-            var currentComment = _mainContext.CommentRatings
-                .SingleOrDefault(c => c.UserId == model.UserId && c.ProductId == model.ProductId && !c.IsDeleted);
-        
-            if (currentComment is null)
+            var currentReply = _mainContext.CommentRatings.SingleOrDefault(c => c.Id == model.CommentId && c.UserId == model.UserId);
+            
+            if (currentReply is not null)
             {
-                return result.OperationFailed("شما دیدگاهی درباره این کالا ندارید");
+                currentReply.Comment = model.Comment;
+                currentReply.UpdateTime = DateTime.Now;
+
+                _mainContext.SaveChanges();
+
+                return result.OperationSuccessful("تغییر انجام شد");
             }
-
-            currentComment.Comment = model.Comment;
-            currentComment.Rate = model.Score;
-            currentComment.Updatetime = DateTime.Now;
-
-            _mainContext.CommentRatings.Update(currentComment);
-            _mainContext.SaveChanges();
-
-            return result.OperationSuccessful("تغییر انجام شد");
+            return result.OperationFailed("دیدگاه مورد نظر پیدا نشد");
         }
     }
 
     public class EditCommentInputDto
     {
-        [Required(ErrorMessage = "شناسه محصول الزامی است")]
-        [MaxLength(50, ErrorMessage = "شناسه کالا حداکثر 50 کاراکتر می‌تواند باشد")]
-        public string? ProductId { get; set; }
+        [Required(ErrorMessage = "شناسه الزامی است")]
+        [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
+        public string? CommentId { get; set; }
 
         [Required(ErrorMessage = "شناسه کاربر الزامی است")]
         [MaxLength(50, ErrorMessage = "شناسه کاربر حداکثر 50 کاراکتر می‌تواند باشد")]

@@ -29,7 +29,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComme
 
             // پیدا کردن کامنت اصلی
             var existingComment = _mongoContext.Comments
-                .FirstOrDefault(c => c.Id == model.CommentId && !c.IsDeleted);
+                .FirstOrDefault(c => c.Id == model.CommentId);
 
             if (existingComment is null)
             {
@@ -49,7 +49,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComme
                     CommentText = model.Comment,
                     Like = 0,
                     DisLike = 0,
-                    CreationTime = DateTime.UtcNow,
+                    CreationTime = DateTime.Now,
                     UserLikes = new List<string>(),
                     UserDisLikes = new List<string>()
                 };

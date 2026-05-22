@@ -33,7 +33,7 @@ namespace OnlineShopApi.Domain.Entities
         public int DisLike { get; set; }
 
         [BsonElement("CreationTime")]
-        public DateTime CreationTime { get; set; } = DateTime.UtcNow;
+        public DateTime CreationTime { get; set; } = DateTime.Now;
 
         [BsonElement("Updatetime")]
         public DateTime Updatetime { get; set; }
@@ -77,7 +77,7 @@ namespace OnlineShopApi.Domain.Entities
         public int DisLike { get; set; }
 
         [BsonElement("CreationTime")]
-        public DateTime CreationTime { get; set; } = DateTime.UtcNow;
+        public DateTime CreationTime { get; set; } = DateTime.Now;
 
         [BsonElement("UserLikes")]
         public List<string> UserLikes { get; set; } = new();

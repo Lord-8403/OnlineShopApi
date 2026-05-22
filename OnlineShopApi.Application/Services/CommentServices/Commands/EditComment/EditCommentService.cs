@@ -26,7 +26,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.EditCommen
             {
                 existingComment.CommentText = model.Comment;
                 existingComment.Rate = model.Score;
-                existingComment.Updatetime = DateTime.UtcNow;
+                existingComment.Updatetime = DateTime.Now;
 
                 _mongoContext.Comments.Update(existingComment);
                 _mongoContext.SaveChanges();

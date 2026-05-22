@@ -41,7 +41,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddComment
                 // اگر قبلاً نظر داده بود، به جای درج جدید، آن را ویرایش کن
                 existingComment.CommentText = model.Comment;
                 existingComment.Rate = model.Score;
-                existingComment.Updatetime = DateTime.UtcNow;
+                existingComment.Updatetime = DateTime.Now;
 
                 _mongoContext.Comments.Update(existingComment);
                 _mongoContext.SaveChanges();
@@ -71,8 +71,8 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddComment
                 CommentText = model.Comment,
                 Like = 0,
                 DisLike = 0,
-                CreationTime = DateTime.UtcNow,
-                Updatetime = DateTime.UtcNow,
+                CreationTime = DateTime.Now,
+                Updatetime = DateTime.Now,
                 IsDeleted = false,
                 UserLikes = new List<string>(),
                 UserDisLikes = new List<string>(),
@@ -83,7 +83,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddComment
             _mongoContext.SaveChanges();
 
             var allRatings = _mongoContext.Comments
-                .Where(c => c.ProductId == model.ProductId && !c.IsDeleted)
+                .Where(c => c.ProductId == model.ProductId)
                 .Select(c => (double)c.Rate)
                 .ToList();
 

@@ -56,8 +56,8 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.GetComments
                     Comment = r.CommentText,
                     Like = r.Like,
                     DisLike = r.DisLike,
-                    IsLikedByCurrentUser = c.UserLikes.Contains(currentUser.Id),
-                    IsDislikedByCurrentUser = c.UserDisLikes.Contains(currentUser.Id),
+                    IsLikedByCurrentUser = r.UserLikes.Contains(currentUser.Id),
+                    IsDislikedByCurrentUser = r.UserDisLikes.Contains(currentUser.Id),
                     CreateTime = _gregorianDateToPersian.ToPersianDateTime(r.CreationTime)
                 }).ToList() ?? new List<CommentInReplyDto>()
             }).ToList();

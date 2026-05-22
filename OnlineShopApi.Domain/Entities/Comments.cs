@@ -14,6 +14,9 @@ namespace OnlineShopApi.Domain.Entities
         [BsonElement("ProductId")]
         public string ProductId { get; set; }
 
+        [BsonElement("ProductName")]
+        public string ProductName { get; set; }
+
         [BsonElement("UserId")]
         public string UserId { get; set; }
 

@@ -8,14 +8,17 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
 {
     public class ReadCommentService : IReadCommentService
     {
+        private readonly IMainContext _mainContext;
         private readonly IMongoDbContext _mongoContext;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
 
         public ReadCommentService(IMongoDbContext mongoContext,
-            IGregorianDateToPersian gregorianDateToPersian)
+            IGregorianDateToPersian gregorianDateToPersian,
+            IMainContext mainContext)
         {
             _mongoContext = mongoContext;
             _gregorianDateToPersian = gregorianDateToPersian;
+            _mainContext = mainContext;
         }
 
         public GenericResultDto<List<ReadCommentDto>> AllComments(ReadCommentInputDto filter)
@@ -51,17 +54,21 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
             // مرتب‌سازی بر اساس تاریخ (جدیدترین اول)
             queries = queries.OrderByDescending(p => p.CreationTime);
 
+            var commentsList = queries.ToList();
+
             // تبدیل به DTO
-            var comments = queries.Select(x => new ReadCommentDto
+            var comments = commentsList.Select(x => new ReadCommentDto
             {
                 CommentId = x.Id,
                 UserId = x.UserId,
                 UserName = x.UserName,
                 ProductId = x.ProductId,
+                ProductName = x.ProductName,
                 Comment = x.CommentText,
                 Rate = x.Rate,
                 Like = x.Like,
-                DisLike = x.DisLike
+                DisLike = x.DisLike,
+                CreationTime = _gregorianDateToPersian.ToPersianDateTime(x.CreationTime)
             }).ToList();
 
             return new GenericResultDto<List<ReadCommentDto>>
@@ -87,9 +94,11 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
         public string UserId { get; set; }
         public string UserName { get; set; }
         public string ProductId { get; set; }
+        public string ProductName { get; set; }
         public string Comment { get; set; }
         public double Rate { get; set; }
-        public int Like { get; set; }
+        public int Like { get; set; }   
         public int DisLike { get; set; }
+        public string CreationTime { get; set; }
     }
 }

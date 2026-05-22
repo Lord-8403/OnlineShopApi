@@ -67,6 +67,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddComment
                 UserId = model.UserId,
                 UserName = existUser.Name ?? "کاربر",
                 ProductId = model.ProductId,
+                ProductName = existProduct.Name ?? "کالای ناشناس",
                 Rate = model.Score,
                 CommentText = model.Comment,
                 Like = 0,

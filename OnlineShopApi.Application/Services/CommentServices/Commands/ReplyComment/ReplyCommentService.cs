@@ -67,7 +67,8 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComme
                 // چک کردن اینکه کاربر قبلاً دیسلایک نکرده باشد
                 if (existingComment.UserDisLikes.Contains(model.UserId))
                 {
-                    return result.OperationFailed("شما قبلاً به این دیدگاه دیسلایک داده‌اید");
+                    existingComment.DisLike--;
+                    return result.OperationFailed("Dislike removed!");
                 }
 
                 // اگر قبلاً لایک کرده بود، لایک را بردار
@@ -91,7 +92,9 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComme
                 // چک کردن اینکه کاربر قبلاً لایک نکرده باشد
                 if (existingComment.UserLikes.Contains(model.UserId))
                 {
-                    return result.OperationFailed("شما قبلاً به این دیدگاه لایک داده‌اید");
+                    //existingComment.
+                    existingComment.Like--;
+                    return result.OperationFailed("Like removed!");
                 }
 
                 // اگر قبلاً دیسلایک کرده بود، دیسلایک را بردار

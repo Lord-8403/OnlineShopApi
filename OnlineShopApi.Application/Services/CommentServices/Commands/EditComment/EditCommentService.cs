@@ -1,58 +1,53 @@
 ﻿using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
-using System;
-using System.Collections.Generic;
+using OnlineShopApi.Domain.Entities;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OnlineShopApi.Application.Services.CommentServices.Commands.EditComment
 {
     public class EditCommentService : IEditCommentService
     {
-        private readonly IMainContext _mainContext;
-        public EditCommentService(IMainContext mainContext)
+        private readonly IMongoDbContext _mongoContext;
+
+        public EditCommentService(IMongoDbContext mongoContext)
         {
-            _mainContext = mainContext;
+            _mongoContext = mongoContext;
         }
 
         public GenericResultDto EditComment(EditCommentInputDto model)
         {
             var result = new GenericResultDto();
 
-            var existUser = _mainContext.Users.SingleOrDefault(u => u.Id == model.UserId && !u.IsDeleted);
+            // پیدا کردن کامنت اصلی
+            var existingComment = _mongoContext.Comments.SingleOrDefault(c => c.Id == model.CommentId &&
+            c.UserId == model.UserId);
 
-            if (existUser is null)
+            if (existingComment is not null)
             {
-                return result.OperationFailed("کاربر پیدا نشد");
+                existingComment.CommentText = model.Comment;
+                existingComment.Rate = model.Score;
+                existingComment.Updatetime = DateTime.UtcNow;
+
+                _mongoContext.Comments.Update(existingComment);
+                _mongoContext.SaveChanges();
+
+                return result.OperationSuccessful("تغییرات با موفقیت ذخیره شد");
             }
 
-            var currentComment = _mainContext.Comments.SingleOrDefault(c => c.Id == model.CommentId && c.UserId == model.UserId);
+            // پیدا کردن Reply با استفاده از شناسه کامنت والد
+            var parentComment = _mongoContext.Comments.FirstOrDefault(c => c.Replies.Any(r => r.ReplyId == model.CommentId && r.UserId == model.UserId));
 
-            if (currentComment is not null)
+            if (parentComment is not null)
             {
-                currentComment.Comment = model.Comment;
-                currentComment.Rate = model.Score;
-                currentComment.Updatetime = DateTime.Now;
+                var reply = parentComment.Replies.First(r => r.ReplyId == model.CommentId);
+                reply.CommentText = model.Comment;
 
-                _mainContext.Comments.Update(currentComment);
-                _mainContext.SaveChanges();
+                _mongoContext.Comments.Update(parentComment);
+                _mongoContext.SaveChanges();
 
-                return result.OperationSuccessful("تغییر انجام شد");
+                return result.OperationSuccessful("تغییرات با موفقیت ذخیره شد");
             }
 
-            var currentReply = _mainContext.CommentRatings.SingleOrDefault(c => c.Id == model.CommentId && c.UserId == model.UserId);
-            
-            if (currentReply is not null)
-            {
-                currentReply.Comment = model.Comment;
-                currentReply.UpdateTime = DateTime.Now;
-
-                _mainContext.SaveChanges();
-
-                return result.OperationSuccessful("تغییر انجام شد");
-            }
             return result.OperationFailed("دیدگاه مورد نظر پیدا نشد");
         }
     }

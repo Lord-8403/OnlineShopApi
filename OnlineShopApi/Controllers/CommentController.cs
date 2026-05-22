@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopApi.Application.Interfaces;
-using OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn;
+using OnlineShopApi.Application.Services.CommentServices.Commands.AddComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.DeleteComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComment;

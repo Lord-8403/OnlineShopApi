@@ -3,22 +3,18 @@ using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.DateTimes;
 using OnlineShopApi.Domain.Entities;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OnlineShopApi.Application.Services.CommentServices.Queries.GetComments
 {
     public class GetCommentsService : IGetCommentsService
     {
-        private readonly IMainContext _mainContext;
+        private readonly IMongoDbContext _mongoContext;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
-        public GetCommentsService(IMainContext mainContext, IGregorianDateToPersian gregorianDateToPersian)
+
+        public GetCommentsService(IMongoDbContext mongoContext, IGregorianDateToPersian gregorianDateToPersian)
         {
-            _mainContext = mainContext;
+            _mongoContext = mongoContext;
             _gregorianDateToPersian = gregorianDateToPersian;
         }
 
@@ -26,35 +22,34 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.GetComments
         {
             var result = new GenericResultDto<List<GetCommentsDto>>();
 
-            var comments = _mainContext.Comments.Include(r => r.User).Where(c => c.ProductId == model.ProductId);
-            var commentIds = comments.Select(c => c.Id).ToList(); 
-            var replies = _mainContext.CommentInReply.Where(r => commentIds.Contains(r.ParentCommentId)).ToList();
-            comments = comments.OrderByDescending(c => c.CreationTime);
+            // گرفتن همه کامنت‌های محصول (بدون Include، چون UserName داخل خود کامنت است)
+            var comments = _mongoContext.Comments
+                .Where(c => c.ProductId == model.ProductId.ToString())
+                .OrderByDescending(c => c.CreationTime)
+                .ToList();
 
-            var ratings = _mainContext.CommentRatings.AsQueryable().ToList();
-
-            var replyDto = replies.Select(i => new CommentInReplyDto
-            {
-                UserId = comments.Select(p => p.UserId).FirstOrDefault(),
-                UserName = comments.Select(p => p.User.Name).FirstOrDefault(),
-                ParentCommentId = i.ParentCommentId,
-                ReplyId = i.ReplyId,
-                CreateTime = _gregorianDateToPersian.ToPersianDateTime(i.CreationTime),
-                Comment = ratings.Select(i => i.Comment).FirstOrDefault()
-            }).ToList();
-
+            // تبدیل به DTO
             var query = comments.Select(c => new GetCommentsDto
             {
                 CommentId = c.Id,
                 UserId = c.UserId,
-                Comment = c.Comment,
+                UserName = c.UserName,
+                Comment = c.CommentText,
                 Rate = c.Rate,
-                CreateTime = _gregorianDateToPersian.ToPersianDateTime(c.CreationTime),
-                UpdateTime = _gregorianDateToPersian.ToPersianDateTime(c.Updatetime),
-                UserName = c.User != null ? c.User.Name : null,
                 Like = c.Like,
                 DisLike = c.DisLike,
-                Replies = replyDto
+                CreateTime = _gregorianDateToPersian.ToPersianDateTime(c.CreationTime),
+                UpdateTime = _gregorianDateToPersian.ToPersianDateTime(c.Updatetime),
+                Replies = c.Replies?.Select(r => new CommentInReplyDto
+                {
+                    ReplyId = r.ReplyId,
+                    UserId = r.UserId,
+                    UserName = r.UserName,
+                    Comment = r.CommentText,
+                    Like = r.Like,
+                    DisLike = r.DisLike,
+                    CreateTime = _gregorianDateToPersian.ToPersianDateTime(r.CreationTime)
+                }).ToList() ?? new List<CommentInReplyDto>()
             }).ToList();
 
             return new GenericResultDto<List<GetCommentsDto>>
@@ -83,17 +78,18 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.GetComments
         public int Like { get; set; }
         public int DisLike { get; set; }
         public string CreateTime { get; set; }
-        public string UpdateTime { get; set; }  
+        public string UpdateTime { get; set; }
         public List<CommentInReplyDto> Replies { get; set; }
     }
 
     public class CommentInReplyDto
     {
+        public string ReplyId { get; set; }
         public string UserId { get; set; }
         public string UserName { get; set; }
-        public string ParentCommentId { get; set; }
-        public string ReplyId { get; set; }
-        public string CreateTime { get; set; }  
         public string Comment { get; set; }
+        public int Like { get; set; }
+        public int DisLike { get; set; }
+        public string CreateTime { get; set; }
     }
 }

@@ -22,9 +22,6 @@ namespace OnlineShopApi.Application.Interfaces
         public DbSet<Permission> Permissions { get; set; }
         public DbSet<RoleInPermission> RoleInPermissions { get; set; }
         public DbSet<Asset> Assets { get; set; }
-        public DbSet<CommentRatings> CommentRatings { get; set; }
-        public DbSet<Comments> Comments { get; set; }
-        public DbSet<CommentInReply> CommentInReply { get; set; }
         int SaveChanges();
     }
 }

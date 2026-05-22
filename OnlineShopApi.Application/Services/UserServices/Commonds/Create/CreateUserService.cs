@@ -29,6 +29,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
 
             var userEmailExist = _mainContext.Users.SingleOrDefault(s => s.Email == input.Email && !s.IsDeleted);
             var userNameExist = _mainContext.Users.SingleOrDefault(s => s.Name == input.Name && !s.IsDeleted);
+            var userPhoneExist = _mainContext.Users.SingleOrDefault(s => s.Phone == input.Phone && !s.IsDeleted);
 
             var roleExist = _mainContext.Roles.SingleOrDefault(p => p.Id == input.RoleId);
 
@@ -40,6 +41,11 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
             if (userNameExist is not null)
             {
                 return operationResult.OperationFailed("UserName is already exist!!");
+            }
+
+            if (userPhoneExist is not null)
+            {
+                return operationResult.OperationFailed("Phone is already exist!!");
             }
 
             if (roleExist is null)

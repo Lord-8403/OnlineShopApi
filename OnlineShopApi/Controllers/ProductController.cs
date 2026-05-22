@@ -11,7 +11,7 @@ using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Common.Security;
-using OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn;
+using OnlineShopApi.Application.Services.CommentServices.Commands.AddComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
 using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
 

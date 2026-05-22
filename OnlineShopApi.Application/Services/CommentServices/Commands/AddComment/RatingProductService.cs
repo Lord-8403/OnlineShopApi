@@ -1,16 +1,19 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using MongoDB.Bson;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
 using System.ComponentModel.DataAnnotations;
 
-namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn
+namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddComment
 {
     public class RatingProductService : IRatingProductService
     {
+        private readonly IMongoDbContext _mongoContext;
         private readonly IMainContext _mainContext;
-        public RatingProductService(IMainContext mainContext)
+
+        public RatingProductService(IMongoDbContext mongoContext, IMainContext mainContext)
         {
+            _mongoContext = mongoContext;
             _mainContext = mainContext;
         }
 
@@ -19,28 +22,67 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn
             var result = new GenericResultDto();
 
             var existProduct = _mainContext.Products.SingleOrDefault(p => p.Id == model.ProductId && !p.IsDeleted);
-
-            if (existProduct is null)
-                return result.OperationFailed("کالای مورد نظر پیدا نشد");
-
             var existUser = _mainContext.Users.SingleOrDefault(u => u.Id == model.UserId && !u.IsDeleted);
 
-            if (existUser is null)
-                return result.OperationFailed("کاربر پیدا نشد");
-
-            var newComment = new Comments
+            if(existUser is null)
             {
+                return result.OperationFailed("کاربر پیدا نشد");
+            }
+
+            if(existProduct is null)
+            {
+                return result.OperationFailed("کالا پیدا نشد");
+            }
+
+            var existingComment = _mongoContext.Comments.SingleOrDefault(c => c.ProductId == model.ProductId && c.UserId == model.UserId);
+
+            if (existingComment is not null)
+            {
+                // اگر قبلاً نظر داده بود، به جای درج جدید، آن را ویرایش کن
+                existingComment.CommentText = model.Comment;
+                existingComment.Rate = model.Score;
+                existingComment.Updatetime = DateTime.UtcNow;
+
+                _mongoContext.Comments.Update(existingComment);
+                _mongoContext.SaveChanges();
+
+                var AllRatings = _mongoContext.Comments
+                .Where(c => c.ProductId == model.ProductId)
+                .Select(c => (double)c.Rate)
+                .ToList();
+
+                var NewAverage = AllRatings.Any() ? AllRatings.Average() : model.Score;
+
+                existProduct.AverageRating = NewAverage;
+                _mainContext.Products.Update(existProduct);
+                _mainContext.SaveChanges();
+
+                return result.OperationSuccessful("امتیاز شما با موفقیت به‌روزرسانی شد");
+            }
+
+            // ثبت نظر جدید
+            var newComment = new Comment
+            {
+                Id = ObjectId.GenerateNewId().ToString(),
                 UserId = model.UserId,
+                UserName = existUser.Name ?? "کاربر",
                 ProductId = model.ProductId,
                 Rate = model.Score,
-                Comment = model.Comment
+                CommentText = model.Comment,
+                Like = 0,
+                DisLike = 0,
+                CreationTime = DateTime.UtcNow,
+                Updatetime = DateTime.UtcNow,
+                IsDeleted = false,
+                UserLikes = new List<string>(),
+                UserDisLikes = new List<string>(),
+                Replies = new List<CommentReply>()
             };
 
-            _mainContext.Comments.Add(newComment);
+            _mongoContext.Comments.Add(newComment);
+            _mongoContext.SaveChanges();
 
-            _mainContext.SaveChanges();
-
-            var allRatings = _mainContext.Comments
+            var allRatings = _mongoContext.Comments
                 .Where(c => c.ProductId == model.ProductId && !c.IsDeleted)
                 .Select(c => (double)c.Rate)
                 .ToList();
@@ -50,8 +92,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn
             existProduct.AverageRating = newAverage;
             _mainContext.Products.Update(existProduct);
             _mainContext.SaveChanges();
-
-            return result.OperationSuccessful("امتیاز شما ثبت شد");
+            return result.OperationSuccessful("امتیاز شما با موفقیت ثبت شد");
         }
     }
 

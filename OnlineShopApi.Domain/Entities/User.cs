@@ -18,7 +18,5 @@ namespace OnlineShopApi.Domain.Entities
         public Asset Asset { get; set; }
         public Cart? Cart { get; set; }
         public UserInRole? UserInRole { get; set; }
-        public CommentRatings CommentRatings { get; set; }
-        public Comments Comments { get; set; }
     }
 }

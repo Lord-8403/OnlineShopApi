@@ -1,5 +1,5 @@
 ﻿using OnlineShop.Common.GenericDtos;
-using OnlineShopApi.Application.Services.CommentServices.Commands.AddCommetn;
+using OnlineShopApi.Application.Services.CommentServices.Commands.AddComment;
 using System;
 using System.Collections.Generic;
 using System.Linq;

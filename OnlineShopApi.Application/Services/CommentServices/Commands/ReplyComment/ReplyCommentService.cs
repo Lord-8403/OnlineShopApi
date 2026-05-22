@@ -1,22 +1,18 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Query.SqlExpressions;
-using OnlineShop.Common.GenericDtos;
+﻿using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComment
 {
     public class ReplyCommentService : IReplyCommentService
     {
+        private readonly IMongoDbContext _mongoContext;
         private readonly IMainContext _mainContext;
-        public ReplyCommentService(IMainContext mainContext)
+
+        public ReplyCommentService(IMongoDbContext mongoContext, IMainContext mainContext)
         {
+            _mongoContext = mongoContext;
             _mainContext = mainContext;
         }
 
@@ -24,118 +20,106 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComme
         {
             var result = new GenericResultDto();
 
-            var existProduct = _mainContext.Products.SingleOrDefault(p => p.Id == model.ProductId && !p.IsDeleted);
-
-            if (existProduct is null)
-                return result.OperationFailed("کالای مورد نظر پیدا نشد");
-
             var existUser = _mainContext.Users.SingleOrDefault(u => u.Id == model.UserId && !u.IsDeleted);
 
-            if (existUser is null)
+            if(existUser is null)
+            {
                 return result.OperationFailed("کاربر پیدا نشد");
+            }
 
-            var existingComment = _mainContext.Comments.SingleOrDefault(c => c.Id == model.CommentId);
-            var existingReply = _mainContext.CommentRatings.SingleOrDefault(c => c.Id == model.CommentId);
+            // پیدا کردن کامنت اصلی
+            var existingComment = _mongoContext.Comments
+                .FirstOrDefault(c => c.Id == model.CommentId && !c.IsDeleted);
 
-            if (existingComment is null && existingReply is null)
+            if (existingComment is null)
             {
                 return result.OperationFailed("دیدگاهی یافت نشد");
             }
 
+            // بررسی وجود کاربر (اختیاری - می‌توانی از توکن بگیری)
+            // ثبت پاسخ جدید (نظر با امتیاز 1 تا 5)
             if (model.Score >= 1 && model.Score <= 5)
             {
-                var newReply = new CommentRatings
+                var newReply = new CommentReply
                 {
+                    ReplyId = Guid.NewGuid().ToString(),
+                    ParentCommentId = existingComment.Id,
                     UserId = model.UserId,
-                    ParentCommentId = model.CommentId,
-                    Comment = model.Comment
+                    UserName = existUser.Name ?? "کاربر",
+                    CommentText = model.Comment,
+                    Like = 0,
+                    DisLike = 0,
+                    CreationTime = DateTime.UtcNow,
+                    UserLikes = new List<string>(),
+                    UserDisLikes = new List<string>()
                 };
 
-                var newCommentInReply = new CommentInReply
-                {
-                    ParentCommentId = model.CommentId,
-                    ReplyId = newReply.Id
-                };
+                existingComment.Replies.Add(newReply);
+                _mongoContext.Comments.Update(existingComment);
+                _mongoContext.SaveChanges();
 
-                _mainContext.CommentInReply.Add(newCommentInReply);
-                _mainContext.CommentRatings.Add(newReply);
+                return result.OperationSuccessful("پاسخ شما با موفقیت ثبت شد");
             }
-            else if (model.Score == 6)
+
+            // دیسلایک (Score == 6)
+            if (model.Score == 6)
             {
-                var currentComment = _mainContext.Comments.SingleOrDefault(cr => cr.Id == model.CommentId);
-                var currentReply = _mainContext.CommentRatings.SingleOrDefault(c => c.Id == model.CommentId);
-
-                if (currentReply is null && currentComment is null)
+                // چک کردن اینکه کاربر قبلاً دیسلایک نکرده باشد
+                if (existingComment.UserDisLikes.Contains(model.UserId))
                 {
-                    return result.OperationFailed("دیدگاه مورد نظر پیدا نشد");
+                    return result.OperationFailed("شما قبلاً به این دیدگاه دیسلایک داده‌اید");
                 }
 
-                string id = currentReply.Id;
-                bool isReply = true;
-
-                if (currentComment is not null)
+                // اگر قبلاً لایک کرده بود، لایک را بردار
+                if (existingComment.UserLikes.Contains(model.UserId))
                 {
-                    id = currentComment.Id;
-                    isReply = false;
+                    existingComment.UserLikes.Remove(model.UserId);
+                    existingComment.Like--;
                 }
 
-                if (!isReply)
-                {
-                    currentComment.DisLike++;
-                    _mainContext.Comments.Update(currentComment);
-                }
-                else
-                {
-                    currentReply.DisLike++;
-                    _mainContext.CommentRatings.Update(currentReply);
-                }
+                existingComment.UserDisLikes.Add(model.UserId);
+                existingComment.DisLike++;
+                _mongoContext.Comments.Update(existingComment);
+                _mongoContext.SaveChanges();
+
+                return result.OperationSuccessful("دیسلایک شما ثبت شد");
             }
-            else if (model.Score == 7)
+
+            // لایک (Score == 7)
+            if (model.Score == 7)
             {
-                var currentComment = _mainContext.Comments.SingleOrDefault(cr => cr.Id == model.CommentId);
-                var currentReply = _mainContext.CommentRatings.SingleOrDefault(c => c.Id == model.CommentId);
-
-                if (currentReply is null && currentComment is null)
+                // چک کردن اینکه کاربر قبلاً لایک نکرده باشد
+                if (existingComment.UserLikes.Contains(model.UserId))
                 {
-                    return result.OperationFailed("دیدگاه مورد نظر پیدا نشد");
+                    return result.OperationFailed("شما قبلاً به این دیدگاه لایک داده‌اید");
                 }
 
-                bool isReply = true;
-
-                if (currentComment is not null)
+                // اگر قبلاً دیسلایک کرده بود، دیسلایک را بردار
+                if (existingComment.UserDisLikes.Contains(model.UserId))
                 {
-                    isReply = false;
+                    existingComment.UserDisLikes.Remove(model.UserId);
+                    existingComment.DisLike--;
                 }
 
-                if (!isReply)
-                {
-                    currentComment.Like++;
-                    _mainContext.Comments.Update(currentComment);
-                }
-                else
-                {
-                    currentReply.Like++;
-                    _mainContext.CommentRatings.Update(currentReply);
-                }
+                existingComment.UserLikes.Add(model.UserId);
+                existingComment.Like++;
+                _mongoContext.Comments.Update(existingComment);
+                _mongoContext.SaveChanges();
+
+                return result.OperationSuccessful("لایک شما ثبت شد");
             }
 
-            _mainContext.SaveChanges();
-
-            return result.OperationSuccessful("پاسخ شما ثبت شد");
+            return result.OperationFailed("عملیات نامعتبر");
         }
     }
 
     public class ReplyCommentInputDto
     {
-        [Required(ErrorMessage = "شناسه الزامی است")]
+        [Required(ErrorMessage = "شناسه کامنت الزامی است")]
         [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
         public string CommentId { get; set; }
 
-        [Required(ErrorMessage = "شناسه الزامی است")]
-        [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
-        public string ProductId { get; set; }
-
-        [Required(ErrorMessage = "شناسه الزامی است")]
+        [Required(ErrorMessage = "شناسه کاربر الزامی است")]
         [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
         public string UserId { get; set; }
 

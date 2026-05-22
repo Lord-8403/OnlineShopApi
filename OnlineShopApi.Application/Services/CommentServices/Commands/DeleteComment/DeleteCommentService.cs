@@ -1,51 +1,55 @@
 ﻿using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using OnlineShopApi.Domain.Entities;
+using System.ComponentModel.DataAnnotations;
 
 namespace OnlineShopApi.Application.Services.CommentServices.Commands.DeleteComment
 {
     public class DeleteCommentService : IDeleteCommentService
     {
-        private readonly IMainContext _mainContext;
-        public DeleteCommentService(IMainContext mainContext)
+        private readonly IMongoDbContext _mongoContext;
+
+        public DeleteCommentService(IMongoDbContext mongoContext)
         {
-            _mainContext = mainContext;
+            _mongoContext = mongoContext;
         }
 
-        public GenericResultDto DeleteComment(DeleteCommentInputDto id)
+        public GenericResultDto DeleteComment(DeleteCommentInputDto model)
         {
             var result = new GenericResultDto();
 
-            var currentComment = _mainContext.Comments.SingleOrDefault(c => c.Id == id.CommentId);
+            var existingComment = _mongoContext.Comments.SingleOrDefault(c => c.Id == model.CommentId);
 
-            var currentReply = _mainContext.CommentRatings.SingleOrDefault(c => c.Id == id.CommentId);
-
-            if (currentComment is null && currentReply is null)
+            if (existingComment is not null)
             {
-                return result.OperationFailed("کامنت پیدا نشد");
+                _mongoContext.Comments.Remove(existingComment);
+                _mongoContext.SaveChanges();
+
+                return result.OperationSuccessful("کامنت با موفقیت حذف شد");
             }
 
-            var replies = _mainContext.CommentInReply.Where(r => r.ParentCommentId.Contains(id.CommentId) || r.ReplyId.Contains(id.CommentId));
+            var allComments = _mongoContext.Comments.ToList();
 
-            foreach (var item in replies)
+            foreach (var comment in allComments)
             {
-                _mainContext.CommentInReply.Remove(item);
+                var reply = comment.Replies.FirstOrDefault(r => r.ReplyId == model.CommentId);
+
+                if (reply is not null)
+                {
+                    comment.Replies.Remove(reply);
+                    _mongoContext.Comments.Update(comment);
+                    _mongoContext.SaveChanges();
+                    return result.OperationSuccessful("پاسخ با موفقیت حذف شد");
+                }
             }
 
-            _mainContext.Comments.Remove(currentComment);
-            _mainContext.CommentRatings.Remove(currentReply);
-            _mainContext.SaveChanges();
-
-            return result.OperationSuccessful("کامنت حذف شد");
+            return result.OperationFailed("هیچ کامنتی پیدا نشد");
         }
     }
 
     public class DeleteCommentInputDto
     {
+        [Required(ErrorMessage = "شناسه کامنت الزامی است")]
         public string CommentId { get; set; }
     }
 }

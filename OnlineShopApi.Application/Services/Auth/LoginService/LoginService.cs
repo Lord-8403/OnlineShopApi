@@ -31,7 +31,7 @@ namespace OnlineShopApi.Application.Services.Auth.Login
 
             var user = _mainContext.Users.SingleOrDefault(p => p.Name ==model.UserNameOrEmail || p.Email == model.UserNameOrEmail && !p.IsDeleted);
             
-            if (user == null)
+            if (user is null)
             {
                 return new LoginOutputDto
                 {

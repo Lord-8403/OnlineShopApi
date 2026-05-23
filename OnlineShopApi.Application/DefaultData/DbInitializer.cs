@@ -46,7 +46,7 @@ public static class DbInitializer
             })
             .ToList();
 
-        var filter = new List<int> { 8, 19, 20, 21, 22, 23, 24, 25, 29, 30, 31, 32, 34 };
+        var filter = new List<int> { 2, 8, 16, 19, 20, 21, 22, 23, 24, 25, 29, 30, 31, 32, 34 };
 
         var userPermissions = filter
             .Select(p => new RoleInPermission

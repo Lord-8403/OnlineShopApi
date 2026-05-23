@@ -29,6 +29,11 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.SetPerm
             var role = _mainContext.Roles
                 .SingleOrDefault(s => s.Id == ids.RoleId && !s.IsDeleted);
 
+            if (role.RoleName == "Admin")
+            {
+                return operationResult.OperationFailed("شما نمیتوانید مجوز های ادمین را تغییر دهید");
+            }
+
             if (role is null)
                 return operationResult.OperationFailed("چنین نقشی وجود ندارد");
 
@@ -38,7 +43,7 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.SetPerm
 
             var existPermissionIds = _mainContext.RoleInPermissions
                 .Where(x => x.RoleId == ids.RoleId)
-                .Select(i => i.PermissionId) 
+                .Select(i => i.PermissionId)
                 .ToList();
 
             var newPermissions = validPermissions
@@ -62,6 +67,11 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.SetPerm
 
             var role = _mainContext.Roles
                 .SingleOrDefault(s => s.Id == ids.RoleId && !s.IsDeleted);
+
+            if (role.RoleName == "Admin")
+            {
+                return operationResult.OperationFailed("شما نمیتوانید مجوز های ادمین را تغییر دهید");
+            }
 
             if (role is null)
                 return operationResult.OperationFailed("چنین نقشی وجود ندارد");

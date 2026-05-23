@@ -22,24 +22,22 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComme
 
             var existUser = _mainContext.Users.SingleOrDefault(u => u.Id == model.UserId && !u.IsDeleted);
 
-            if(existUser is null)
+            if (existUser is null)
             {
                 return result.OperationFailed("کاربر پیدا نشد");
             }
 
-            // پیدا کردن کامنت اصلی
-            var existingComment = _mongoContext.Comments
-                .FirstOrDefault(c => c.Id == model.CommentId);
-
-            if (existingComment is null)
-            {
-                return result.OperationFailed("دیدگاهی یافت نشد");
-            }
-
-            // بررسی وجود کاربر (اختیاری - می‌توانی از توکن بگیری)
-            // ثبت پاسخ جدید (نظر با امتیاز 1 تا 5)
+            // ========== 1️⃣ ثبت پاسخ جدید (امتیاز 1 تا 5) ==========
             if (model.Score >= 1 && model.Score <= 5)
             {
+                var existingComment = _mongoContext.Comments
+                    .FirstOrDefault(c => c.Id == model.CommentId);
+
+                if (existingComment is null)
+                {
+                    return result.OperationFailed("دیدگاهی یافت نشد");
+                }
+
                 var newReply = new CommentReply
                 {
                     ReplyId = Guid.NewGuid().ToString(),
@@ -49,7 +47,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComme
                     CommentText = model.Comment,
                     Like = 0,
                     DisLike = 0,
-                    CreationTime = DateTime.Now,
+                    CreationTime = DateTime.UtcNow,
                     UserLikes = new List<string>(),
                     UserDisLikes = new List<string>()
                 };
@@ -61,55 +59,136 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComme
                 return result.OperationSuccessful("پاسخ شما با موفقیت ثبت شد");
             }
 
-            // دیسلایک (Score == 6)
-            if (model.Score == 6)
+            // ========== 2️⃣ پیدا کردن هدف (کامنت اصلی یا ریپلای) ==========
+            // ابتدا فرض کن CommentId متعلق به کامنت اصلی است
+            var targetComment = _mongoContext.Comments
+                .FirstOrDefault(c => c.Id == model.CommentId);
+
+            CommentReply targetReply = null;
+            bool isReply = false;
+
+            // اگر کامنت اصلی پیدا نشد، به دنبال ریپلای بگرد
+            if (targetComment is null)
             {
-                // چک کردن اینکه کاربر قبلاً دیسلایک نکرده باشد
-                if (existingComment.UserDisLikes.Contains(model.UserId))
+                var allComments = _mongoContext.Comments.ToList();
+                foreach (var comment in allComments)
                 {
-                    existingComment.DisLike--;
-                    return result.OperationFailed("Dislike removed!");
+                    var reply = comment.Replies.FirstOrDefault(r => r.ReplyId == model.CommentId);
+                    if (reply != null)
+                    {
+                        targetReply = reply;
+                        targetComment = comment;
+                        isReply = true;
+                        break;
+                    }
                 }
-
-                // اگر قبلاً لایک کرده بود، لایک را بردار
-                if (existingComment.UserLikes.Contains(model.UserId))
-                {
-                    existingComment.UserLikes.Remove(model.UserId);
-                    existingComment.Like--;
-                }
-
-                existingComment.UserDisLikes.Add(model.UserId);
-                existingComment.DisLike++;
-                _mongoContext.Comments.Update(existingComment);
-                _mongoContext.SaveChanges();
-
-                return result.OperationSuccessful("دیسلایک شما ثبت شد");
             }
 
-            // لایک (Score == 7)
+            if (targetComment is null)
+            {
+                return result.OperationFailed("دیدگاهی یافت نشد");
+            }
+
+            // ========== 3️⃣ دیسلایک (Score == 6) ==========
+            if (model.Score == 6)
+            {
+                if (!isReply)  // کامنت اصلی
+                {
+                    if (targetComment.UserDisLikes.Contains(model.UserId))
+                    {
+                        targetComment.UserDisLikes.Remove(model.UserId);
+                        targetComment.DisLike--;
+                        _mongoContext.Comments.Update(targetComment);
+                        _mongoContext.SaveChanges();
+                        return result.OperationSuccessful("دیسلایک شما حذف شد");
+                    }
+
+                    if (targetComment.UserLikes.Contains(model.UserId))
+                    {
+                        targetComment.UserLikes.Remove(model.UserId);
+                        targetComment.Like--;
+                    }
+
+                    targetComment.UserDisLikes.Add(model.UserId);
+                    targetComment.DisLike++;
+                    _mongoContext.Comments.Update(targetComment);
+                    _mongoContext.SaveChanges();
+                    return result.OperationSuccessful("دیسلایک شما ثبت شد");
+                }
+                else  // ریپلای
+                {
+                    if (targetReply.UserDisLikes.Contains(model.UserId))
+                    {
+                        targetReply.UserDisLikes.Remove(model.UserId);
+                        targetReply.DisLike--;
+                        _mongoContext.Comments.Update(targetComment);
+                        _mongoContext.SaveChanges();
+                        return result.OperationSuccessful("دیسلایک شما حذف شد");
+                    }
+
+                    if (targetReply.UserLikes.Contains(model.UserId))
+                    {
+                        targetReply.UserLikes.Remove(model.UserId);
+                        targetReply.Like--;
+                    }
+
+                    targetReply.UserDisLikes.Add(model.UserId);
+                    targetReply.DisLike++;
+                    _mongoContext.Comments.Update(targetComment);
+                    _mongoContext.SaveChanges();
+                    return result.OperationSuccessful("دیسلایک شما ثبت شد");
+                }
+            }
+
+            // ========== 4️⃣ لایک (Score == 7) ==========
             if (model.Score == 7)
             {
-                // چک کردن اینکه کاربر قبلاً لایک نکرده باشد
-                if (existingComment.UserLikes.Contains(model.UserId))
+                if (!isReply)  // کامنت اصلی
                 {
-                    //existingComment.
-                    existingComment.Like--;
-                    return result.OperationFailed("Like removed!");
-                }
+                    if (targetComment.UserLikes.Contains(model.UserId))
+                    {
+                        targetComment.UserLikes.Remove(model.UserId);
+                        targetComment.Like--;
+                        _mongoContext.Comments.Update(targetComment);
+                        _mongoContext.SaveChanges();
+                        return result.OperationSuccessful("لایک شما حذف شد");
+                    }
 
-                // اگر قبلاً دیسلایک کرده بود، دیسلایک را بردار
-                if (existingComment.UserDisLikes.Contains(model.UserId))
+                    if (targetComment.UserDisLikes.Contains(model.UserId))
+                    {
+                        targetComment.UserDisLikes.Remove(model.UserId);
+                        targetComment.DisLike--;
+                    }
+
+                    targetComment.UserLikes.Add(model.UserId);
+                    targetComment.Like++;
+                    _mongoContext.Comments.Update(targetComment);
+                    _mongoContext.SaveChanges();
+                    return result.OperationSuccessful("لایک شما ثبت شد");
+                }
+                else  // ریپلای
                 {
-                    existingComment.UserDisLikes.Remove(model.UserId);
-                    existingComment.DisLike--;
+                    if (targetReply.UserLikes.Contains(model.UserId))
+                    {
+                        targetReply.UserLikes.Remove(model.UserId);
+                        targetReply.Like--;
+                        _mongoContext.Comments.Update(targetComment);
+                        _mongoContext.SaveChanges();
+                        return result.OperationSuccessful("لایک شما حذف شد");
+                    }
+
+                    if (targetReply.UserDisLikes.Contains(model.UserId))
+                    {
+                        targetReply.UserDisLikes.Remove(model.UserId);
+                        targetReply.DisLike--;
+                    }
+
+                    targetReply.UserLikes.Add(model.UserId);
+                    targetReply.Like++;
+                    _mongoContext.Comments.Update(targetComment);
+                    _mongoContext.SaveChanges();
+                    return result.OperationSuccessful("لایک شما ثبت شد");
                 }
-
-                existingComment.UserLikes.Add(model.UserId);
-                existingComment.Like++;
-                _mongoContext.Comments.Update(existingComment);
-                _mongoContext.SaveChanges();
-
-                return result.OperationSuccessful("لایک شما ثبت شد");
             }
 
             return result.OperationFailed("عملیات نامعتبر");

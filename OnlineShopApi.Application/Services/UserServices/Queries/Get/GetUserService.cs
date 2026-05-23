@@ -17,14 +17,14 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
     {
         private readonly IMainContext _mainContext;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
-        private readonly FileConfiguration _file;
+        //private readonly FileConfiguration _file;
         public GetUserService(IMainContext mainContext,
-            IGregorianDateToPersian gregorianDateToPersian,
-             IOptions<FileConfiguration> file)
+            IGregorianDateToPersian gregorianDateToPersian)
+            // IOptions<FileConfiguration> file)
         {
             _mainContext = mainContext;
             _gregorianDateToPersian = gregorianDateToPersian;
-            _file = file.Value;
+           // _file = file.Value;
         }
 
         public GenericResultDto<GetUserDto> GetUser(GetUserInputDto input)
@@ -58,7 +58,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
                 Email = existUser.Email,
                 Phone = existUser.Phone,
                 Role = role,
-                Path = existUser.Asset != null ? _file.ToUri(existUser.Asset.Path) : null,
+                //Path = existUser.Asset != null ? _file.ToUri(existUser.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existUser.CreationTime),
                 DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existUser.DeletionTime)
             };
@@ -81,7 +81,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
         public string? CreationTime { get; set; }
         public string? DeletionTime { get; set; }
         public Role Role { get; set; }
-        public Uri? Path { get; set; }
+        //public Uri? Path { get; set; }
     }
 
     public class Role

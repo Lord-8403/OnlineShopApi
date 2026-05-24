@@ -12,7 +12,7 @@ using OnlineShopApi.Persistence.Contexts;
 namespace OnlineShopApi.Persistence.Migrations
 {
     [DbContext(typeof(MainContext))]
-    [Migration("20260522114820_Init")]
+    [Migration("20260524202426_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -335,6 +335,9 @@ namespace OnlineShopApi.Persistence.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsAdmin")
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsDeleted")

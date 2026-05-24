@@ -23,6 +23,8 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
 
         public GenericResultDto<List<ReadCommentDto>> AllComments(ReadCommentInputDto filter)
         {
+            var result = new GenericResultDto<List<ReadCommentDto>>();
+
             var queries = _mongoContext.Comments.AsQueryable();
 
             // فیلتر بر اساس UserId
@@ -71,12 +73,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(x.CreationTime)
             }).ToList();
 
-            return new GenericResultDto<List<ReadCommentDto>>
-            {
-                IsSuccess = true,
-                Message = "تمام کامنت ها با موفقیت دریافت شدند",
-                Model = comments
-            };
+            return result.OperationSuccessful(comments);
         }
     }
 

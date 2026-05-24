@@ -62,12 +62,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.GetComments
                 }).ToList() ?? new List<CommentInReplyDto>()
             }).ToList();
 
-            return new GenericResultDto<List<GetCommentsDto>>
-            {
-                IsSuccess = true,
-                Message = "کامنت ها دریافت شدند",
-                Model = query
-            };
+            return result.OperationSuccessful(query);
         }
     }
 

@@ -38,6 +38,7 @@ namespace OnlineShopApi.Application.Services.RoleServices.Queries.Roles
             {
                 RoleId = r.Id,
                 Name = r.RoleName,
+                IsAdmin = r.IsAdmin,
                 PermissionId = rolePermissions
             }).ToList();
 
@@ -63,6 +64,7 @@ namespace OnlineShopApi.Application.Services.RoleServices.Queries.Roles
             {
                 RoleId = r.Id,
                 Name = r.RoleName,
+                IsAdmin = r.IsAdmin,
                 PermissionId = rolePermissions
                     .Where(rp => rp.RoleId == r.Id)
                     .Select(rp => rp.PermissionId)
@@ -77,6 +79,7 @@ namespace OnlineShopApi.Application.Services.RoleServices.Queries.Roles
     {
         public string? RoleId { get; set; }
         public string? Name { get; set; }
+        public bool IsAdmin { get; set; }
         public List<int?> PermissionId { get; set; }
     }
 }

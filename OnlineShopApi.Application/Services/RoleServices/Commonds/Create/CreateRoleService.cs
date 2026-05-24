@@ -30,7 +30,8 @@ namespace OnlineShopApi.Application.Services.RoleServices.Commonds.Create
 
             var newRole = new Role
             {
-                RoleName = role.RoleName
+                RoleName = role.RoleName,
+                IsAdmin = role.IsAdmin
             };
 
             _mainContext.Roles.Add(newRole);

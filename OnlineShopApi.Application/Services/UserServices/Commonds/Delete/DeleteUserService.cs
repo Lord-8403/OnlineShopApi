@@ -33,6 +33,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Delete
                 return operationResult.OperationFailed("کاربر وجود ندارد");
             }
 
+            user.IsActive = false;
             user.IsDeleted = true;
             user.DeletionTime = DateTime.Now;
 

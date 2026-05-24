@@ -16,12 +16,14 @@ public static class DbInitializer
 
         var adminRole = new Role
         {
-            RoleName = "Admin"
+            RoleName = "Admin",
+            IsAdmin = true
         };
 
         var userRole = new Role
         {
-            RoleName = "User"
+            RoleName = "User",
+            IsAdmin = false
         };
 
         context.Roles.Add(adminRole);

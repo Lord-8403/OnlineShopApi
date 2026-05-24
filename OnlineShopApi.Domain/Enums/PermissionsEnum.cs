@@ -40,6 +40,9 @@ namespace OnlineShopApi.Domain.Enums
         GetComments = 31,
         Reply = 32,
         AllComments = 33,
-        DeleteComment = 34
+        DeleteComment = 34,
+        ResponseTicket = 35,
+        ReadAllTickets = 36,
+        ChangeStatusTicket = 37
     }
 }

@@ -9,6 +9,7 @@ namespace OnlineShopApi.Domain.Entities
     public class Category : BaseEntity
     {
         public string? Name { get; set; }
+        public string ParentId { get; set; }
         public List<Product>? Products { get; set; }
     }
 }

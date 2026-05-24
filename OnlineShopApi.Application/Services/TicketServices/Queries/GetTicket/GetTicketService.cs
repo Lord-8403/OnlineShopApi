@@ -50,6 +50,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
                 UserRoleId = r.UserRoleId,
                 UserRoleName = r.UserRoleName,
                 ResponseMessage = r.ResponseMessage,
+                AssetId = r.AssetId,
                 CreatedAt = _gregorianDateToPersian.ToPersianDateTime(r.CreatedAt)
             }).ToList();
 
@@ -61,6 +62,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
                 UserRoleName = ticket.UserRoleName,
                 Title = ticket.Title,
                 Message = ticket.Message,
+                AssetId = ticket.AssetId,
                 CreatedAt = _gregorianDateToPersian.ToPersianDateTime(ticket.CreatedAt),
                 UpdateBy = ticket.UpdateBy,
                 UpdateById = ticket.UpdateById,
@@ -91,6 +93,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
         public string? UpdateBy { get; set; }
         public string? UpdateById { get; set; }
         public string? UpdateAt { get; set; }
+        public string? AssetId { get; set; }
         public List<RepliesTicketDto>? Replies { get; set; }
     }
 
@@ -103,5 +106,6 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
         public string UserRoleName { get; set; }
         public string ResponseMessage { get; set; }
         public string CreatedAt { get; set; }
+        public string? AssetId { get; set; }
     }
 }

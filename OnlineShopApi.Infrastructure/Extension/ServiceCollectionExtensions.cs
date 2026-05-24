@@ -15,7 +15,9 @@ using OnlineShopApi.Application.Services.CartServices.Queries.GetPayStatus;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
+using OnlineShopApi.Application.Services.CategoryServices.Commands.SetSubset;
 using OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll;
+using OnlineShopApi.Application.Services.CategoryServices.Queries.ReadTree;
 using OnlineShopApi.Application.Services.CommentServices.Commands.AddComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.DeleteComment;
 using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
@@ -34,7 +36,6 @@ using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Application.Services.RoleServices.Commonds.Create;
 using OnlineShopApi.Application.Services.RoleServices.Queries.Roles;
-using OnlineShopApi.Application.Services.Security;
 using OnlineShopApi.Application.Services.Security.Cache;
 using OnlineShopApi.Application.Services.TicketServices.Commands.ChangeStatus;
 using OnlineShopApi.Application.Services.TicketServices.Commands.Open;
@@ -107,6 +108,8 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IOpenTicketService, OpenTicketService>();
             services.AddScoped<IChangeStatusTicketService, ChangeStatusTicketService>();
             services.AddScoped<IUserReplyService, UserReplyService>();
+            services.AddScoped<ISetSubsetCategoryService, SetSubsetCategoryService>();
+            services.AddScoped<IReadTreeCategoryService, ReadTreeCategoryService>();
             services.AddScoped<IMongoDbContext, MongoDbContext>();
             services.AddScoped<IMainContext, MainContext>();
 

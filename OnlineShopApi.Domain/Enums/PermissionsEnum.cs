@@ -43,6 +43,7 @@ namespace OnlineShopApi.Domain.Enums
         DeleteComment = 34,
         ResponseTicket = 35,
         ReadAllTickets = 36,
-        ChangeStatusTicket = 37
+        ChangeStatusTicket = 37,
+        SetSubsetCategory = 38
     }
 }

@@ -8,9 +8,9 @@ namespace OnlineShopApi.Domain.Enums
 {
     public enum TicketPriority
     {
-        Low = 1,
-        Medium = 2,
-        High = 3,
-        Urgent = 4
+        Urgent = 1,
+        High = 2,
+        Medium = 3,
+        Low = 4
     }
 }

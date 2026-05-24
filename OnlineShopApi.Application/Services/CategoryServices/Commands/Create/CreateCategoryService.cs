@@ -30,7 +30,8 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
 
             var newCategory = new Category
             {
-                Name = input.Name
+                Name = input.Name,
+                ParentId = ""
             };
 
             _mainContext.Categories.Add(newCategory);

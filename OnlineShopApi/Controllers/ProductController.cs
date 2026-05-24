@@ -26,22 +26,16 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IDeleteProductService _deleteProductService;
         private readonly IIsPublishedUpdateProductService _isPublishedUpdateProductService;
         private readonly IUpdateProductService _updateProductService;
-        private readonly ICategoryService _createCategoryService;
         private readonly IUpdateProductEntityService _updateProductEntityService;
         private readonly IGetProductService _getProductService;
-        private readonly IReadCategoryService _readCategoryService;
-        private readonly IEditCategoryService _editCategoryService;
         private readonly IDefineDiscountService _defineDiscountService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
             IIsPublishedUpdateProductService isPublishedUpdateProductService,
             IUpdateProductService updateProductService,
-            ICategoryService createCategoryService,
             IUpdateProductEntityService updateProductEntityService,
             IGetProductService getProductService,
-            IReadCategoryService readCategoryService,
-            IEditCategoryService editCategoryService,
             IDefineDiscountService defineDiscountService)
         {
             _createProductService = createProductService;
@@ -49,11 +43,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _deleteProductService = deleteProductService;
             _isPublishedUpdateProductService = isPublishedUpdateProductService;
             _updateProductService = updateProductService;
-            _createCategoryService = createCategoryService;
             _updateProductEntityService = updateProductEntityService;
             _getProductService = getProductService;
-            _readCategoryService = readCategoryService;
-            _editCategoryService = editCategoryService;
             _defineDiscountService = defineDiscountService;
         }
 
@@ -97,14 +88,6 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("CreateCategory")]
-        [HttpPost("CreateCategory")]
-        public IActionResult CreateCategory([FromBody] CreateCategoryInputDto input)
-        {
-            var result = _createCategoryService.CreateCategory(input);
-            return Ok(result);
-        }
-
         [JwtAuthorize("UpdateProduct")]
         [HttpPut("UpdateEntity")]
         public IActionResult UpdateEntity([FromBody] UpdateProductEntityInputDto model)
@@ -117,22 +100,6 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult Get([FromQuery] GetProductInputDto id)
         {
             var result = _getProductService.GetProduct(id);
-            return Ok(result);
-        }
-
-        [JwtAuthorize("ReadCategories")]
-        [HttpGet("ReadCategories")]
-        public IActionResult ReadCategories()
-        {
-            var result = _readCategoryService.RaedCategories();
-            return Ok(result);
-        }
-
-        [JwtAuthorize("UpdateCategory")]
-        [HttpPut("UpdateCategory")]
-        public IActionResult UpdateCategory([FromBody] EditCategoryInputDto model)
-        {
-            var result = _editCategoryService.EditCategory(model);
             return Ok(result);
         }
 

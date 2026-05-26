@@ -15,5 +15,6 @@ namespace OnlineShopApi.Domain.Entities
         public string UserRoleName { get; set; }
         public string ResponseMessage { get; set; }
         public string AssetId { get; set; }
+        public Asset? Asset { get; set; }
     }
 }

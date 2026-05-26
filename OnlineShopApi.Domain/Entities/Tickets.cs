@@ -19,6 +19,7 @@ namespace OnlineShopApi.Domain.Entities
         public string? UpdateBy { get; set; }
         public string? UpdateById { get; set; }
 
+        public Asset? Asset { get; set; }
         public List<TicketReply> Replies { get; set; }
 
         public TicketStatus Status { get; set; }

@@ -1,8 +1,10 @@
-﻿using MongoDB.Driver;
+﻿using Microsoft.Extensions.Options;
+using MongoDB.Driver;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
 using OnlineShopApi.Common.DateTimes;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -17,11 +19,14 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
     {
         private readonly IMongoDbContext _mongoDbContext;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
+        private readonly FileConfiguration _file;
         public GetTicketService(IMongoDbContext mongoDbContext,
-            IGregorianDateToPersian gregorianDateToPersian)
+            IGregorianDateToPersian gregorianDateToPersian,
+            IOptions<FileConfiguration> file)
         {
             _mongoDbContext = mongoDbContext;
             _gregorianDateToPersian = gregorianDateToPersian;
+            _file = file.Value;
         }
 
         public GenericResultDto<GetTicketDto> GetTicket(GetTicketInputDto model)
@@ -50,7 +55,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
                 UserRoleId = r.UserRoleId,
                 UserRoleName = r.UserRoleName,
                 ResponseMessage = r.ResponseMessage,
-                AssetId = r.AssetId,
+                Path = r.Asset != null ? _file.ToUri(r.Asset.Path) : null,
                 CreatedAt = _gregorianDateToPersian.ToPersianDateTime(r.CreatedAt)
             }).ToList();
 
@@ -62,10 +67,10 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
                 UserRoleName = ticket.UserRoleName,
                 Title = ticket.Title,
                 Message = ticket.Message,
-                AssetId = ticket.AssetId,
                 CreatedAt = _gregorianDateToPersian.ToPersianDateTime(ticket.CreatedAt),
                 UpdateBy = ticket.UpdateBy,
                 UpdateById = ticket.UpdateById,
+                Path = ticket.Asset != null ? _file.ToUri(ticket.Asset.Path) : null,
                 UpdateAt = _gregorianDateToPersian.ToPersianDateTime(ticket.UpdatedAt),
                 Status = ticket.Status.ToString(),
                 Priority = ticket.Priority.ToString(),
@@ -96,10 +101,10 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
         public string? UpdateBy { get; set; }
         public string? UpdateById { get; set; }
         public string? UpdateAt { get; set; }
-        public string? AssetId { get; set; }
         public string Status { get; set; }
         public string Priority { get; set; }
         public string Category { get; set; }
+        public Uri? Path { get; set; }
         public List<RepliesTicketDto>? Replies { get; set; }
     }
 
@@ -112,6 +117,6 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
         public string UserRoleName { get; set; }
         public string ResponseMessage { get; set; }
         public string CreatedAt { get; set; }
-        public string? AssetId { get; set; }
+        public Uri? Path { get; set; }
     }
 }

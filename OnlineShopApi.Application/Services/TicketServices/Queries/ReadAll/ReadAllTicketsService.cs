@@ -1,6 +1,9 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Options;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.DateTimes;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
@@ -14,12 +17,15 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
     {
         private readonly IMongoDbContext _mongoContext;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
+        private readonly FileConfiguration _file;
         public ReadAllTicketsService(IMongoDbContext mongoDbContext,
-            IGregorianDateToPersian gregorianDateToPersian)
+            IGregorianDateToPersian gregorianDateToPersian,
+            IOptions<FileConfiguration> file)
         {
             _mongoContext = mongoDbContext;
             _gregorianDateToPersian = gregorianDateToPersian;
-        }  
+            _file = file.Value;
+        }
 
         public GenericResultDto<List<ReadAllTicketsDto>> ReadAllTickets(ReadAllTicketsInputDto filter)
         {
@@ -77,6 +83,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
                 UserRoleName = t.UserRoleName,
                 Title = t.Title,
                 Message = t.Message,
+                Path = t.Asset != null ? _file.ToUri(t.Asset.Path) : null,
                 CreatedAt = _gregorianDateToPersian.ToPersianDateTime(t.CreatedAt),
                 Status = t.Status.ToString(),
                 Priority = t.Priority.ToString(),
@@ -91,12 +98,12 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
     {
         public string? UserId { get; set; }
         public string? Text { get; set; }
-        public int? Status { get; set; }       
-        public int? Priority { get; set; }   
+        public int? Status { get; set; }
+        public int? Priority { get; set; }
         public int? Category { get; set; }
         public string? FromDateTime { get; set; }
         public string? ToDateTime { get; set; }
-    }   
+    }
 
     public class ReadAllTicketsDto
     {
@@ -111,5 +118,6 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
         public string Status { get; set; }
         public string Priority { get; set; }
         public string Category { get; set; }
+        public Uri? Path { get; set; }
     }
 }

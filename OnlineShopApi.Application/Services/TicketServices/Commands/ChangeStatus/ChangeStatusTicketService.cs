@@ -41,6 +41,20 @@ namespace OnlineShopApi.Application.Services.TicketServices.Commands.ChangeStatu
                 return result.OperationFailed("کاربر یافت نشد");
             }
 
+            var currentRole = _mainContext.UserInRoles.First(u => u.UserId == model.UserId);
+
+            var role = _mainContext.Roles.SingleOrDefault(u => u.Id == currentRole.RoleId);
+
+            if (role is null)
+            {
+                return result.OperationFailed("چنین نقشی وجود ندارد");
+            }
+
+            if (!role.IsAdmin)
+            {
+                return result.OperationFailed("فقط ادمین اجازه تغییر وضعیت تیکت را دارد");
+            }
+
             currnetTikcet.UpdateBy = currentUser.Name;
             currnetTikcet.Status = model.Status;
             currnetTikcet.UpdatedAt = DateTime.UtcNow;

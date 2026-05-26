@@ -32,7 +32,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
         {
             var result = new GenericResultDto<List<ReadAllTicketsDto>>();
 
-            var queries = _mongoContext.Tickets.Include(p => p.Asset).AsQueryable();
+            var queries = _mongoContext.Tickets.AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(filter.UserId))
             {
@@ -84,7 +84,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
                 UserRoleName = t.UserRoleName,
                 Title = t.Title,
                 Message = t.Message,
-                Path = t.Asset != null ? _file.ToUri(t.Asset.Path) : null,
+                AssetId = t.AssetId,
                 CreatedAt = _gregorianDateToPersian.ToPersianDateTime(t.CreatedAt),
                 Status = t.Status.ToString(),
                 Priority = t.Priority.ToString(),
@@ -119,6 +119,6 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
         public string Status { get; set; }
         public string Priority { get; set; }
         public string Category { get; set; }
-        public Uri? Path { get; set; }
+        public string? AssetId { get; set; }
     }
 }

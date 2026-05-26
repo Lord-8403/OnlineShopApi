@@ -46,7 +46,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
             //var replies11 = (ticket.Replies ?? new List<TicketReply>())
             //.Where(t => t.TicketId == model.TicketId).ToList();
 
-            var replies = _mongoDbContext.TicketReply.Include(p => p.Asset).Where(p => p.TicketId.Contains(model.TicketId)).ToList();
+            var replies = _mongoDbContext.TicketReply.Where(p => p.TicketId.Contains(model.TicketId)).ToList();
 
             var response = replies.Select(r => new RepliesTicketDto
             {
@@ -56,7 +56,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
                 UserRoleId = r.UserRoleId,
                 UserRoleName = r.UserRoleName,
                 ResponseMessage = r.ResponseMessage,
-                Path = r.Asset != null ? _file.ToUri(r.Asset.Path) : null,
+                AssetId = r.AssetId,
                 CreatedAt = _gregorianDateToPersian.ToPersianDateTime(r.CreatedAt)
             }).ToList();
 
@@ -71,7 +71,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
                 CreatedAt = _gregorianDateToPersian.ToPersianDateTime(ticket.CreatedAt),
                 UpdateBy = ticket.UpdateBy,
                 UpdateById = ticket.UpdateById,
-                Path = ticket.Asset != null ? _file.ToUri(ticket.Asset.Path) : null,
+                AssetId = ticket.AssetId,
                 UpdateAt = _gregorianDateToPersian.ToPersianDateTime(ticket.UpdatedAt),
                 Status = ticket.Status.ToString(),
                 Priority = ticket.Priority.ToString(),
@@ -105,7 +105,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
         public string Status { get; set; }
         public string Priority { get; set; }
         public string Category { get; set; }
-        public Uri? Path { get; set; }
+        public string? AssetId { get; set; }
         public List<RepliesTicketDto>? Replies { get; set; }
     }
 
@@ -118,6 +118,6 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
         public string UserRoleName { get; set; }
         public string ResponseMessage { get; set; }
         public string CreatedAt { get; set; }
-        public Uri? Path { get; set; }
+        public string? AssetId { get; set; }
     }
 }

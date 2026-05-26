@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Options;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
@@ -31,7 +32,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
         {
             var result = new GenericResultDto<List<ReadAllTicketsDto>>();
 
-            var queries = _mongoContext.Tickets.AsQueryable();
+            var queries = _mongoContext.Tickets.Include(p => p.Asset).AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(filter.UserId))
             {

@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Options;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
@@ -45,7 +46,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
             //var replies11 = (ticket.Replies ?? new List<TicketReply>())
             //.Where(t => t.TicketId == model.TicketId).ToList();
 
-            var replies = _mongoDbContext.TicketReply.Where(p => p.TicketId.Contains(model.TicketId)).ToList();
+            var replies = _mongoDbContext.TicketReply.Include(p => p.Asset).Where(p => p.TicketId.Contains(model.TicketId)).ToList();
 
             var response = replies.Select(r => new RepliesTicketDto
             {

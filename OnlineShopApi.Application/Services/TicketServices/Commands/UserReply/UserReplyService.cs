@@ -54,6 +54,11 @@ namespace OnlineShopApi.Application.Services.TicketServices.Commands.UserReply
                 return result.OperationFailed("تیکت پیدا نشد");
             }
 
+            if (currentTicket.UserId != model.UserId)
+            {
+                return result.OperationFailed("شما سازنده این تیکت نیستید");
+            }
+
             var newResponse = new TicketReply
             {
                 TicketId = currentTicket.Id,

@@ -67,6 +67,9 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
                 UpdateBy = ticket.UpdateBy,
                 UpdateById = ticket.UpdateById,
                 UpdateAt = _gregorianDateToPersian.ToPersianDateTime(ticket.UpdatedAt),
+                Status = ticket.Status.ToString(),
+                Priority = ticket.Priority.ToString(),
+                Category = ticket.Category.ToString(),
                 Replies = response
             };
 
@@ -94,6 +97,9 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.GetTicket
         public string? UpdateById { get; set; }
         public string? UpdateAt { get; set; }
         public string? AssetId { get; set; }
+        public string Status { get; set; }
+        public string Priority { get; set; }
+        public string Category { get; set; }
         public List<RepliesTicketDto>? Replies { get; set; }
     }
 

@@ -16,6 +16,12 @@ using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
 using OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll;
+using OnlineShopApi.Application.Services.CommentServices.Commands.AddComment;
+using OnlineShopApi.Application.Services.CommentServices.Commands.DeleteComment;
+using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
+using OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComment;
+using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
+using OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.Dashboard.Queries.Get;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.RemovePermission;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.SetPermission;
@@ -23,7 +29,6 @@ using OnlineShopApi.Application.Services.PermissionServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
-using OnlineShopApi.Application.Services.ProductServices.Commonds.Rate;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
@@ -85,6 +90,12 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IGetOrderItemsService, GetOrderItemsService>();
             services.AddScoped<IDefineDiscountService, DefineDiscountService>();
             services.AddScoped<IRatingProductService, RatingProductService>();
+            services.AddScoped<IEditCommentService, EditCommentService>();
+            services.AddScoped<IGetCommentsService, GetCommentsService>();
+            services.AddScoped<IReplyCommentService, ReplyCommentService>();
+            services.AddScoped<IReadCommentService, ReadCommentService>();
+            services.AddScoped<IDeleteCommentService, DeleteCommentService>();
+            services.AddScoped<IMongoDbContext, MongoDbContext>();
             services.AddScoped<IMainContext, MainContext>();
 
             //AddSingleton

@@ -51,7 +51,7 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Update
 
             var userInRole = _mainContext.UserInRoles.SingleOrDefault(r => r.UserId == model.UserId);
 
-            if(userInRole is null)
+            if (userInRole is null)
             {
                 return operationResult.OperationFailed("not found");
             }

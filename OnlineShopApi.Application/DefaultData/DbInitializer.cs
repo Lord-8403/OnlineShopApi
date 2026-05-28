@@ -11,15 +11,21 @@ public static class DbInitializer
         var context = scope.ServiceProvider.GetRequiredService<IMainContext>();
         var hash = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
 
-        if (context.Users.Any(u => u.Email == "arsam"))
+        if (context.Users.Any(u => u.Name == "arsam") || context.Users.Any(u => u.Name == "erfan"))
             return;
 
-        var role = new Role
+        var adminRole = new Role
         {
             RoleName = "Admin"
         };
 
-        context.Roles.Add(role);
+        var userRole = new Role
+        {
+            RoleName = "User"
+        };
+
+        context.Roles.Add(adminRole);
+        context.Roles.Add(userRole);
         context.SaveChanges();
 
         var permissions = Enum
@@ -32,33 +38,61 @@ public static class DbInitializer
         //    .Select(p => p.Id)
         //    .ToList();
 
-        var rolePermissions = permissions
+        var adminPermissions = permissions
             .Select(p => new RoleInPermission
             {
-                RoleId = role.Id,
+                RoleId = adminRole.Id,
                 PermissionId = p
             })
             .ToList();
 
-        context.RoleInPermissions.AddRange(rolePermissions);
+        var filter = new List<int> { 2, 8, 16, 19, 20, 21, 22, 23, 24, 25, 29, 30, 31, 32, 34 };
 
-        var user = new User
+        var userPermissions = filter
+            .Select(p => new RoleInPermission
+            {
+                RoleId = userRole.Id,
+                PermissionId = p
+            })
+            .ToList();
+
+        context.RoleInPermissions.AddRange(adminPermissions);
+        context.RoleInPermissions.AddRange(userPermissions);
+
+        var arsam = new User
         {
             Name = "arsam",
             Email = "arsam",
             Phone = "0917",
             Password = hash.HashPassword("asd"),
-            Role = role.RoleName
+            Role = adminRole.RoleName
         };
 
-        var newUserInRole = new UserInRole
+        var erfan = new User
         {
-            UserId = user.Id,
-            RoleId = role.Id,
+            Name = "erfan",
+            Email = "erfan",
+            Phone = "0917",
+            Password = hash.HashPassword("asd"),
+            Role = adminRole.RoleName
         };
 
-        context.UserInRoles.Add(newUserInRole);
-        context.Users.Add(user);
+        var erfanUserInRole = new UserInRole
+        {
+            UserId = erfan.Id,
+            RoleId = adminRole.Id,
+        };
+
+        var arsamUserInRole = new UserInRole
+        {
+            UserId = arsam.Id,
+            RoleId = adminRole.Id,
+        };
+
+        context.UserInRoles.Add(erfanUserInRole);
+        context.UserInRoles.Add(arsamUserInRole);
+        context.Users.Add(erfan);
+        context.Users.Add(arsam);
         context.SaveChanges();
     }
 }

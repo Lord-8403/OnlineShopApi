@@ -65,6 +65,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
                 PADD = existProduct.PADD,
                 Category = cate,
                 Rate = existProduct.AverageRating,
+                Discount = existProduct.Discount,
                 Path = existProduct.Asset != null ? _file.ToUri(existProduct.Asset.Path) : null,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.CreationTime),
                 DeletionTime = _gregorianDateToPersian.ToPersianDateTime(existProduct.DeletionTime),
@@ -78,7 +79,6 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
     public class GetProductInputDto
     {
         [Required(ErrorMessage = "شناسه محصول الزامی است")]
-        [RegularExpression(@"\S+", ErrorMessage = "شناسه محصول نمی‌تواند خالی یا فقط شامل فاصله باشد")]
         [MaxLength(50, ErrorMessage = "شناسه محصول حداکثر 50 کاراکتر می‌تواند باشد")]
         public string ProductId { get; set; }
     }
@@ -94,6 +94,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
         public string? CreationTime { get; set; }
         public string? DeletionTime { get; set; }
         public decimal PADD { get; set; }
+        public decimal Discount { get; set; }
         public Uri? Path { get; set; }
         public double? Rate { get; set; }
         public Category? Category { get; set; }

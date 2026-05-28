@@ -12,7 +12,7 @@ using OnlineShopApi.Persistence.Contexts;
 namespace OnlineShopApi.Persistence.Migrations
 {
     [DbContext(typeof(MainContext))]
-    [Migration("20260420193128_Init")]
+    [Migration("20260522114820_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -269,6 +269,9 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<string>("AssetId")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<double?>("AverageRating")
+                        .HasColumnType("float");
+
                     b.Property<string>("CategoryId")
                         .HasColumnType("nvarchar(450)");
 
@@ -302,6 +305,10 @@ namespace OnlineShopApi.Persistence.Migrations
 
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("PADD")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)");
 
                     b.Property<decimal>("Price")
                         .HasPrecision(18, 4)

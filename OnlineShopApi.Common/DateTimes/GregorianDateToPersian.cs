@@ -13,14 +13,22 @@ namespace OnlineShopApi.Common.DateTimes
         {
             try
             {
+                // قبل از تبدیل به شمسی
+                DateTime localDT = DT;
+             
+                if (DT.Kind == DateTimeKind.Utc || (DT.Kind == DateTimeKind.Unspecified && DT.Hour >= 12))
+                {
+                    var tehranZone = TimeZoneInfo.FindSystemTimeZoneById("Iran Standard Time");
+                    localDT = TimeZoneInfo.ConvertTimeFromUtc(DT, tehranZone);
+                }
                 PersianCalendar PC = new PersianCalendar();
 
-                string Year = PC.GetYear(DT).ToString("0000");
-                string Month = PC.GetMonth(DT).ToString("00");
-                string Day = PC.GetDayOfMonth(DT).ToString("00");
-                string Hour = PC.GetHour(DT).ToString("00");
-                string Minute = PC.GetMinute(DT).ToString("00");
-                string Second = PC.GetSecond(DT).ToString("00");
+                string Year = PC.GetYear(localDT).ToString("0000");
+                string Month = PC.GetMonth(localDT).ToString("00");
+                string Day = PC.GetDayOfMonth(localDT).ToString("00");
+                string Hour = PC.GetHour(localDT).ToString("00");
+                string Minute = PC.GetMinute(localDT).ToString("00");
+                string Second = PC.GetSecond(localDT).ToString("00");
 
                 var result = $"{Hour}:{Minute}:{Second} - {Year}/{Month}/{Day}";
                 return result;
@@ -35,11 +43,18 @@ namespace OnlineShopApi.Common.DateTimes
         {
             try
             {
+                // قبل از تبدیل به شمسی
+                DateTime localDT = DT;
+                if (DT.Kind == DateTimeKind.Utc || (DT.Kind == DateTimeKind.Unspecified && DT.Hour >= 12))
+                {
+                    var tehranZone = TimeZoneInfo.FindSystemTimeZoneById("Iran Standard Time");
+                    localDT = TimeZoneInfo.ConvertTimeFromUtc(DT, tehranZone);
+                }
                 PersianCalendar PC = new PersianCalendar();
 
-                string Year = PC.GetYear(DT).ToString("0000");
-                string Month = PC.GetMonth(DT).ToString("00");
-                string Day = PC.GetDayOfMonth(DT).ToString("00");
+                string Year = PC.GetYear(localDT).ToString("0000");
+                string Month = PC.GetMonth(localDT).ToString("00");
+                string Day = PC.GetDayOfMonth(localDT).ToString("00");
 
                 var result = $"{Year}/{Month}/{Day}";
                 return result;
@@ -54,11 +69,18 @@ namespace OnlineShopApi.Common.DateTimes
         {
             try
             {
+                // قبل از تبدیل به شمسی
+                DateTime localDT = DT;
+                if (DT.Kind == DateTimeKind.Utc || (DT.Kind == DateTimeKind.Unspecified && DT.Hour >= 12))
+                {
+                    var tehranZone = TimeZoneInfo.FindSystemTimeZoneById("Iran Standard Time");
+                    localDT = TimeZoneInfo.ConvertTimeFromUtc(DT, tehranZone);
+                }
                 PersianCalendar PC = new PersianCalendar();
 
-                string Hour = PC.GetHour(DT).ToString("00");
-                string Minute = PC.GetMinute(DT).ToString("00");
-                string Second = PC.GetSecond(DT).ToString("00");
+                string Hour = PC.GetHour(localDT).ToString("00");
+                string Minute = PC.GetMinute(localDT).ToString("00");
+                string Second = PC.GetSecond(localDT).ToString("00");
 
                 var result = $"{Hour}:{Minute}:{Second}";
                 return result;

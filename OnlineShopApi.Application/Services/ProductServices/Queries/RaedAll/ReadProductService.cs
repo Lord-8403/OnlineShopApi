@@ -28,6 +28,9 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
         {
             var products = _context.Products.Include(p => p.Asset).Where(d => !d.IsDeleted).AsQueryable();
 
+            var minPrice = products.Any() ? products.Min(p => p.Price) : 0;
+            var maxPrice = products.Any() ? products.Max(p => p.Price) : 0;
+
             if (!string.IsNullOrWhiteSpace(model.SearchText))
             {
                 products = products.Where(i => i.Name!.Contains(model.SearchText) || i.Description!.Contains(model.SearchText));
@@ -36,6 +39,24 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
             if (!string.IsNullOrWhiteSpace(model.Category))
             {
                 products = products.Where(p => p.CategoryId.Contains(model.Category));
+            }
+
+            if (model.IsPublished)
+            {
+                products = products.Where(p => p.IsPublished);
+            }
+            else
+            {
+                products = products.Where(p => !p.IsPublished);
+            }
+
+            if (model.IsDeleted)
+            {
+                products = products.Where(p => p.IsDeleted);
+            }
+            else
+            {
+                products = products.Where(p => !p.IsDeleted);
             }
 
             if (model.FromPrice.HasValue)
@@ -70,7 +91,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 ProductName = p.Name,
                 IsPublished = p.IsPublished,
                 Price = p.Price,
-                //Description = p.Description,
+                Description = p.Description,
                 AssetId = p.AssetId,
                 Entity = p.Entity,
                 Discount = p.Discount,
@@ -81,12 +102,17 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
                 CategoryName = p.Category.Name,
             }).ToList();
 
+            var productCount = products.Count();
+
             return new ReadProductOutputDto
             {
                 Products = Result,
                 RowsCount = RowsCount,
                 PageStartRow = PageStartRow,
-                Filter = model
+                Filter = model,
+                MinPrice = minPrice,
+                MaxPrice = maxPrice,
+                ProductCounts = productCount
             };
         }
     }

@@ -22,7 +22,7 @@ namespace OnlineShopApi.Domain.Enums
         ReadRole = 12,
         CreateCategory = 13,
         UpdateCategory = 14,
-        ReadCategory = 16,
+        ReadCategories = 16,
         ReadPermissions = 17,
         SetPermission = 18,
         ReadUserCart = 19,
@@ -35,6 +35,11 @@ namespace OnlineShopApi.Domain.Enums
         RemovePermission = 26,
         GetDashboard = 27,
         DefineDiscount = 28,
-        Admin = 29
+        RatingProduct = 29,
+        EditComment = 30,
+        GetComments = 31,
+        Reply = 32,
+        AllComments = 33,
+        DeleteComment = 34
     }
 }

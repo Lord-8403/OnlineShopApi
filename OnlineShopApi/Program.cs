@@ -67,6 +67,11 @@ builder.Services.AddDbContext<MainContext>(option =>
     option.UseSqlServer(builder.Configuration.GetConnectionString("MainConnectionString"));
 });
 
+var mongoConnectionString = builder.Configuration.GetConnectionString("MongoConnectionString");
+var mongoDatabaseName = builder.Configuration["MongoDbSettings:DatabaseName"];
+
+builder.Services.AddDbContext<MongoDbContext>(options =>
+    options.UseMongoDB(mongoConnectionString, mongoDatabaseName));
 builder.Services.AddApplicationServices();
 
 builder.Services.AddCors(options =>

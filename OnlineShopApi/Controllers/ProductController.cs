@@ -7,11 +7,13 @@ using OnlineShopApi.Application.Services.ProductServices.Commands.Update;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
-using OnlineShopApi.Application.Services.ProductServices.Commonds.Rate;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Common.Security;
+using OnlineShopApi.Application.Services.CommentServices.Commands.AddComment;
+using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
+using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 {
@@ -30,7 +32,6 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IReadCategoryService _readCategoryService;
         private readonly IEditCategoryService _editCategoryService;
         private readonly IDefineDiscountService _defineDiscountService;
-        private readonly IRatingProductService _ratingProductService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
@@ -41,8 +42,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             IGetProductService getProductService,
             IReadCategoryService readCategoryService,
             IEditCategoryService editCategoryService,
-            IDefineDiscountService defineDiscountService,
-            IRatingProductService ratingProductService)
+            IDefineDiscountService defineDiscountService)
         {
             _createProductService = createProductService;
             _readProductService = readProductService;
@@ -55,7 +55,6 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _readCategoryService = readCategoryService;
             _editCategoryService = editCategoryService;
             _defineDiscountService = defineDiscountService;
-            _ratingProductService = ratingProductService;
         }
 
         [JwtAuthorize("CreateProduct")]
@@ -66,7 +65,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [JwtAuthorize("ReadProduct")]
+        //[JwtAuthorize("ReadProduct")]
         [HttpGet("ReadAll")]
         public IActionResult ReadAll([FromQuery] ReadProductInputDto model)
         {
@@ -121,6 +120,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
+        [JwtAuthorize("ReadCategories")]
         [HttpGet("ReadCategories")]
         public IActionResult ReadCategories()
         {
@@ -130,7 +130,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("UpdateCategory")]
         [HttpPut("UpdateCategory")]
-        public IActionResult UpdateCategory([FromQuery] EditCategoryInputDto model)
+        public IActionResult UpdateCategory([FromBody] EditCategoryInputDto model)
         {
             var result = _editCategoryService.EditCategory(model);
             return Ok(result);
@@ -138,16 +138,9 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("DefineDiscount")]
         [HttpPost("DefineDiscount")]
-        public IActionResult DefineDiscount(DefineDiscountInputDto model)
+        public IActionResult DefineDiscount([FromBody] DefineDiscountInputDto model)
         {
             var result = _defineDiscountService.Define(model);
-            return Ok(result);
-        }
-
-        [HttpPost("RatingProduct")]
-        public IActionResult Rating(RatingProductInputDto model)
-        {
-            var result = _ratingProductService.Rating(model);
             return Ok(result);
         }
     }

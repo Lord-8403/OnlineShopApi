@@ -320,43 +320,6 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.ToTable("Products");
                 });
 
-            modelBuilder.Entity("OnlineShopApi.Domain.Entities.Rating", b =>
-                {
-                    b.Property<string>("Id")
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<DateTime>("CreationTime")
-                        .HasColumnType("datetime2");
-
-                    b.Property<DateTime>("DeletionTime")
-                        .HasColumnType("datetime2");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsDeleted")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("ProductId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("UserId")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(450)");
-
-                    b.Property<double>("Value")
-                        .HasColumnType("float");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ProductId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("Ratings");
-                });
-
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Role", b =>
                 {
                     b.Property<string>("Id")
@@ -550,25 +513,6 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("OnlineShopApi.Domain.Entities.Rating", b =>
-                {
-                    b.HasOne("OnlineShopApi.Domain.Entities.Product", "Product")
-                        .WithMany("Ratings")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("OnlineShopApi.Domain.Entities.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Product");
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.User", b =>
                 {
                     b.HasOne("OnlineShopApi.Domain.Entities.Asset", "Asset")
@@ -603,8 +547,6 @@ namespace OnlineShopApi.Persistence.Migrations
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Product", b =>
                 {
                     b.Navigation("CartItems");
-
-                    b.Navigation("Ratings");
                 });
 
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.User", b =>

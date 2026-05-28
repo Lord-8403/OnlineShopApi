@@ -72,6 +72,9 @@ var mongoDatabaseName = builder.Configuration["MongoDbSettings:DatabaseName"];
 
 builder.Services.AddDbContext<MongoDbContext>(options =>
     options.UseMongoDB(mongoConnectionString, mongoDatabaseName));
+
+builder.Services.AddMemoryCache();
+
 builder.Services.AddApplicationServices();
 
 builder.Services.AddCors(options =>

@@ -1,0 +1,71 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
+using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
+using OnlineShopApi.Application.Services.CategoryServices.Commands.SetSubset;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
+
+namespace OnlineShopApi.Presentation.AdminPanel.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class CategoryController : Controller
+    {
+        private readonly ICategoryService _createCategoryService;
+        private readonly IReadCategoryService _readCategoryService;
+        private readonly IEditCategoryService _editCategoryService;
+        private readonly IReadTreeCategoryService _readTreeCategoryService;
+        private readonly ISetSubsetCategoryService _setSubsetCategoryService;
+        public CategoryController(IReadCategoryService readCategoryService,
+            IEditCategoryService editCategoryService,
+            IReadTreeCategoryService readTreeCategoryService,
+            ISetSubsetCategoryService setSubsetCategoryService,
+            ICategoryService createCategoryService)
+        {
+            _readCategoryService = readCategoryService;
+            _editCategoryService = editCategoryService;
+            _readTreeCategoryService = readTreeCategoryService;
+            _setSubsetCategoryService = setSubsetCategoryService;
+            _createCategoryService = createCategoryService;
+        }
+
+        [JwtAuthorize("CreateCategory")]
+        [HttpPost("CreateCategory")]
+        public IActionResult CreateCategory([FromBody] CreateCategoryInputDto input)
+        {
+            var result = _createCategoryService.CreateCategory(input);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("ReadCategories")]
+        [HttpGet("ReadCategories")]
+        public IActionResult ReadCategories()
+        {
+            var result = _readCategoryService.RaedCategories();
+            return Ok(result);
+        }
+
+        [JwtAuthorize("UpdateCategory")]
+        [HttpPut("UpdateCategory")]
+        public IActionResult UpdateCategory([FromBody] EditCategoryInputDto model)
+        {
+            var result = _editCategoryService.EditCategory(model);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("SetSubsetCategory")]
+        [HttpPost("SetSubsetCategory")]
+        public IActionResult SetSub(SetSubsetCategoryInputDto model)
+        {
+            var result = _setSubsetCategoryService.SetSub(model);
+            return Ok(result);
+        }
+
+        [HttpGet("GetTree")]
+        public IActionResult GetTreeCategories()
+        {
+            var result = _readTreeCategoryService.GetCategoryTree();
+            return Ok(result);
+        }
+    }
+}

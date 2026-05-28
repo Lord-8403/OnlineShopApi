@@ -27,7 +27,7 @@ namespace OnlineShopApi.Application.Services.PermissionServices.Commands.SetPerm
             var operationResult = new GenericResultDto();
 
             var role = _mainContext.Roles
-                .SingleOrDefault(s => s.Id == ids.RoleId && !s.IsDeleted);
+                .SingleOrDefault(s => s.Id == ids.RoleId);
 
             if (role.RoleName == "Admin")
             {

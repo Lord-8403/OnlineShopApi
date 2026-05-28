@@ -17,5 +17,7 @@ namespace OnlineShopApi.Persistence.Contexts
         }
 
         public DbSet<Comment> Comments { get; set; }
+        public DbSet<Tickets> Tickets { get; set; }
+        public DbSet<TicketReply> TicketReply { get; set; }
     }
 }

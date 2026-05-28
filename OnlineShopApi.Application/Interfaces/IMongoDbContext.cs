@@ -11,6 +11,8 @@ namespace OnlineShopApi.Application.Interfaces
     public interface IMongoDbContext
     {
         public DbSet<Comment> Comments { get; set; }
+        public DbSet<Tickets> Tickets { get; set; }
+        public DbSet<TicketReply> TicketReply { get; set; }
         public int SaveChanges();
     }
 }

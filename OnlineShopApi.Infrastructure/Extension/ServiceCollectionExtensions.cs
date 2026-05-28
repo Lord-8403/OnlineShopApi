@@ -15,7 +15,10 @@ using OnlineShopApi.Application.Services.CartServices.Queries.GetPayStatus;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
+using OnlineShopApi.Application.Services.CategoryServices.Commands.MoveTo;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.SetSubset;
+using OnlineShopApi.Application.Services.CategoryServices.Queries.GetChildren;
+using OnlineShopApi.Application.Services.CategoryServices.Queries.GetParent;
 using OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.CategoryServices.Queries.ReadTree;
 using OnlineShopApi.Application.Services.CommentServices.Commands.AddComment;
@@ -110,6 +113,9 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IUserReplyService, UserReplyService>();
             services.AddScoped<ISetSubsetCategoryService, SetSubsetCategoryService>();
             services.AddScoped<IReadTreeCategoryService, ReadTreeCategoryService>();
+            services.AddScoped<IMoveToCategoryService, MoveToCategoryService>();
+            services.AddScoped<IGetParentCategoryService, GetParentCategoryService>();
+            services.AddScoped<IGetChildrenCategoryService, GetChildrenCategoryService>();
             services.AddScoped<IMongoDbContext, MongoDbContext>();
             services.AddScoped<IMainContext, MainContext>();
 

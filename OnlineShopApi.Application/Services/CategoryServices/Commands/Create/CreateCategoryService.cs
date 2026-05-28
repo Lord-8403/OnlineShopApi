@@ -31,7 +31,8 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
             var newCategory = new Category
             {
                 Name = input.Name,
-                ParentId = !string.IsNullOrWhiteSpace(input.ParentId) ? input.ParentId : null
+                ParentId = !string.IsNullOrWhiteSpace(input.ParentId) ? input.ParentId : null,
+                Description = !string.IsNullOrWhiteSpace(input.Description) ? input.Description : null
             };
 
             _mainContext.Categories.Add(newCategory);

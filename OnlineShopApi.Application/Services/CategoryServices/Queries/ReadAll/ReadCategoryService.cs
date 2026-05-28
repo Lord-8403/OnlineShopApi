@@ -31,6 +31,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll
             {
                 Id = c.Id,
                 Name = c.Name,
+                Description = c.Description,
             }).ToList();
 
             return result.OperationSuccessful(categoryDtos);
@@ -41,5 +42,6 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll
     {
         public string? Id { get; set; }  
         public string? Name { get; set; }
+        public string? Description { get; set; }
     }
 }

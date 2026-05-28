@@ -29,6 +29,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Edit
             }
 
             category.Name = dto.CategoryName;
+            category.Description = dto.Description;
 
             _mainContext.Categories.Update(category);
             _mainContext.SaveChanges();
@@ -46,6 +47,8 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Edit
         [Required(ErrorMessage = "نام دسته‌بندی الزامی است")]
         [MinLength(2, ErrorMessage = "نام دسته‌بندی باید حداقل 2 کاراکتر باشد")]
         [MaxLength(100, ErrorMessage = "نام دسته‌بندی حداکثر 100 کاراکتر می‌تواند باشد")]
-        public string CategoryName { get; set; }
+        public string? CategoryName { get; set; }
+
+        public string? Description { get; set; }
     }
 }

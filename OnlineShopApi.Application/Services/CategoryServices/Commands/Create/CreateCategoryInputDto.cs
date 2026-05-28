@@ -11,5 +11,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
 
         [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
         public string? ParentId { get; set; }
+
+        public string? Description { get; set; }
     }
 }

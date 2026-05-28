@@ -42,6 +42,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadTree
                 {
                     Id = c.Id,
                     Name = c.Name,
+                    Description = c.Description,
                     ParentId = string.IsNullOrEmpty(c.ParentId) ? null : c.ParentId,
                     Children = BuildTree(allCategories, c.Id)
                 })
@@ -54,6 +55,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadTree
         public string Id { get; set; }
         public string Name { get; set; }
         public string? ParentId { get; set; }
+        public string? Description { get; set; }
         public List<CategoryTreeDto> Children { get; set; } = new List<CategoryTreeDto>();
     }
 }

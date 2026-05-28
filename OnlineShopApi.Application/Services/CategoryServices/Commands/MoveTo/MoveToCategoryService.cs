@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace OnlineShopApi.Application.Services.CategoryServices.Commands.MoveTo
 {
-    public class MoveToCategoryService
+    public class MoveToCategoryService : IMoveToCategoryService
     {
         private readonly IMainContext _mainContext;
         public MoveToCategoryService(IMainContext mainContext)
@@ -25,15 +25,15 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.MoveTo
 
             if (currentCategory is null)
             {
-                return result.OperationFailed();
+                return result.OperationFailed("دسته بندی با این شناسه پیدا نشد");
             }
-
-            var parentCategory = _mainContext.Categories.SingleOrDefault(p => p.Id == model.NewParentId);
-
-
 
             currentCategory.ParentId = model.NewParentId;
 
+            _mainContext.Categories.Update(currentCategory);
+            _mainContext.SaveChanges();
+
+            return result.OperationSuccessful("تغییر انجام شد");
         }
     }
 
@@ -42,7 +42,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.MoveTo
         [Required(ErrorMessage = "شناسه دسته‌بندی الزامی است")]
         [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
         public string? CategoryId { get; set; }
-            
+
         [MaxLength(50, ErrorMessage = "شناسه حداکثر 50 کاراکتر می‌تواند باشد")]
         public string? NewParentId { get; set; }
     }

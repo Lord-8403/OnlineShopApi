@@ -10,6 +10,7 @@ namespace OnlineShopApi.Domain.Entities
     {
         public string? Name { get; set; }
         public string ParentId { get; set; }
+        public string Description { get; set; }
         public List<Product>? Products { get; set; }
     }
 }

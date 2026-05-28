@@ -31,13 +31,13 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
             var newCategory = new Category
             {
                 Name = input.Name,
-                ParentId = ""
+                ParentId = !string.IsNullOrWhiteSpace(input.ParentId) ? input.ParentId : null
             };
 
             _mainContext.Categories.Add(newCategory);
             _mainContext.SaveChanges();
 
-            return operationResult.OperationSuccessful("دسته بندی جدید با موفقیت اضافه شد.");
+            return operationResult.OperationSuccessful("دسته بندی جدید اضافه شد.");
         }
     }
 }

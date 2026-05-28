@@ -71,7 +71,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
                 queries = queries.Where(p => (int)p.Category == filter.Category.Value);
             }
 
-            queries = queries.OrderByDescending(p => p.Priority);
+            queries = queries.OrderByDescending(p => p.CreatedAt);
 
             var listQueries = queries.ToList();
 

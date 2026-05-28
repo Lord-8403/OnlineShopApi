@@ -22,14 +22,14 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Update
             var operationResult = new GenericResultDto();
 
             var currentProduct = _mainContext.Products.SingleOrDefault(s => s.Id.Equals(input.ProductId));
-
-            if (currentProduct is null)
+            
+            if(currentProduct is null)
             {
                 return operationResult.OperationFailed("چنین کالایی وجود ندارد!");
             }
 
             var duplicateName = _mainContext.Products.SingleOrDefault(p => p.Id != input.ProductId && p.Name.Equals(input.ProductName));
-
+            
             if (duplicateName is not null)
             {
                 return operationResult.OperationFailed("نام کالا تکراری است!");

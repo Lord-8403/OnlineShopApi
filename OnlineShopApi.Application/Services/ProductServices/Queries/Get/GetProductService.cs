@@ -43,6 +43,11 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
                 return result.OperationFailed("کالا موجود نیست");
             }
 
+            if(catePro is null)
+            {
+                return result.OperationFailed("دسته بندی وجود ندارد لطفا دسته بندی جدید را تعیین کنید");
+            }
+
             var cate = new Category
             {
                 Name = catePro.Name,

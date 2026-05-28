@@ -140,6 +140,10 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<DateTime>("DeletionTime")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 

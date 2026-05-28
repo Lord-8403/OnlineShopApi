@@ -31,7 +31,8 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Get
         {
             var result = new GenericResultDto<GetUserDto>();
 
-            var existUser = _mainContext.Users.Include(u => u.Asset).SingleOrDefault(p => p.Id == input.UserId && !p.IsDeleted);
+            //var existUser2 = _mainContext.Users.Include(u => u.Asset).SingleOrDefault(p => p.Id == input.UserId && !p.IsDeleted && p.IsActive);
+            var existUser = _mainContext.Users.SingleOrDefault(p => p.Id == input.UserId && !p.IsDeleted && p.IsActive);
 
             var userRole = _mainContext.UserInRoles.SingleOrDefault(uir => uir.UserId == existUser.Id);
 

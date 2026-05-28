@@ -1,4 +1,5 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.AspNetCore.Server.IISIntegration;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -21,7 +22,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Edit
         {
             var result = new GenericResultDto();
 
-            var category = _mainContext.Categories.SingleOrDefault(c => c.Id == dto.CategoryId);
+            var category = _mainContext.Categories.SingleOrDefault(c => c.Id == dto.CategoryId && !c.IsDeleted);
 
             if (category is null)
             {
@@ -34,7 +35,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Edit
             _mainContext.Categories.Update(category);
             _mainContext.SaveChanges();
 
-            return result.OperationSuccessful("نام جدید ثبت شد");
+            return result.OperationSuccessful("تغییر ثبت شد");
         }
     }
 

@@ -33,7 +33,8 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetChildre
             var query = childs.Select(s => new GetChildrenCategoryDto
             {
                 Id = s.Id,
-                Name = s.Name
+                Name = s.Name,
+                Description = s.Description
             }).ToList();
 
             return result.OperationSuccessful(query);
@@ -44,6 +45,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetChildre
     {
         public string Id { get; set; }
         public string Name { get; set; }
+        public string Description { get; set; }
     }
 
     public class GetChildrenCategoryInputDto

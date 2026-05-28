@@ -21,7 +21,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
         {
             var operationResult = new GenericResultDto();
 
-            var category = _mainContext.Categories.SingleOrDefault(n => n.Name == input.Name);
+            var category = _mainContext.Categories.SingleOrDefault(n => n.Name == input.Name && !n.IsDeleted);
 
             if(category is not null)
             {
@@ -31,8 +31,8 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
             var newCategory = new Category
             {
                 Name = input.Name,
-                ParentId = !string.IsNullOrWhiteSpace(input.ParentId) ? input.ParentId : null,
-                Description = !string.IsNullOrWhiteSpace(input.Description) ? input.Description : null
+                ParentId = input?.ParentId,
+                Description = input?.Description
             };
 
             _mainContext.Categories.Add(newCategory);

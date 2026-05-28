@@ -31,6 +31,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll
             {
                 Id = c.Id,
                 Name = c.Name,
+                ParentId = c.ParentId,
                 Description = c.Description,
             }).ToList();
 
@@ -42,6 +43,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll
     {
         public string? Id { get; set; }  
         public string? Name { get; set; }
+        public string? ParentId { get; set; }
         public string? Description { get; set; }
     }
 }

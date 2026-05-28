@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
+using OnlineShopApi.Application.Services.CategoryServices.Commands.Delete;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.MoveTo;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.SetSubset;
@@ -21,6 +22,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IMoveToCategoryService _moveToCategoryService;
         private readonly IGetParentCategoryService _GetParentCategoryService;
         private readonly IGetChildrenCategoryService _getChildrenCategoryService;
+        private readonly IDeleteCategoryService _deleteCategoryService;
         public CategoryController(IReadCategoryService readCategoryService,
             IEditCategoryService editCategoryService,
             IReadTreeCategoryService readTreeCategoryService,
@@ -28,7 +30,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             ICategoryService createCategoryService,
             IMoveToCategoryService moveToCategoryService,
             IGetParentCategoryService getParentCategoryService,
-            IGetChildrenCategoryService getChildrenCategoryService)
+            IGetChildrenCategoryService getChildrenCategoryService,
+            IDeleteCategoryService deleteCategoryService)
         {
             _readCategoryService = readCategoryService;
             _editCategoryService = editCategoryService;
@@ -38,6 +41,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _moveToCategoryService = moveToCategoryService;
             _GetParentCategoryService = getParentCategoryService;
             _getChildrenCategoryService = getChildrenCategoryService;
+            _deleteCategoryService = deleteCategoryService;
         }
 
         [JwtAuthorize("CreateCategory")]
@@ -66,7 +70,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("SetSubsetCategory")]
         [HttpPost("SetSubsetCategory")]
-        public IActionResult SetSub(SetSubsetCategoryInputDto model)
+        public IActionResult SetSub([FromBody] SetSubsetCategoryInputDto model)
         {
             var result = _setSubsetCategoryService.SetSub(model);
             return Ok(result);
@@ -81,7 +85,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("Displacement")]
         [HttpPost("Displacement")]
-        public IActionResult Displacement(MoveToCategoryInputDto model)
+        public IActionResult Displacement([FromBody] MoveToCategoryInputDto model)
         {
             var result = _moveToCategoryService.Move(model);
             return Ok(result);
@@ -97,9 +101,17 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             
         [JwtAuthorize("GetChildren")]
         [HttpGet("GetChildren")]
-        public IActionResult GetChildrens(GetChildrenCategoryInputDto model)
+        public IActionResult GetChildrens([FromQuery] GetChildrenCategoryInputDto model)
         {
             var result = _getChildrenCategoryService.GetChildren(model);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("DeleteCategory")]
+        [HttpDelete]
+        public IActionResult Delete(DeleteCategoryInputDto model)
+        {
+            var result = _deleteCategoryService.Delete(model);
             return Ok(result);
         }
     }

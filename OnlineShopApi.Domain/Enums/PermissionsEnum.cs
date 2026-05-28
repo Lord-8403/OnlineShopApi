@@ -47,6 +47,7 @@ namespace OnlineShopApi.Domain.Enums
         SetSubsetCategory = 38,
         Displacement = 39,
         GetParents = 40,
-        GetChildren = 41
+        GetChildren = 41,
+        DeleteCategory = 42
     }
 }

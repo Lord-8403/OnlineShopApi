@@ -21,9 +21,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.SetSubset
         {
             var result = new GenericResultDto();
 
-            var currentUser = _mainContext.Users.SingleOrDefault(u => u.Id == model.UserId &&
-            u.IsActive &&
-            !u.IsDeleted);
+            var currentUser = _mainContext.Users.SingleOrDefault(u => u.Id == model.UserId && !u.IsDeleted);
 
             if (currentUser is null)
             {

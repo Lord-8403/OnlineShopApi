@@ -14,6 +14,7 @@ using OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetPayStatus;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
+using OnlineShopApi.Application.Services.CategoryServices.Commands.Delete;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.MoveTo;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.SetSubset;
@@ -116,6 +117,7 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IMoveToCategoryService, MoveToCategoryService>();
             services.AddScoped<IGetParentCategoryService, GetParentCategoryService>();
             services.AddScoped<IGetChildrenCategoryService, GetChildrenCategoryService>();
+            services.AddScoped<IDeleteCategoryService, DeleteCategoryService>();
             services.AddScoped<IMongoDbContext, MongoDbContext>();
             services.AddScoped<IMainContext, MainContext>();
 

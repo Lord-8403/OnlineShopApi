@@ -125,6 +125,7 @@ namespace OnlineShopApi.Application.Extensions
             services.AddSingleton<IGregorianDateToPersian, GregorianDateToPersian>();
             services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
             services.AddSingleton<IPolicyCache, PolicyCache>();
+            services.AddSingleton<IRolePermissionCache, RolePermissionCache>();
             services.AddSingleton<IUploadFile, UploadFile>();
 
             //Other

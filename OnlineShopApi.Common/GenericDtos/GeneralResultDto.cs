@@ -31,6 +31,7 @@ namespace OnlineShop.Common.GenericDtos
         public bool IsSuccess { get; set; }
         public string? Message { get; set; }
         public string? AccessToken { get; set; }
+        public string? UserId { get; set; }
 
         public AuthenticationResultDto OperationFailed(string message = "Error")
         {
@@ -39,11 +40,12 @@ namespace OnlineShop.Common.GenericDtos
             return this;
         }
 
-        public AuthenticationResultDto OperationSuccessful(string accessToken, string message = "Ok")
+        public AuthenticationResultDto OperationSuccessful(string accessToken, string userId, string message = "Ok")
         {
             IsSuccess = true;
             Message = message;
             AccessToken = accessToken;
+            UserId = userId;
             return this;
         }
     }

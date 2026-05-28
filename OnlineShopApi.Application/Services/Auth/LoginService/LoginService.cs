@@ -6,7 +6,6 @@ using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 
 namespace OnlineShopApi.Application.Services.Auth.Login
 {
@@ -25,65 +24,81 @@ namespace OnlineShopApi.Application.Services.Auth.Login
             _passwordHasher = passwordHasher;
         }
 
-        public LoginOutputDto Login(LoginInputDto model)
+        public AuthenticationResultDto Login(LoginInputDto model)
         {
-            var operationResult = new LoginOutputDto();
+            var result = new AuthenticationResultDto();
 
-            var user = _mainContext.Users.SingleOrDefault(p => p.Name ==model.UserNameOrEmail || p.Email == model.UserNameOrEmail && !p.IsDeleted);
-            
+            var user = _mainContext.Users
+                .SingleOrDefault(p => (p.Name == model.UserNameOrEmail || p.Email == model.UserNameOrEmail) && !p.IsDeleted);
+
             if (user is null)
             {
-                return new LoginOutputDto
-                {
-                    IsSuccess = false,
-                    Message = "نام کاربری یا رمز عبور اشتباه است",
-                    AccessToken = null,
-                    UserId = null
-                };
+                return result.OperationFailed("نام کاربری یا رمز عبور اشتباه است");
+                //return new LoginOutputDto
+                //{
+                //    IsSuccess = false,
+                //    Message = "نام کاربری یا رمز عبور اشتباه است",
+                //    AccessToken = null,
+                //    UserId = null
+                //};
             }
-            var IsPasswordValid = _passwordHasher.VerifyPassword(model.Password, user.Password);
 
-            if (!IsPasswordValid || user == null)
+            // 2️⃣ بررسی رمز عبور
+            var isPasswordValid = _passwordHasher.VerifyPassword(model.Password, user.Password);
+
+            if (!isPasswordValid)
             {
-                return new LoginOutputDto
-                {
-                    IsSuccess = false,
-                    Message = "نام کاربری یا رمز عبور اشتباه است",
-                    AccessToken = null,
-                    UserId = null
-                };
+                return result.OperationFailed("نام کاربری یا رمز عبور اشتباه است");
+                //return new LoginOutputDto
+                //{
+                //    IsSuccess = false,
+                //    Message = "نام کاربری یا رمز عبور اشتباه است",
+                //    AccessToken = null,
+                //    UserId = null
+                //};
             }
 
-            var roleId = _mainContext.UserInRoles.Where(x => x.UserId == user.Id).Select(x => x.RoleId).Single();
+            var roleId = _mainContext.UserInRoles
+                .Where(x => x.UserId == user.Id)
+                .Select(x => x.RoleId)
+                .FirstOrDefault();
 
-            var permissionIds = _mainContext.RoleInPermissions.Where(x => x.RoleId == roleId).Select(x => x.PermissionId).ToList();
+            if (string.IsNullOrEmpty(roleId))
+            {
+                return result.OperationFailed("نقشی برای کاربر تعریف نشده است");
+                //return new LoginOutputDto
+                //{
+                //    IsSuccess = false,
+                //    Message = "نقشی برای کاربر تعریف نشده است",
+                //    AccessToken = null,
+                //    UserId = null
+                //};
+            }
 
-            var permissions = permissionIds.Where(p => Enum.IsDefined(typeof(PermissionsEnum), p)).AsQueryable().ToList();
+            var accessToken = _jwtTokenGenerator.GenerateAccessToken(user.Id, roleId);
 
-            var refreshToken = _jwtTokenGenerator.GenerateRefreshToken();
-
-            var accessToken = _jwtTokenGenerator.GenerateAccessToken(user.Id.ToString(), permissions);
+            var refreshToken = _jwtTokenGenerator.GenerateRefreshToken(user.Id);
 
             user.RefreshToken = refreshToken;
             _mainContext.Users.Update(user);
             _mainContext.SaveChanges();
 
-            return new LoginOutputDto
-            {
-                IsSuccess = true,
-                Message = $"Welcome {user.Name}",
-                AccessToken = accessToken,
-                UserId = user.Id
-            };
+            return result.OperationSuccessful(accessToken, user.Id, $"خوش آمدید {user.Name}");
+            //return new LoginOutputDto
+            //{
+            //    IsSuccess = true,
+            //    Message = $"خوش آمدید {user.Name}",
+            //    AccessToken = accessToken,
+            //    UserId = user.Id
+            //};
         }
     }
-}
 
-public class LoginOutputDto
-{
-    public string? AccessToken { get; set; }
-    public string? Message { get; set; }
-    public bool IsSuccess { get; set; }
-    public string? UserId { get; set; }
+    public class LoginOutputDto
+    {
+        public string? AccessToken { get; set; }
+        public string? Message { get; set; }
+        public bool IsSuccess { get; set; }
+        public string? UserId { get; set; }
+    }
 }
-

@@ -3,18 +3,19 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using OnlineShopApi.Domain.Enums; 
+using OnlineShopApi.Domain.Enums;
+using OnlineShopApi.Application.Interfaces;
 using System;
 using System.IdentityModel.Tokens.Jwt;
 using System.Linq;
 using System.Security.Claims;
 using System.Text;
-using System.Text.Json;
 
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
 public class JwtAuthorizeAttribute : Attribute, IAuthorizationFilter
 {
     private readonly string _requiredPermissionName;
+
     public JwtAuthorizeAttribute(string requiredPermissionName = null)
     {
         _requiredPermissionName = requiredPermissionName;
@@ -23,6 +24,8 @@ public class JwtAuthorizeAttribute : Attribute, IAuthorizationFilter
     public void OnAuthorization(AuthorizationFilterContext context)
     {
         var configuration = context.HttpContext.RequestServices.GetRequiredService<IConfiguration>();
+        var rolePermissionCache = context.HttpContext.RequestServices.GetService<IRolePermissionCache>();
+
         var jwtSettings = configuration.GetSection("Jwt");
 
         string key = jwtSettings["Key"];
@@ -65,7 +68,10 @@ public class JwtAuthorizeAttribute : Attribute, IAuthorizationFilter
                 return;
             }
 
+            var roleId = principal.Claims.FirstOrDefault(c => c.Type == "RoleId")?.Value;
+
             context.HttpContext.Items["UserId"] = userId;
+            context.HttpContext.Items["RoleId"] = roleId;
 
             if (!string.IsNullOrEmpty(_requiredPermissionName))
             {
@@ -74,28 +80,14 @@ public class JwtAuthorizeAttribute : Attribute, IAuthorizationFilter
                     context.Result = new JsonResult($"Permission '{_requiredPermissionName}' not found") { StatusCode = 500 };
                     return;
                 }
-                var requiredPermissionId = ((PermissionsEnum)permissionEnumObj).GetHashCode().ToString();
+                var requiredPermissionId = ((int)(PermissionsEnum)permissionEnumObj).ToString();
 
-                var permissionClaims = principal.Claims
-                    .Where(c => c.Type == "Permission")
-                    .SelectMany(c =>
-                    {
-                        try
-                        {
-                            if (c.Value.StartsWith("[") && c.Value.EndsWith("]"))
-                                return JsonSerializer.Deserialize<string[]>(c.Value) ?? Array.Empty<string>();
-                            return new string[] { c.Value };
-                        }
-                        catch
-                        {
-                            return Array.Empty<string>();
-                        }
-                    })
-                    .Select(p => p.Trim())
-                    .ToList();
+                bool hasPermission = false;
 
-                bool hasPermission = permissionClaims.Any(p =>
-                    string.Equals(p, requiredPermissionId, StringComparison.OrdinalIgnoreCase));
+                if (rolePermissionCache != null && !string.IsNullOrEmpty(roleId))
+                {
+                    hasPermission = rolePermissionCache.HasPermission(roleId, requiredPermissionId);
+                }
 
                 if (!hasPermission)
                 {
@@ -114,7 +106,7 @@ public class JwtAuthorizeAttribute : Attribute, IAuthorizationFilter
         }
         catch (Exception ex)
         {
-            context.Result = new JsonResult("Invalid access token" + ex.Message) { StatusCode = 401 };
+            context.Result = new JsonResult("Invalid access token: " + ex.Message) { StatusCode = 401 };
         }
     }
 }

@@ -2,6 +2,8 @@
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
 using OnlineShopApi.Domain.Enums;
+using System;
+using System.Linq;
 
 public static class DbInitializer
 {
@@ -10,8 +12,9 @@ public static class DbInitializer
         using var scope = serviceProvider.CreateScope();
         var context = scope.ServiceProvider.GetRequiredService<IMainContext>();
         var hash = scope.ServiceProvider.GetRequiredService<IPasswordHasher>();
+        var rolePermissionCache = scope.ServiceProvider.GetRequiredService<IRolePermissionCache>();
 
-        if (context.Users.Any(u => u.Name == "arsam") || context.Users.Any(u => u.Name == "erfan"))
+        if (context.Users.Any(u => u.Name == "arsam") && context.Users.Any(u => u.Name == "erfan"))
             return;
 
         var adminRole = new Role
@@ -30,17 +33,13 @@ public static class DbInitializer
         context.Roles.Add(userRole);
         context.SaveChanges();
 
-        var permissions = Enum
+        var allPermissions = Enum
             .GetValues(typeof(PermissionsEnum))
             .Cast<PermissionsEnum>()
             .Select(p => (int)p)
             .ToList();
 
-        //var allPermissions = context.Permissions
-        //    .Select(p => p.Id)
-        //    .ToList();
-
-        var adminPermissions = permissions
+        var adminPermissions = allPermissions
             .Select(p => new RoleInPermission
             {
                 RoleId = adminRole.Id,
@@ -48,9 +47,9 @@ public static class DbInitializer
             })
             .ToList();
 
-        var filter = new List<int> { 2, 8, 16, 19, 20, 21, 22, 23, 24, 25, 29, 30, 31, 32, 34 };
+        var userPermissionIds = new List<int> { 2, 8, 16, 19, 20, 21, 22, 23, 24, 25, 29, 30, 31, 32, 34 };
 
-        var userPermissions = filter
+        var userPermissions = userPermissionIds
             .Select(p => new RoleInPermission
             {
                 RoleId = userRole.Id,
@@ -60,6 +59,7 @@ public static class DbInitializer
 
         context.RoleInPermissions.AddRange(adminPermissions);
         context.RoleInPermissions.AddRange(userPermissions);
+        context.SaveChanges();
 
         var arsam = new User
         {
@@ -79,6 +79,10 @@ public static class DbInitializer
             Role = adminRole.RoleName
         };
 
+        context.Users.Add(erfan);
+        context.Users.Add(arsam);
+        context.SaveChanges();
+
         var erfanUserInRole = new UserInRole
         {
             UserId = erfan.Id,
@@ -93,8 +97,28 @@ public static class DbInitializer
 
         context.UserInRoles.Add(erfanUserInRole);
         context.UserInRoles.Add(arsamUserInRole);
-        context.Users.Add(erfan);
-        context.Users.Add(arsam);
         context.SaveChanges();
+
+        LoadRolePermissionsToCache(context, rolePermissionCache);
+    }
+
+    private static void LoadRolePermissionsToCache(IMainContext context, IRolePermissionCache cache)
+    {
+        var rolePermissions = context.RoleInPermissions
+            .GroupBy(rp => rp.RoleId)
+            .ToDictionary(
+                g => g.Key,
+                g => g.Select(rp => rp.PermissionId.ToString()).ToHashSet()
+            );
+
+        if (rolePermissions.Any())
+        {
+            cache.RefreshCache(rolePermissions);
+            Console.WriteLine($"✅ Cache loaded with {rolePermissions.Count} roles");
+        }
+        else
+        {
+            Console.WriteLine("⚠️ No role permissions found in database!");
+        }
     }
 }

@@ -2,6 +2,7 @@
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.AssetServices.Commands.Upload;
 using OnlineShopApi.Application.Services.AssetServices.Queries.Get;
+using OnlineShopApi.Persistence.Contexts;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 {
@@ -9,12 +10,14 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
     [Route("api/[controller]")]
     public class AssetController : ControllerBase
     {
+        private readonly IMainContext _mainContext;
         private readonly IUploadAsset _uploadAsset;
         private readonly IGetAssetService _getAsset;
-        public AssetController(IUploadAsset uploadAsset, IGetAssetService getAsset)
+        public AssetController(IUploadAsset uploadAsset, IGetAssetService getAsset, IMainContext mainContext)
         {
             _uploadAsset = uploadAsset;
             _getAsset = getAsset;
+            _mainContext = mainContext;
         }
 
         [HttpPost("Upload")]

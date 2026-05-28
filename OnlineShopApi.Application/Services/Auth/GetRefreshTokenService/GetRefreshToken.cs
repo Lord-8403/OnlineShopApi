@@ -1,12 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
-using OnlineShopApi.Domain.Enums;
-using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OnlineShopApi.Application.Services.Auth.GetRefreshTokenService
 {
@@ -14,6 +9,7 @@ namespace OnlineShopApi.Application.Services.Auth.GetRefreshTokenService
     {
         private readonly IMainContext _mainContext;
         private readonly IJwtTokenGenerator _jwtTokenGenerator;
+
         public GetRefreshToken(IMainContext mainContext, IJwtTokenGenerator jwtTokenGenerator)
         {
             _mainContext = mainContext;
@@ -24,49 +20,49 @@ namespace OnlineShopApi.Application.Services.Auth.GetRefreshTokenService
         {
             var operationResult = new AuthenticationResultDto();
 
+            // 1️⃣ بررسی وجود کاربر
             var user = _mainContext.Users.SingleOrDefault(s => s.Id == userId && !s.IsDeleted);
 
             if (user is null)
             {
-                return operationResult.OperationFailed("User not found");
+                return operationResult.OperationFailed("کاربر یافت نشد");
             }
 
-            if (user.RefreshToken is null)
+            // 2️⃣ بررسی وجود Refresh Token
+            if (string.IsNullOrEmpty(user.RefreshToken))
             {
-                return operationResult.OperationFailed("Refresh token not found. Please login");
+                return operationResult.OperationFailed("Refresh token یافت نشد. لطفاً وارد شوید");
             }
 
+            // 3️⃣ بررسی انقضای Refresh Token
             var isRefreshTokenExpired = _jwtTokenGenerator.IsRefreshTokenExpired(user.RefreshToken);
 
             if (isRefreshTokenExpired)
             {
-                return operationResult.OperationFailed("Refresh token is expire please login");
+                return operationResult.OperationFailed("Refresh token منقضی شده است. لطفاً وارد شوید");
             }
 
-            var roleId = _mainContext.UserInRoles.Where(l => l.UserId == user.Id).Select(x => x.RoleId).ToList();
-            
-            if (!roleId.Any())
+            // 4️⃣ گرفتن RoleId کاربر
+            var roleId = _mainContext.UserInRoles
+                .Where(l => l.UserId == user.Id)
+                .Select(x => x.RoleId)
+                .FirstOrDefault();
+
+            if (string.IsNullOrEmpty(roleId))
             {
-                return operationResult.OperationFailed("User has no roles");
+                return operationResult.OperationFailed("نقشی برای کاربر تعریف نشده است");
             }
 
-            var permissionIds = _mainContext.RoleInPermissions.Where(x => roleId.Contains(x.RoleId)).Select(x => x.PermissionId).Distinct().ToList();
+            // 5️⃣ ساخت Access Token جدید (فقط با RoleId)
+            var accessToken = _jwtTokenGenerator.GenerateAccessToken(user.Id, roleId);
 
-            if (!permissionIds.Any())
-            {
-                return operationResult.OperationFailed("No permission found");
-            }
+            // 6️⃣ (اختیاری) ساخت Refresh Token جدید و ذخیره آن
+            var newRefreshToken = _jwtTokenGenerator.GenerateRefreshToken(user.Id);
+            user.RefreshToken = newRefreshToken;
+            _mainContext.Users.Update(user);
+            _mainContext.SaveChanges();
 
-            var per = permissionIds.Where(p => Enum.IsDefined(typeof(PermissionsEnum), p)).ToList();
-
-            if (!per.Any())
-            {
-                return operationResult.OperationFailed("No permission found");
-            }
-
-            var accessToken = _jwtTokenGenerator.GenerateAccessToken(user.Id, per);
-
-            return operationResult.OperationSuccessful(accessToken);
+            return operationResult.OperationSuccessful(accessToken, user.Id);
         }
     }
 }

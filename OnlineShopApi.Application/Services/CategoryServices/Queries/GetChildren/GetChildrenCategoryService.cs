@@ -33,7 +33,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetChildre
                 return result.OperationFailed("دسته بندی با این شناسه وجود ندارد");
             }
 
-            var childs = _mainContext.Categories.Where(c => c.ParentId == model.ParentId).AsQueryable();
+            var childs = _mainContext.Categories.Where(c => c.ParentId == model.ParentId && !c.IsDeleted).AsQueryable();
 
             var query = childs.Select(s => new GetChildrenCategoryDto
             {

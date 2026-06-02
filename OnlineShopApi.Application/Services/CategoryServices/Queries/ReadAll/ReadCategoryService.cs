@@ -22,7 +22,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll
 
             var categories = _mainContext.Categories.AsQueryable().ToList();
 
-            if(!categories.Any())
+            if (!categories.Any())
             {
                 return result.OperationFailed("هیچ دسته بندی پیدا نشد");
             }
@@ -33,6 +33,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll
                 Name = c.Name,
                 ParentId = c.ParentId,
                 Description = c.Description,
+                IsDeleted = c.IsDeleted
             }).ToList();
 
             return result.OperationSuccessful(categoryDtos);
@@ -41,9 +42,10 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll
 
     public class ReadCategoryDto
     {
-        public string? Id { get; set; }  
+        public string? Id { get; set; }
         public string? Name { get; set; }
         public string? ParentId { get; set; }
         public string? Description { get; set; }
+        public bool IsDeleted { get; set; }
     }
 }

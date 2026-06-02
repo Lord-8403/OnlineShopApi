@@ -28,9 +28,11 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetParent
             var parents = _mainContext.Categories.Include(a => a.Asset).Where(p =>
             p.ParentId == null ||
             p.ParentId == "" ||
-            string.IsNullOrEmpty(p.ParentId) && !p.IsDeleted).AsQueryable();
+            string.IsNullOrEmpty(p.ParentId)).AsQueryable();
 
-            var query = parents.Select(l => new GetParentCategoryDto
+            var delete = parents.Where(p => !p.IsDeleted).AsQueryable();
+
+            var query = delete.Select(l => new GetParentCategoryDto
             {
                 Id = l.Id,
                 Name = l.Name,

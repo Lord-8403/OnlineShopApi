@@ -20,7 +20,7 @@ namespace OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll
             _gregorianDateToPersian = gregorianDateToPersian;
             _mainContext = mainContext;
         }
-
+        //pagination
         public GenericResultDto<List<ReadCommentDto>> AllComments(ReadCommentInputDto filter)
         {
             var result = new GenericResultDto<List<ReadCommentDto>>();

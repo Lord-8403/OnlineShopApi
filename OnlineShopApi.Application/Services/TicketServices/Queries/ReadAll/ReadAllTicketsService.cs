@@ -27,7 +27,7 @@ namespace OnlineShopApi.Application.Services.TicketServices.Queries.ReadAll
             _gregorianDateToPersian = gregorianDateToPersian;
             _file = file.Value;
         }
-
+        //pagination
         public GenericResultDto<List<ReadAllTicketsDto>> ReadAllTickets(ReadAllTicketsInputDto filter)
         {
             var result = new GenericResultDto<List<ReadAllTicketsDto>>();

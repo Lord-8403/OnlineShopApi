@@ -57,10 +57,7 @@ public class JwtAuthorizeAttribute : Attribute, IAuthorizationFilter
         {
             var principal = tokenHandler.ValidateToken(token, validationParams, out var validatedToken);
 
-            var userId = principal.Claims.FirstOrDefault(c =>
-                c.Type == ClaimTypes.NameIdentifier ||
-                c.Type == JwtRegisteredClaimNames.NameId ||
-                c.Type.EndsWith("/nameidentifier"))?.Value;
+            var userId = principal.Claims.FirstOrDefault(c => c.Type == "uid")?.Value;
 
             if (string.IsNullOrEmpty(userId))
             {
@@ -68,7 +65,7 @@ public class JwtAuthorizeAttribute : Attribute, IAuthorizationFilter
                 return;
             }
 
-            var roleId = principal.Claims.FirstOrDefault(c => c.Type == "RoleId")?.Value;
+            var roleId = principal.Claims.FirstOrDefault(c => c.Type == "rid")?.Value;
 
             context.HttpContext.Items["UserId"] = userId;
             context.HttpContext.Items["RoleId"] = roleId;

@@ -8,51 +8,68 @@ namespace OnlineShopApi.Application.Services.Security.Cache
     public class RolePermissionCache : IRolePermissionCache
     {
         private readonly IMemoryCache _memoryCache;
-        private const string CACHE_KEY = "RolePermissions";
-        private static readonly TimeSpan CACHE_DURATION = TimeSpan.FromMinutes(60);
+        private readonly IRolePermissionRepository _repository; // ← مستقیم برمیگردیم
 
-        public RolePermissionCache(IMemoryCache memoryCache)
+        private const string KEY_PREFIX = "role_perms_";                          // ← اضافه کن
+        private static readonly TimeSpan CACHE_DURATION = TimeSpan.FromMinutes(60); // ← اضافه کن
+
+
+        public RolePermissionCache(IMemoryCache memoryCache, IRolePermissionRepository repository)
         {
             _memoryCache = memoryCache;
-        }
-
-        public void Load(Dictionary<string, HashSet<string>> rolePermissions)
-        {
-            _memoryCache.Set(CACHE_KEY, rolePermissions, CACHE_DURATION);
+            _repository = repository;
         }
 
         public bool HasPermission(string roleId, string permissionId)
         {
-            if (!_memoryCache.TryGetValue(CACHE_KEY, out Dictionary<string, HashSet<string>> rolePermissions))
-            {
+            if (string.IsNullOrEmpty(roleId) || string.IsNullOrEmpty(permissionId))
                 return false;
+
+            var key = KEY_PREFIX + roleId;
+
+            if (!_memoryCache.TryGetValue(key, out HashSet<string> permissions))
+            {
+                permissions = _repository.GetPermissionsByRoleId(roleId);
+                permissions ??= new HashSet<string>();
+                _memoryCache.Set(key, permissions, CACHE_DURATION);
             }
 
-            if (rolePermissions.TryGetValue(roleId, out var permissions))
-            {
-                return permissions.Contains(permissionId);
-            }
-            return false;
+            return permissions.Contains(permissionId);
         }
 
-        public Dictionary<string, HashSet<string>> GetAll()
+        public void InvalidateRole(string roleId)
         {
-            if (_memoryCache.TryGetValue(CACHE_KEY, out Dictionary<string, HashSet<string>> rolePermissions))
-            {
-                return rolePermissions;
-            }
-            return new Dictionary<string, HashSet<string>>();
+            if (string.IsNullOrEmpty(roleId)) return;
+            _memoryCache.Remove(KEY_PREFIX + roleId);
         }
 
-        public void ClearCache()
+        public void RefreshRole(string roleId, HashSet<string> newPermissions)
         {
-            _memoryCache.Remove(CACHE_KEY);
+            if (string.IsNullOrEmpty(roleId)) return;
+
+            var key = KEY_PREFIX + roleId;
+            _memoryCache.Set(key, newPermissions ?? new HashSet<string>(), CACHE_DURATION);
+        }
+
+        public void Load(Dictionary<string, HashSet<string>> rolePermissions)
+        {
+            if (rolePermissions == null) return;
+
+            foreach (var kvp in rolePermissions)
+            {
+                var key = KEY_PREFIX + kvp.Key;
+                _memoryCache.Set(key, kvp.Value ?? new HashSet<string>(), CACHE_DURATION);
+            }
         }
 
         public void RefreshCache(Dictionary<string, HashSet<string>> newRolePermissions)
         {
-            ClearCache();
-            Load(newRolePermissions);
+            if (newRolePermissions == null) return;
+
+            foreach (var kvp in newRolePermissions)
+            {
+                RefreshRole(kvp.Key, kvp.Value);
+            }
         }
     }
 }

@@ -27,8 +27,8 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetParent
 
             var query = parents.Select(l => new GetParentCategoryDto
             {
-                ParentId = l.Id,
-                ParentName = l.Name,
+                Id = l.Id,
+                Name = l.Name,
                 ParentDescription = l.Description,
             }).ToList();
 
@@ -37,9 +37,9 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetParent
     }
 
     public class GetParentCategoryDto
-    {
-        public string ParentId { get; set; }
-        public string ParentName { get; set; }
+    {   
+        public string Id { get; set; }
+        public string Name { get; set; }
         public string ParentDescription { get; set; }
     }
 }

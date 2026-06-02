@@ -57,6 +57,7 @@ using OnlineShopApi.Common.Security;
 using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 using OnlineShopApi.Persistence.Contexts;
+using OnlineShopApi.Persistence.Repositories;
 
 namespace OnlineShopApi.Application.Extensions
 {
@@ -124,8 +125,8 @@ namespace OnlineShopApi.Application.Extensions
             //AddSingleton
             services.AddSingleton<IGregorianDateToPersian, GregorianDateToPersian>();
             services.AddSingleton<IJwtTokenGenerator, JwtTokenGenerator>();
-            services.AddSingleton<IPolicyCache, PolicyCache>();
             services.AddSingleton<IRolePermissionCache, RolePermissionCache>();
+            services.AddSingleton<IRolePermissionRepository, RolePermissionRepository>();
             services.AddSingleton<IUploadFile, UploadFile>();
 
             //Other

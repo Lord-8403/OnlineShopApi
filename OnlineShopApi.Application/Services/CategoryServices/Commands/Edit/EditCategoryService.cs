@@ -31,6 +31,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Edit
 
             category.Name = dto.CategoryName;
             category.Description = dto.Description;
+            category.AssetId = dto.AssetId;
 
             _mainContext.Categories.Update(category);
             _mainContext.SaveChanges();
@@ -49,7 +50,8 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Edit
         [MinLength(2, ErrorMessage = "نام دسته‌بندی باید حداقل 2 کاراکتر باشد")]
         [MaxLength(100, ErrorMessage = "نام دسته‌بندی حداکثر 100 کاراکتر می‌تواند باشد")]
         public string? CategoryName { get; set; }
-
+            
         public string? Description { get; set; }
+        public string? AssetId { get; set; }
     }
 }

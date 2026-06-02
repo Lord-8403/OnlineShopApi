@@ -1,4 +1,5 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
 using System;
@@ -32,6 +33,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
             {
                 Name = input.Name,
                 ParentId = input?.ParentId,
+                AssetId = input?.AssetId,
                 Description = input?.Description
             };
 

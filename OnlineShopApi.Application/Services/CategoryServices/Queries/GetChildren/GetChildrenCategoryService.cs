@@ -1,5 +1,8 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Common.Upload;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -12,16 +15,18 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetChildre
     public class GetChildrenCategoryService : IGetChildrenCategoryService
     {
         private readonly IMainContext _mainContext;
-        public GetChildrenCategoryService(IMainContext mainContext)
+        private readonly FileConfiguration _file;
+        public GetChildrenCategoryService(IMainContext mainContext, IOptions<FileConfiguration> file)
         {
             _mainContext = mainContext;
+            _file = file.Value;
         }
 
         public GenericResultDto<List<GetChildrenCategoryDto>> GetChildren(GetChildrenCategoryInputDto model)
         {
             var result = new GenericResultDto<List<GetChildrenCategoryDto>>();
 
-            var currentParent = _mainContext.Categories.SingleOrDefault(p => p.Id == model.ParentId && !p.IsDeleted);
+            var currentParent = _mainContext.Categories.Include(a => a.Asset).SingleOrDefault(p => p.Id == model.ParentId && !p.IsDeleted);
 
             if (currentParent is null)
             {
@@ -34,7 +39,8 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetChildre
             {
                 Id = s.Id,
                 Name = s.Name,
-                Description = s.Description
+                Description = s.Description,
+                Path = s.Asset != null ? _file.ToUri(s.Asset.Path) : null
             }).ToList();
 
             return result.OperationSuccessful(query);
@@ -46,6 +52,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetChildre
         public string Id { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
+        public Uri? Path { get; set; }
     }
 
     public class GetChildrenCategoryInputDto

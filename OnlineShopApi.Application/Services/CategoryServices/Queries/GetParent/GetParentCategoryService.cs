@@ -1,5 +1,8 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Common.Upload;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,25 +14,28 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetParent
     public class GetParentCategoryService : IGetParentCategoryService
     {
         private readonly IMainContext _mainContext;
-        public GetParentCategoryService(IMainContext mainContext)
+        private readonly FileConfiguration _file;
+        public GetParentCategoryService(IMainContext mainContext, IOptions<FileConfiguration> file)
         {
             _mainContext = mainContext;
+            _file = file.Value;
         }
 
         public GenericResultDto<List<GetParentCategoryDto>> GetParent()
         {
             var result = new GenericResultDto<List<GetParentCategoryDto>>();
 
-            var parents = _mainContext.Categories.Where(p => 
+            var parents = _mainContext.Categories.Include(a => a.Asset).Where(p =>
             p.ParentId == null ||
             p.ParentId == "" ||
             string.IsNullOrEmpty(p.ParentId) && !p.IsDeleted).AsQueryable();
 
             var query = parents.Select(l => new GetParentCategoryDto
             {
-                ParentId = l.Id,
-                ParentName = l.Name,
+                Id = l.Id,
+                Name = l.Name,
                 ParentDescription = l.Description,
+                Path = l.Asset != null ? _file.ToUri(l.Asset.Path) : null
             }).ToList();
 
             return result.OperationSuccessful(query);
@@ -38,8 +44,9 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetParent
 
     public class GetParentCategoryDto
     {
-        public string ParentId { get; set; }
-        public string ParentName { get; set; }
+        public string Id { get; set; }
+        public string Name { get; set; }
         public string ParentDescription { get; set; }
+        public Uri? Path { get; set; }
     }
 }

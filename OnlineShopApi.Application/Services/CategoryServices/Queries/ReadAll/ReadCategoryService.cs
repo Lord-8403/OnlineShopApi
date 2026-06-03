@@ -33,6 +33,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll
                 Name = c.Name,
                 ParentId = c.ParentId,
                 Description = c.Description,
+                AssetId = c.AssetId,
                 IsDeleted = c.IsDeleted
             }).ToList();
 
@@ -46,6 +47,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.ReadAll
         public string? Name { get; set; }
         public string? ParentId { get; set; }
         public string? Description { get; set; }
+        public string AssetId { get; set; }
         public bool IsDeleted { get; set; }
     }
 }

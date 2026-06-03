@@ -36,6 +36,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetParent
             {
                 Id = l.Id,
                 Name = l.Name,
+                AssetId = l.AssetId,
                 ParentDescription = l.Description,
                 Path = l.Asset != null ? _file.ToUri(l.Asset.Path) : null
             }).ToList();
@@ -49,6 +50,7 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Queries.GetParent
         public string Id { get; set; }
         public string Name { get; set; }
         public string ParentDescription { get; set; }
+        public string AssetId { get; set; }
         public Uri? Path { get; set; }
     }
 }

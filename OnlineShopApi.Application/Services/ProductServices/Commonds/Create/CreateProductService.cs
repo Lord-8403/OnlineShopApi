@@ -1,4 +1,5 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.AspNetCore.Server.IISIntegration;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.ProductServices.Commands.Create;
 using OnlineShopApi.Domain.Entities;
@@ -23,7 +24,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Create
             var operationResult = new GenericResultDto();
 
             var isNameExist = _mainContext.Products.SingleOrDefault(p => p.Name.Equals(input.Name));
-            var category = _mainContext.Categories.SingleOrDefault(c => c.Id == input.CategoryId);
+            var category = _mainContext.Categories.SingleOrDefault(c => c.Id == input.CategoryId && !c.IsDeleted);
 
             if (category is null)
             {
@@ -38,9 +39,6 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Create
             var newProduct = new Product
             {
                 Name = input.Name,
-                //int فقط تا 9 رقم میتونه ذخیره کنه
-                //short تا 32000
-                //long تا 19 رقم
                 Price = input.Price,
                 Description = input.Description,
                 Entity = input.Entity,

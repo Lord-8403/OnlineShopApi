@@ -28,6 +28,13 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Delete
                 return result.OperationFailed("دسته بندیی با این شناسه یافت نشد");
             }
 
+            var products = _mainContext.Products.Where(p => p.CategoryId == model.CategoryId && !p.IsDeleted);
+
+            if (products.Any())
+            {
+                return result.OperationFailed("هنوز یک یا چند کالا با این دسته بندی ذخیره شدند");
+            }
+
             category.IsDeleted = true;
             category.IsActive = false;
             category.DeletionTime = DateTime.Now;

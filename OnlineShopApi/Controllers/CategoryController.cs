@@ -98,7 +98,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             var result = _GetParentCategoryService.GetParent();
             return Ok(result);
         }
-            
+
         [JwtAuthorize("GetChildren")]
         [HttpGet("GetChildren")]
         public IActionResult GetChildrens([FromQuery] GetChildrenCategoryInputDto model)
@@ -109,7 +109,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("DeleteCategory")]
         [HttpDelete]
-        public IActionResult Delete(DeleteCategoryInputDto model)
+        public IActionResult Delete([FromQuery] DeleteCategoryInputDto model)
         {
             var result = _deleteCategoryService.Delete(model);
             return Ok(result);

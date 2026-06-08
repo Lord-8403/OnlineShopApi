@@ -24,16 +24,23 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
 
             var category = _mainContext.Categories.SingleOrDefault(n => n.Name == input.Name && !n.IsDeleted);
 
-            if(category is not null)
+            if (category is not null)
             {
                 return operationResult.OperationFailed("This category is already exist.");
+            }
+
+            bool nullAssetId = false;
+
+            if (input.AssetId is null)
+            {
+                nullAssetId = true;
             }
 
             var newCategory = new Category
             {
                 Name = input.Name,
                 ParentId = input?.ParentId,
-                AssetId = input?.AssetId,
+                AssetId = nullAssetId ? "" : input.AssetId,
                 Description = input?.Description
             };
 

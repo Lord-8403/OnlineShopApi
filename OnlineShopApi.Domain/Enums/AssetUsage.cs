@@ -11,6 +11,8 @@ namespace OnlineShopApi.Domain.Enums
         Icon,
         Profile,
         Product,
+        Ticket,
+        Category,
         Other
     }
 }

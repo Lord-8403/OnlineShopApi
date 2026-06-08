@@ -23,7 +23,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Create
         {
             var operationResult = new GenericResultDto();
 
-            var isNameExist = _mainContext.Products.SingleOrDefault(p => p.Name.Equals(input.Name));
+            var isNameExist = _mainContext.Products.SingleOrDefault(p => p.Name.Equals(input.Name) && !p.IsDeleted);
             var category = _mainContext.Categories.SingleOrDefault(c => c.Id == input.CategoryId && !c.IsDeleted);
 
             if (category is null)

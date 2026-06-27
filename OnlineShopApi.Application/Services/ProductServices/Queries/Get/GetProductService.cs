@@ -34,6 +34,11 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
         {
             var result = new GenericResultDto<GetProductDto>();
 
+            if (!string.IsNullOrEmpty(input.ProductId))
+            {
+                return result.OperationFailed("شناسه کالا نمیتواند خالی باشد");
+            }
+
             var existProduct = _mainContext.Products.Include(p => p.Asset).SingleOrDefault(p => p.Id == input.ProductId && !p.IsDeleted);
 
             var catePro = _mainContext.Categories.SingleOrDefault(cp => cp.Id == existProduct.CategoryId);

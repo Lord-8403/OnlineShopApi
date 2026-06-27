@@ -68,6 +68,13 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
 
             var cartItem = _context.CartItems.SingleOrDefault(s => s.ProductId == model.ProductId && !s.IsDeleted && s.CartId == cart.Id);
 
+            decimal price = product.Price;
+
+            if (product.PADD != product.Price && product.Discount != 0)
+            {
+                price = product.PADD;
+            }
+
             if (cartItem == null)
             {
                 cartItem = new CartItem
@@ -75,7 +82,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
                     CartId = cart.Id,
                     ProductId = product.Id,
                     Quantity = model.Quantity,
-                    UnitPrice = product.Price,
+                    UnitPrice = price,
                     ProductName = product.Name,
                 };
 

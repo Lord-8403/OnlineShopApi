@@ -13,7 +13,6 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commands.Update
         [MaxLength(100, ErrorMessage = "نام محصول حداکثر 100 کاراکتر می‌تواند باشد")]
         public string ProductName { get; set; }
 
-        [MaxLength(1000, ErrorMessage = "توضیحات محصول حداکثر 1000 کاراکتر می‌تواند باشد")]
         public string? Description { get; set; }
 
         [Required(ErrorMessage = "قیمت محصول الزامی است")]

@@ -27,7 +27,7 @@ namespace OnlineShopApi.Domain.Entities
         public decimal Discount { get; set; }
         public double? AverageRating  { get; set; }
         public string? AssetId { get; set; }
-        public Asset Asset { get; set; }
+        public Asset? Asset { get; set; }
         public Category? Category { get; set; }
         public ICollection<CartItem> CartItems { get; set; } = new List<CartItem>();
     }

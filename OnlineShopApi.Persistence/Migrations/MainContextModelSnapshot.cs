@@ -107,6 +107,9 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Path")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ProductId")
                         .HasColumnType("nvarchar(450)");
 
@@ -135,7 +138,6 @@ namespace OnlineShopApi.Persistence.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("AssetId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("CreationTime")
@@ -495,9 +497,7 @@ namespace OnlineShopApi.Persistence.Migrations
                 {
                     b.HasOne("OnlineShopApi.Domain.Entities.Asset", "Asset")
                         .WithMany()
-                        .HasForeignKey("AssetId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("AssetId");
 
                     b.Navigation("Asset");
                 });

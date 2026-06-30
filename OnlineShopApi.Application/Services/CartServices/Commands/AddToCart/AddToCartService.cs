@@ -1,7 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Abstractions;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 
 namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
@@ -9,10 +11,12 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
     public class AddToCartService : IAddToCartService
     {
         private readonly IMainContext _context;
-
-        public AddToCartService(IMainContext context)
+        private readonly FileConfiguration _file;
+        public AddToCartService(IMainContext context,
+            IOptions<FileConfiguration> file)
         {
             _context = context;
+            _file = file.Value;
         }
 
         public GenericResultDto AddToCart(AddToCartInputDto model)
@@ -34,7 +38,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
 
             var cart = _context.Carts.SingleOrDefault(c => c.UserId == model.UserId);
 
-            if (cart == null)
+            if (cart is null)
             {
                 cart = new Cart
                 {
@@ -49,7 +53,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
                 cart.IsDeleted = false;
             }
 
-            var product = _context.Products.SingleOrDefault(p => p.Id.Equals(model.ProductId) && !p.IsDeleted);
+            var product = _context.Products.Include(a => a.Asset).SingleOrDefault(p => p.Id.Equals(model.ProductId) && !p.IsDeleted);
 
             if (product is null)
             {
@@ -84,6 +88,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
                     Quantity = model.Quantity,
                     UnitPrice = price,
                     ProductName = product.Name,
+                    Path = product.Asset != null ? _file.ToUri(product.Asset.Path) : null
                 };
 
                 _context.CartItems.Add(cartItem);

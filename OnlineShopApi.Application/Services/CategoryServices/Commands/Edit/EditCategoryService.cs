@@ -30,8 +30,8 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Edit
             }
 
             category.Name = dto.CategoryName;
-            category.Description = dto.Description;
-            category.AssetId = dto.AssetId;
+            category.Description = dto.Description; 
+            category.AssetId = string.IsNullOrWhiteSpace(dto.AssetId) ? null : dto.AssetId;
 
             _mainContext.Categories.Update(category);
             _mainContext.SaveChanges();

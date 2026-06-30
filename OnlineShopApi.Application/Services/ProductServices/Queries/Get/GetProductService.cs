@@ -34,7 +34,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.Get
         {
             var result = new GenericResultDto<GetProductDto>();
 
-            if (!string.IsNullOrEmpty(input.ProductId))
+            if (string.IsNullOrEmpty(input.ProductId))
             {
                 return result.OperationFailed("شناسه کالا نمیتواند خالی باشد");
             }

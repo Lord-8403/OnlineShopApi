@@ -29,18 +29,13 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
                 return operationResult.OperationFailed("This category is already exist.");
             }
 
-            bool nullAssetId = false;
-
-            if (input.AssetId is null)
-            {
-                nullAssetId = true;
-            }
+            bool nullAssetId = string.IsNullOrWhiteSpace(input.AssetId);
 
             var newCategory = new Category
             {
                 Name = input.Name,
                 ParentId = input?.ParentId,
-                AssetId = nullAssetId ? "" : input.AssetId,
+                AssetId = nullAssetId ? null : input.AssetId,
                 Description = input?.Description
             };
 

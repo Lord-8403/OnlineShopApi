@@ -18,7 +18,9 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
         private readonly IMainContext _context;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
         private readonly FileConfiguration _file;
-        public ReadProductService(IMainContext context, IGregorianDateToPersian gregorianDateToPersian, IOptions<FileConfiguration> file)
+        public ReadProductService(IMainContext context,
+            IGregorianDateToPersian gregorianDateToPersian,
+            IOptions<FileConfiguration> file)
         {
             _context = context;
             _gregorianDateToPersian = gregorianDateToPersian;

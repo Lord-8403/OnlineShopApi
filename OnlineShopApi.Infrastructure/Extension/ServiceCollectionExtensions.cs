@@ -3,6 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.AssetServices.Commands.Upload;
 using OnlineShopApi.Application.Services.AssetServices.Queries.Get;
+using OnlineShopApi.Application.Services.AssetServices.Queries.ReadAll;
+using OnlineShopApi.Application.Services.Auth.ForgotPass;
 using OnlineShopApi.Application.Services.Auth.GetRefreshTokenService;
 using OnlineShopApi.Application.Services.Auth.Login;
 using OnlineShopApi.Application.Services.Auth.LogoutService;
@@ -29,6 +31,7 @@ using OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComment;
 using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
 using OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.Dashboard.Queries.Get;
+using OnlineShopApi.Application.Services.HomePage.Queries.Get;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.RemovePermission;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.SetPermission;
 using OnlineShopApi.Application.Services.PermissionServices.Queries.ReadAll;
@@ -37,6 +40,7 @@ using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
+using OnlineShopApi.Application.Services.ProductServices.Queries.GetHomePage;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
 using OnlineShopApi.Application.Services.RoleServices.Commonds.Create;
 using OnlineShopApi.Application.Services.RoleServices.Queries.Roles;
@@ -118,6 +122,10 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IGetParentCategoryService, GetParentCategoryService>();
             services.AddScoped<IGetChildrenCategoryService, GetChildrenCategoryService>();
             services.AddScoped<IDeleteCategoryService, DeleteCategoryService>();
+            services.AddScoped<IForgotPassService, ForgotPassService>();
+            services.AddScoped<IGetHomePageService, GetHomePageService>();
+            services.AddScoped<IReadAllAssetsService, ReadAllAssetsService>();
+            services.AddScoped<IGetHomePage, GetHomePage>();
             services.AddScoped<IMongoDbContext, MongoDbContext>();
             services.AddScoped<IMainContext, MainContext>();
 

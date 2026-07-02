@@ -13,6 +13,7 @@ namespace OnlineShopApi.Domain.Enums
         Product,
         Ticket,
         Category,
+        Poster,
         Other
     }
 }

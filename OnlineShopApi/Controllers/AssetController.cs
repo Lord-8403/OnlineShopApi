@@ -11,10 +11,14 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
     {
         private readonly IUploadAsset _uploadAsset;
         private readonly IGetAssetService _getAsset;
-        public AssetController(IUploadAsset uploadAsset, IGetAssetService getAsset)
+        private readonly IReadAllAssetsService _readAllAssetsService;
+        public AssetController(IUploadAsset uploadAsset,
+            IGetAssetService getAsset,
+            IReadAllAssetsService readAllAssetsService)
         {
             _uploadAsset = uploadAsset;
             _getAsset = getAsset;
+            _readAllAssetsService = readAllAssetsService;
         }
 
         [HttpPost("Upload")]
@@ -29,6 +33,13 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult Get([FromQuery] GetAssetInputDto model)
         {
             var result = _getAsset.Get(model);
+            return Ok(result);
+        }
+
+        [HttpGet("GetAll")]
+        public IActionResult GetAll()
+        {
+            var result = _readAllAssetsService.AllAssets();
             return Ok(result);
         }
     }

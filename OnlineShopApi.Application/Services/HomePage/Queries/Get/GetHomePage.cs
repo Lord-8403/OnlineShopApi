@@ -1,6 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
@@ -11,10 +13,12 @@ namespace OnlineShopApi.Application.Services.HomePage.Queries.Get
     public class GetHomePage : IGetHomePage
     {
         private readonly IMainContext _mainContext;
-
-        public GetHomePage(IMainContext mainContext)
+        private readonly FileConfiguration _file;
+        public GetHomePage(IMainContext mainContext,
+            IOptions<FileConfiguration> file)
         {
             _mainContext = mainContext;
+            _file = file.Value;
         }
 
         public GenericResultDto<GetHomePageDto> GetHome(int topProductPage = 1,
@@ -71,7 +75,7 @@ namespace OnlineShopApi.Application.Services.HomePage.Queries.Get
                         Price = x.Product.Price,
                         Discount = x.Product.Discount,
                         PADD = x.Product.PADD,
-                        Path = x.Product.Asset != null ? new Uri(x.Product.Asset.Path) : null
+                        Path = x.Product.Asset != null ? _file.ToUri(x.Product.Asset.Path) : null
                     })
                     .ToList();
 
@@ -89,7 +93,7 @@ namespace OnlineShopApi.Application.Services.HomePage.Queries.Get
                         Price = p.Price,
                         Discount = p.Discount,
                         PADD = p.PADD,
-                        Path = p.Asset != null ? new Uri(p.Asset.Path) : null
+                        Path = p.Asset != null ? _file.ToUri(p.Asset.Path) : null
                     })
                     .ToList();
 
@@ -106,7 +110,7 @@ namespace OnlineShopApi.Application.Services.HomePage.Queries.Get
                         Price = p.Price,
                         Discount = p.Discount,
                         PADD = p.PADD,
-                        Path = p.Asset != null ? new Uri(p.Asset.Path) : null
+                        Path = p.Asset != null ? _file.ToUri(p.Asset.Path) : null
                     })
                     .ToList();
 
@@ -118,7 +122,7 @@ namespace OnlineShopApi.Application.Services.HomePage.Queries.Get
                     .OrderByDescending(a => a.CreationTime)
                     .Select(a => new Poster
                     {
-                        Path = new Uri(a.Path)
+                        Path = _file.ToUri(a.Path)
                     })
                     .ToList();
 

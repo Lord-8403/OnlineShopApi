@@ -15,18 +15,15 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly ICreateRoleService _createRoleService;
         private readonly ISetPermissionService _setPermissionService;
         private readonly IReadPermissionService _readPermissionService;
-        private readonly IRemovePermissionService _removePermissionService;
         private readonly IReadRolesService _readRolesService;
         public RoleController(ICreateRoleService createRoleService,
             ISetPermissionService setPermissionService,
             IReadPermissionService readPermissionService,
-            IRemovePermissionService removePermissionService,
             IReadRolesService readRolesService)
         {
             _createRoleService = createRoleService;
             _setPermissionService = setPermissionService;
             _readPermissionService = readPermissionService;
-            _removePermissionService = removePermissionService;
             _readRolesService = readRolesService;
         }
 
@@ -53,14 +50,6 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             var result = _setPermissionService.Update(input);
             return Ok(result);
         }
-
-        //[JwtAuthorize("RemovePermission")]
-        //[HttpPost("RemovePermission")]
-        //public IActionResult Remove([FromBody] RemovePermissionInputDto model)
-        //{
-        //    var result = _removePermissionService.Remove(model);
-        //    return Ok(result);
-        //}
 
         [JwtAuthorize("ReadRole")]
         [HttpGet("readrole")]

@@ -1,8 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.DateTimes;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
+using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,11 +16,15 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
     {
         private readonly IMainContext _mainContext;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
+        private readonly FileConfiguration _file;
 
-        public DashboardQuery(IMainContext mainContext, IGregorianDateToPersian gregorianDateToPersian)
+        public DashboardQuery(IMainContext mainContext,
+            IGregorianDateToPersian gregorianDateToPersian,
+            IOptions<FileConfiguration> file)
         {
             _mainContext = mainContext;
             _gregorianDateToPersian = gregorianDateToPersian;
+            _file = file.Value; 
         }
 
         public GenericResultDto<DashboardQueryOutputDto> Get()
@@ -128,6 +135,15 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
                  .OrderBy(d => d.Label)
                  .ToList();
 
+                var allPosters = _mainContext.Assets.Where(p => p.Usage == AssetUsage.Poster);
+
+                var posters = allPosters.Select(p => new Posters
+                {
+                    AssetId = p.Id,
+                    AssetType = p.AssetType,
+                    Path = _file.ToUri(p.Path)
+                }).ToList();
+
                 var output = new DashboardQueryOutputDto
                 {
                     TotalSales = totalSales,
@@ -143,12 +159,14 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
                     TodaySales = todaySales,
                     WeekSalesChart = weekSales,
                     MonthSalesChart = monthSales,
-                    YearSalesChart = yearSales, 
+                    YearSalesChart = yearSales,
                     TopProductsChart = topSellingProducts.Select(p => new ChartDataPointDto
                     {
                         Label = p.ProductName,
                         Value = p.TotalSold
-                    }).ToList()
+                    }).ToList(),
+
+                    Posters = posters
                 };
 
                 return result.OperationSuccessful(output, "داده‌های داشبورد با موفقیت دریافت شد");
@@ -174,6 +192,8 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
         public int TotalProducts { get; set; }
         public int TotalUsers { get; set; }
         public decimal TotalStock { get; set; }
+
+        public List<Posters> Posters { get; set; }
 
         public List<TopProductDto> TopSellingProducts { get; set; }
 
@@ -207,5 +227,12 @@ namespace OnlineShopApi.Application.Services.Dashboard.Queries.Get
     {
         public string Label { get; set; }
         public decimal Value { get; set; }
+    }
+
+    public class Posters
+    {
+        public string AssetId { get; set; }
+        public Uri Path { get; set; }
+        public AssetType AssetType { get; set; }
     }
 }

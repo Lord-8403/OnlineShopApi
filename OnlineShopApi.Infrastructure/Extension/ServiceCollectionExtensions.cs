@@ -31,6 +31,7 @@ using OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComment;
 using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
 using OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.Dashboard.Queries.Get;
+using OnlineShopApi.Application.Services.HomePage.Commands.DeletePoster;
 using OnlineShopApi.Application.Services.HomePage.Queries.Get;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.RemovePermission;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.SetPermission;
@@ -126,6 +127,7 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IGetHomePageService, GetHomePageService>();
             services.AddScoped<IReadAllAssetsService, ReadAllAssetsService>();
             services.AddScoped<IGetHomePage, GetHomePage>();
+            services.AddScoped<IDeletePosterService, DeletePosterService>();
             services.AddScoped<IMongoDbContext, MongoDbContext>();
             services.AddScoped<IMainContext, MainContext>();
 

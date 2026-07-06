@@ -36,6 +36,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
+        [JwtAuthorize("ReadAllAssets")]
         [HttpGet("GetAll")]
         public IActionResult GetAll()
         {

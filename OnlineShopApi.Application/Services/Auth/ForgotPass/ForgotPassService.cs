@@ -22,7 +22,10 @@ namespace OnlineShopApi.Application.Services.Auth.ForgotPass
         {
             var result = new GenericResultDto();
 
-            var user = _mainContext.Users.SingleOrDefault(u => u.Id == model.UserId && !u.IsDeleted && u.IsActive);
+            var user = _mainContext.Users.SingleOrDefault(u => u.Name == model.UserName ||
+            u.Email == model.UserName &&
+            !u.IsDeleted &&
+            u.IsActive);
 
             if (user is null)
             {
@@ -42,7 +45,7 @@ namespace OnlineShopApi.Application.Services.Auth.ForgotPass
 
     public class ForgotPassInputDto
     {
-        public string UserId { get; set; }
+        public string UserName { get; set; }
         public string NewPass { get; set; }
     }
 }

@@ -1,5 +1,7 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.Extensions.Options;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
@@ -12,9 +14,12 @@ namespace OnlineShopApi.Application.Services.AssetServices.Queries.ReadAll
     public class ReadAllAssetsService : IReadAllAssetsService
     {
         private readonly IMainContext _mainContext;
-        public ReadAllAssetsService(IMainContext mainContext)
+        private readonly FileConfiguration _file;
+        public ReadAllAssetsService(IMainContext mainContext,
+            IOptions<FileConfiguration> file)
         {
             _mainContext = mainContext;
+            _file = file.Value;
         }
 
         public GenericResultDto<List<ReadAllAssetsDto>> AllAssets()
@@ -27,8 +32,8 @@ namespace OnlineShopApi.Application.Services.AssetServices.Queries.ReadAll
             {
                 AssetId = a.Id,
                 AssetType = a.AssetType,
-                Path = a.Path,
-                Usage = a.Usage,
+                Path = _file.ToUri(a.Path),
+                Usage = a.Usage
             }).ToList();
 
             return result.OperationSuccessful(query);
@@ -38,7 +43,7 @@ namespace OnlineShopApi.Application.Services.AssetServices.Queries.ReadAll
     public class ReadAllAssetsDto
     {
         public string AssetId { get; set; }
-        public string Path { get; set; }
+        public Uri Path { get; set; }
         public AssetType AssetType { get; set; }
         public AssetUsage Usage { get; set; }
     }

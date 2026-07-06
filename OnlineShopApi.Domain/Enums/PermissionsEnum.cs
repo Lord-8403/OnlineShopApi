@@ -48,6 +48,8 @@ namespace OnlineShopApi.Domain.Enums
         Displacement = 39,
         GetParents = 40,
         GetChildren = 41,
-        DeleteCategory = 42
+        DeleteCategory = 42,
+        ReadAllAssets = 43,
+        DeletePoster = 44
     }
 }

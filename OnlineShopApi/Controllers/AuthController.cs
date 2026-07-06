@@ -32,7 +32,6 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("Admin")]
         [HttpPost("Login")]
         public IActionResult Login([FromBody] LoginInputDto input)
         {

@@ -50,6 +50,8 @@ namespace OnlineShopApi.Domain.Enums
         GetChildren = 41,
         DeleteCategory = 42,
         ReadAllAssets = 43,
-        DeletePoster = 44
+        DeletePoster = 44,
+        UpdateOrderStatus = 45,
+        ReadAllOrders = 46
     }
 }

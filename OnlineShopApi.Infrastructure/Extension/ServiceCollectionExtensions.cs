@@ -12,9 +12,11 @@ using OnlineShopApi.Application.Services.CartServices.Commands.AddToCart;
 using OnlineShopApi.Application.Services.CartServices.Commands.ChangeQuantity;
 using OnlineShopApi.Application.Services.CartServices.Commands.Pay;
 using OnlineShopApi.Application.Services.CartServices.Commands.RemoveFromCart;
+using OnlineShopApi.Application.Services.CartServices.Commands.UpdateOrderStatus;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetPayStatus;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
+using OnlineShopApi.Application.Services.CartServices.Queries.ReadAllOrders;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Delete;
 using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
@@ -128,6 +130,8 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IReadAllAssetsService, ReadAllAssetsService>();
             services.AddScoped<IGetHomePage, GetHomePage>();
             services.AddScoped<IDeletePosterService, DeletePosterService>();
+            services.AddScoped<IUpdateOrderStatusService, UpdateOrderStatusService>();
+            services.AddScoped<IReadAllOrdersService, ReadAllOrdersService>();
             services.AddScoped<IMongoDbContext, MongoDbContext>();
             services.AddScoped<IMainContext, MainContext>();
 

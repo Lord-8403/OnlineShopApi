@@ -89,11 +89,13 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.Pay
                 var order = new Order
                 {
                     UserId = user.Id,
-                    Status = PayStatus.InProcess,
+                    Status = PayStatus.Start,
                     TotalAmount = 0
                 };
 
                 _mainContext.Orders.Add(order);
+
+                order.Status = PayStatus.InProcess;
 
                 var validCartItems = cartItems.Where(item => _mainContext.Products.Any(p => p.Id == item.ProductId && !p.IsDeleted && p.Entity >= item.Quantity)).ToList();
 
@@ -121,7 +123,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.Pay
                 }
 
                 order.TotalAmount = totalAmount;
-                order.Status = PayStatus.Finish;
+                order.Status = PayStatus.AwaitingStoreApproval;
 
                 cart.IsDeleted = true;
                 cart.DeletionTime = DateTime.Now;

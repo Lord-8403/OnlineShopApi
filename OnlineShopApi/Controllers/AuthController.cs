@@ -62,6 +62,12 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult AuthMe()
         {
             var userId = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized(new { message = "UserId not found in token" });
+            }
+
             var result = _me.AuthMe(userId);
             return Ok(result);
         }

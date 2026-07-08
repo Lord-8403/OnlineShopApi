@@ -36,10 +36,6 @@ public static class DbInitializer
             .Select(p => (int)p)
             .ToList();
 
-        //var allPermissions = context.Permissions
-        //    .Select(p => p.Id)
-        //    .ToList();
-
         var adminPermissions = permissions
             .Select(p => new RoleInPermission
             {
@@ -48,7 +44,7 @@ public static class DbInitializer
             })
             .ToList();
 
-        var filter = new List<int> { 2, 8, 16, 19, 20, 21, 22, 23, 24, 25, 29, 30, 31, 32, 34 };
+        var filter = new List<int> { 2, 8, 16, 19, 20, 21, 22, 23, 24, 25, 29, 30, 31, 32, 34, 48 };
 
         var userPermissions = filter
             .Select(p => new RoleInPermission

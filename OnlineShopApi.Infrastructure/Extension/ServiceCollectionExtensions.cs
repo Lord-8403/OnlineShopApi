@@ -8,6 +8,7 @@ using OnlineShopApi.Application.Services.Auth.ForgotPass;
 using OnlineShopApi.Application.Services.Auth.GetRefreshTokenService;
 using OnlineShopApi.Application.Services.Auth.Login;
 using OnlineShopApi.Application.Services.Auth.LogoutService;
+using OnlineShopApi.Application.Services.Auth.Me;
 using OnlineShopApi.Application.Services.CartServices.Commands.AddToCart;
 using OnlineShopApi.Application.Services.CartServices.Commands.ChangeQuantity;
 using OnlineShopApi.Application.Services.CartServices.Commands.Pay;
@@ -33,8 +34,10 @@ using OnlineShopApi.Application.Services.CommentServices.Commands.ReplyComment;
 using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
 using OnlineShopApi.Application.Services.CommentServices.Queries.ReadAll;
 using OnlineShopApi.Application.Services.Dashboard.Queries.Get;
+using OnlineShopApi.Application.Services.HomePage.Commands.Content;
 using OnlineShopApi.Application.Services.HomePage.Commands.DeletePoster;
 using OnlineShopApi.Application.Services.HomePage.Queries.Get;
+using OnlineShopApi.Application.Services.HomePage.Queries.GetContent;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.RemovePermission;
 using OnlineShopApi.Application.Services.PermissionServices.Commands.SetPermission;
 using OnlineShopApi.Application.Services.PermissionServices.Queries.ReadAll;
@@ -132,6 +135,9 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IDeletePosterService, DeletePosterService>();
             services.AddScoped<IUpdateOrderStatusService, UpdateOrderStatusService>();
             services.AddScoped<IReadAllOrdersService, ReadAllOrdersService>();
+            services.AddScoped<IContentService, ContentService>();
+            services.AddScoped<IMe, Me>();
+            services.AddScoped<IGetContentService, GetContentService>();
             services.AddScoped<IMongoDbContext, MongoDbContext>();
             services.AddScoped<IMainContext, MainContext>();
 

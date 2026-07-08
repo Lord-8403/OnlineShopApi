@@ -52,6 +52,8 @@ namespace OnlineShopApi.Domain.Enums
         ReadAllAssets = 43,
         DeletePoster = 44,
         UpdateOrderStatus = 45,
-        ReadAllOrders = 46
+        ReadAllOrders = 46,
+        SetContent = 47,
+        Me = 48
     }
 }

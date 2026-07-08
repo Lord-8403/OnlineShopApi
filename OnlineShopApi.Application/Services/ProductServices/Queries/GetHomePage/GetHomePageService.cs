@@ -4,6 +4,7 @@ using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Common.Pagination;
 using OnlineShopApi.Common.Upload;
+using OnlineShopApi.Domain.Enums;
 
 namespace OnlineShopApi.Application.Services.ProductServices.Queries.GetHomePage
 {
@@ -43,6 +44,38 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.GetHomePage
                 products = products.Where(p => p.Price <= filter.ToPrice);
 
             products = products.OrderByDescending(p => p.CreationTime);
+
+            switch (filter.OrderFilter)
+            {
+                case OrderFilterEnum.TopScore:
+                    products = products.OrderByDescending(p => p.AverageRating); break;
+
+                case OrderFilterEnum.LowScore:
+                    products = products.OrderBy(p => p.AverageRating); break;
+
+                case OrderFilterEnum.HighPrice:
+                    products = products.OrderByDescending(p => p.Price); break;
+
+                case OrderFilterEnum.LowPrice:
+                    products = products.OrderBy(p => p.AverageRating); break;
+
+                case OrderFilterEnum.TopSell:
+                    var topProductIds = _mainContext.OrderItems
+                        .Where(oi => !oi.IsDeleted && oi.Product != null && !oi.Product.IsDeleted)
+                        .GroupBy(oi => oi.ProductId)
+                        .Select(g => new { ProductId = g.Key, TotalSold = g.Sum(oi => oi.Quantity) })
+                        .OrderByDescending(x => x.TotalSold)
+                        .Select(x => x.ProductId)
+                        .ToList();
+
+                    products = products
+                        .Where(p => topProductIds.Contains(p.Id))
+                        .OrderBy(p => topProductIds.IndexOf(p.Id));
+                    break;
+
+                case OrderFilterEnum.Discount:
+                    products = products?.OrderByDescending (p => p.Discount); break;
+            }
 
             products = products.ToPaged(filter.PageNumber, filter.PageSize, out int RowsCount, out int PageStartRow);
 
@@ -99,6 +132,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.GetHomePage
     public class GetHomePageInputDto
     {
         public string? SearchText { get; set; }
+        public OrderFilterEnum OrderFilter { get; set; }
         public int? FromPrice { get; set; }
         public int? ToPrice { get; set; }
         public string? Category { get; set; }

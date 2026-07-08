@@ -105,7 +105,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("UpdateOrderStatus")]
         [HttpPut("UpdateOrderStatus")]
-        public IActionResult UpdateOrderStatus(UpdateOrderStatusInputDto model)
+        public IActionResult UpdateOrderStatus([FromBody] UpdateOrderStatusInputDto model)
         {
             var result = _updateOrderStatusService.UpdateOrderStatus(model);
             return Ok(result);
@@ -113,7 +113,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("ReadAllOrders")]
         [HttpGet("ReadAllOrders")]
-        public IActionResult ReadAllOrders(ReadAllOrdersInputDto model)
+        public IActionResult ReadAllOrders([FromQuery] ReadAllOrdersInputDto model)
         {
             var result = _readAllOrdersService.Orders(model);
             return Ok(result);

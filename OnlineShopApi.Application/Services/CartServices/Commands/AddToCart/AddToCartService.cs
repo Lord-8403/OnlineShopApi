@@ -79,7 +79,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
                 price = product.PADD;
             }
 
-            if (cartItem == null)
+            if (cartItem is null)
             {
                 cartItem = new CartItem
                 {

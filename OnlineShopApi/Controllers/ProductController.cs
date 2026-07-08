@@ -109,7 +109,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         }
 
         [HttpGet("GetProducts")]
-        public IActionResult GetProducts(GetHomePageInputDto filter)
+        public IActionResult GetProducts([FromQuery] GetHomePageInputDto filter)
         {
             var result = _getHomePageService.GetProducts(filter);
             return Ok(result);

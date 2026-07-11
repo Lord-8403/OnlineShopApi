@@ -41,7 +41,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("SetContent")]
         [HttpPost("Content")]
-        public IActionResult SetContent(ContentInputDto model)
+        public IActionResult SetContent([FromBody] ContentInputDto model)
         {
             var result = _contentService.Content(model);
             return Ok(result);

@@ -11,6 +11,11 @@ namespace OnlineShopApi.Application.Services.HomePage.Queries.GetContent
     public class GetContentService : IGetContentService
     {
         private readonly IMainContext _mainContext;
+        public GetContentService(IMainContext mainContext)
+        {
+            _mainContext = mainContext;
+        }
+
         public GenericResultDto<GetcontentDto> GetContent()
         {
             var result = new GenericResultDto<GetcontentDto>();

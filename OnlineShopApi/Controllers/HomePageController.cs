@@ -33,7 +33,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 
         [JwtAuthorize("DeletePoster")]
         [HttpDelete("DeletePoster")]
-        public IActionResult DeletePoster([FromBody] DeletePosterInputDto id)
+        public IActionResult DeletePoster([FromQuery] DeletePosterInputDto id)
         {
             var result = _deletePosterService.DeletePoster(id);
             return Ok(result);

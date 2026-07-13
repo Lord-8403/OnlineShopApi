@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using MongoDB.Bson.IO;
 using OnlineShopApi.Application.Extensions;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
@@ -10,35 +11,38 @@ using OnlineShopApi.Common.DateTimes;
 using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Persistence.Contexts;
 using System.Text;
-
-var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.Configure<FormOptions>(options =>
+try
 {
-    options.MultipartBodyLengthLimit = 104857600; // 100 مگابایت
-});
 
-builder.WebHost.ConfigureKestrel(options =>
-{
-    options.Limits.MaxRequestBodySize = 104857600; // 100 مگابایت
-});
 
-builder.Services.AddEndpointsApiExplorer();
+    var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddSwaggerGen(options =>
-{
-    options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+    builder.Services.Configure<FormOptions>(options =>
     {
-        Name = "Authorization",
-        Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
-        Scheme = "bearer",
-        BearerFormat = "JWT",
-        In = Microsoft.OpenApi.Models.ParameterLocation.Header,
-        Description = "Hiiiii"
+        options.MultipartBodyLengthLimit = 104857600; // 100 مگابایت
     });
 
-    options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+    builder.WebHost.ConfigureKestrel(options =>
     {
+        options.Limits.MaxRequestBodySize = 104857600; // 100 مگابایت
+    });
+
+    builder.Services.AddEndpointsApiExplorer();
+
+    builder.Services.AddSwaggerGen(options =>
+    {
+        options.AddSecurityDefinition("Bearer", new Microsoft.OpenApi.Models.OpenApiSecurityScheme
+        {
+            Name = "Authorization",
+            Type = Microsoft.OpenApi.Models.SecuritySchemeType.Http,
+            Scheme = "bearer",
+            BearerFormat = "JWT",
+            In = Microsoft.OpenApi.Models.ParameterLocation.Header,
+            Description = "Hiiiii"
+        });
+
+        options.AddSecurityRequirement(new Microsoft.OpenApi.Models.OpenApiSecurityRequirement
+        {
         {
             new Microsoft.OpenApi.Models.OpenApiSecurityScheme
             {
@@ -50,87 +54,93 @@ builder.Services.AddSwaggerGen(options =>
             },
             new string[] {}
         }
+        });
     });
-});
 
-builder.Services.Configure<FileConfiguration>(d =>
-{
-    d.Root = builder.Environment.WebRootPath;
-});
-
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-builder.Services.AddDbContext<MainContext>(option =>
-{
-    option.UseSqlServer(builder.Configuration.GetConnectionString("MainConnectionString"));
-});
-
-var mongoConnectionString = builder.Configuration.GetConnectionString("MongoConnectionString");
-var mongoDatabaseName = builder.Configuration["MongoDbSettings:DatabaseName"];
-
-builder.Services.AddDbContext<MongoDbContext>(options =>
-    options.UseMongoDB(mongoConnectionString, mongoDatabaseName));
-
-builder.Services.AddMemoryCache();
-
-builder.Services.AddApplicationServices();
-
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowAll", policy =>
+    builder.Services.Configure<FileConfiguration>(d =>
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
+        d.Root = builder.Environment.WebRootPath;
     });
-});
 
-var jwtSettings = builder.Configuration.GetSection("Jwt");
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
+    builder.Services.AddControllers();
+
+    builder.Services.AddOpenApi();
+
+    builder.Services.AddDbContext<MainContext>(option =>
     {
-        options.TokenValidationParameters = new TokenValidationParameters
+        option.UseSqlServer(builder.Configuration.GetConnectionString("MainConnectionString"));
+    });
+
+    var mongoConnectionString = builder.Configuration.GetConnectionString("MongoConnectionString");
+    var mongoDatabaseName = builder.Configuration["MongoDbSettings:DatabaseName"];
+
+    builder.Services.AddDbContext<MongoDbContext>(options =>
+        options.UseMongoDB(mongoConnectionString, mongoDatabaseName));
+
+    builder.Services.AddMemoryCache();
+
+    builder.Services.AddApplicationServices();
+
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("AllowAll", policy =>
         {
-            ValidateIssuer = true,
-            ValidIssuer = jwtSettings["Issuer"],
-            ValidateAudience = true,
-            ValidAudience = jwtSettings["Audience"],
-            ValidateLifetime = true,
-            ValidateIssuerSigningKey = true,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"]))
-        };
+            policy.AllowAnyOrigin()
+                  .AllowAnyMethod()
+                  .AllowAnyHeader();
+        });
     });
 
-var app = builder.Build();
+    var jwtSettings = builder.Configuration.GetSection("Jwt");
+    builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer(options =>
+        {
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = jwtSettings["Issuer"],
+                ValidateAudience = true,
+                ValidAudience = jwtSettings["Audience"],
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"]))
+            };
+        });
 
-DbInitializer.Seed(app.Services);
+    var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    //app.MapOpenApi();
-    app.UseSwagger();
-    app.UseSwaggerUI();
+    DbInitializer.Seed(app.Services);
+
+    // Configure the HTTP request pipeline.
+    if (app.Environment.IsDevelopment())
+    {
+        //app.MapOpenApi();
+        app.UseSwagger();
+        app.UseSwaggerUI();
+    }
+
+    app.MapGet("/", context =>
+    {
+        context.Response.Redirect("/swagger");
+        return Task.CompletedTask;
+    });
+
+    app.UseCors("AllowAll");
+
+    //app.UseHttpsRedirection();
+
+    app.UseStaticFiles();
+
+    app.UseAuthentication();
+
+    app.UseAuthorization();
+
+    app.MapControllers();
+
+    app.Run();
 }
-
-app.MapGet("/", context =>
+catch (Exception ex)
 {
-    context.Response.Redirect("/swagger");
-    return Task.CompletedTask;
-});
-
-app.UseCors("AllowAll");
-
-//app.UseHttpsRedirection();
-
-app.UseStaticFiles();
-
-app.UseAuthentication();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
+    var logPath = Path.Combine(AppContext.BaseDirectory, "startup-error.log");
+    File.WriteAllText(logPath, $"{DateTime.Now}\n{ex.Message}\n{ex.StackTrace}");
+}

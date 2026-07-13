@@ -3,6 +3,7 @@ using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.Auth.ForgotPass;
 using OnlineShopApi.Application.Services.Auth.Login;
 using OnlineShopApi.Application.Services.Auth.LogoutService;
+using OnlineShopApi.Application.Services.Auth.SignUp;
 using System.Security.Claims;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
@@ -16,17 +17,20 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly ILogoutService _logoutService;
         private readonly IForgotPassService _forgotPassService;
         private readonly IMe _me;
+        private readonly ISignUpService _signUpService;
         public AuthController(IGetRefreshToken getRefreshToken,
             ILoginService loginService,
             ILogoutService logoutService,
             IForgotPassService forgotPassService,
-            IMe me)
+            IMe me,
+            ISignUpService signUpService)
         {
             _getRefreshToken = getRefreshToken;
             _loginService = loginService;
             _logoutService = logoutService;
             _forgotPassService = forgotPassService;
             _me = me;
+            _signUpService = signUpService;
         }
 
         [HttpPost("GetRefreshToken")]
@@ -69,6 +73,13 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             }
 
             var result = _me.AuthMe(userId);
+            return Ok(result);
+        }
+
+        [HttpPost("SignUp")]
+        public IActionResult SignUp(SignUpInputDto model)
+        {
+            var result = _signUpService.SignUp(model);
             return Ok(result);
         }
     }

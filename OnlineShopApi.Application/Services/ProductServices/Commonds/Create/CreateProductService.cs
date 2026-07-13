@@ -36,6 +36,8 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Create
                 return operationResult.OperationFailed("This name is already existed!!!!!!!!!!!!");
             }
 
+            bool nullAssetId = string.IsNullOrWhiteSpace(input.AssetId);
+
             var newProduct = new Product
             {
                 Name = input.Name,
@@ -44,7 +46,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Create
                 Entity = input.Entity,
                 IsPublished = input.IsPublished,
                 CategoryId = input.CategoryId,
-                AssetId = input.AssetId,
+                AssetId = nullAssetId ? null : input.AssetId,
                 CategoryName = category.Name
             };
 

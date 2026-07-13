@@ -9,6 +9,7 @@ using OnlineShopApi.Application.Services.Auth.GetRefreshTokenService;
 using OnlineShopApi.Application.Services.Auth.Login;
 using OnlineShopApi.Application.Services.Auth.LogoutService;
 using OnlineShopApi.Application.Services.Auth.Me;
+using OnlineShopApi.Application.Services.Auth.SignUp;
 using OnlineShopApi.Application.Services.CartServices.Commands.AddToCart;
 using OnlineShopApi.Application.Services.CartServices.Commands.ChangeQuantity;
 using OnlineShopApi.Application.Services.CartServices.Commands.Pay;
@@ -138,6 +139,7 @@ namespace OnlineShopApi.Application.Extensions
             services.AddScoped<IContentService, ContentService>();
             services.AddScoped<IMe, Me>();
             services.AddScoped<IGetContentService, GetContentService>();
+            services.AddScoped<ISignUpService, SignUpService>();
             services.AddScoped<IMongoDbContext, MongoDbContext>();
             services.AddScoped<IMainContext, MainContext>();
 

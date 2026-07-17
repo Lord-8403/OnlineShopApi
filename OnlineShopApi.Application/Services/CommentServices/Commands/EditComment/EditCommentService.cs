@@ -8,10 +8,12 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.EditCommen
     public class EditCommentService : IEditCommentService
     {
         private readonly IMongoDbContext _mongoContext;
-
-        public EditCommentService(IMongoDbContext mongoContext)
+        private readonly IMainContext _mainContext;
+        public EditCommentService(IMongoDbContext mongoContext,
+            IMainContext mainContext)
         {
             _mongoContext = mongoContext;
+            _mainContext = mainContext;
         }
 
         public GenericResultDto EditComment(EditCommentInputDto model)
@@ -28,12 +30,26 @@ namespace OnlineShopApi.Application.Services.CommentServices.Commands.EditCommen
                 existingComment.Rate = model.Score;
                 existingComment.Updatetime = DateTime.Now;
 
+                var existProduct = _mainContext.Products.SingleOrDefault(p => p.Id == existingComment.ProductId
+                 && !p.IsDeleted
+                 && p.IsPublished);
+
+                var AllRatings = _mongoContext.Comments
+                .Where(c => c.ProductId == existProduct.Id)
+                .Select(c => (double)c.Rate)
+                .ToList();
+
+                var NewAverage = AllRatings.Any() ? AllRatings.Average() : model.Score;
+
+                existProduct.AverageRating = NewAverage;
+
+                _mainContext.Products.Update(existProduct);
                 _mongoContext.Comments.Update(existingComment);
                 _mongoContext.SaveChanges();
 
                 return result.OperationSuccessful("تغییرات با موفقیت ذخیره شد");
             }
-
+            
             // پیدا کردن Reply با استفاده از شناسه کامنت والد
             var parentComment = _mongoContext.Comments.FirstOrDefault(c => c.Replies.Any(r => r.ReplyId == model.CommentId && r.UserId == model.UserId));
 

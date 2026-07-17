@@ -55,7 +55,9 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.ReadAllOrders
                 OrderId = o.Id,
                 TotalAmount = o.TotalAmount,
                 CreationTime = o.CreationTime,
-                Status = o.Status
+                Status = o.Status,
+                PageStartRow = PageStartRow,
+                RowsCount = RowsCount
             }).ToList();
 
             return result.OperationSuccessful(query);
@@ -79,5 +81,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.ReadAllOrders
         public decimal TotalAmount { get; set; }
         public PayStatus Status { get; set; }
         public DateTime CreationTime { get; set; }
+        public int RowsCount { get; set; }
+        public int PageStartRow { get; set; }
     }
 }

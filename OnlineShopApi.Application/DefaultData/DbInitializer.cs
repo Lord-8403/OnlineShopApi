@@ -91,6 +91,30 @@ public static class DbInitializer
         context.UserInRoles.Add(arsamUserInRole);
         context.Users.Add(erfan);
         context.Users.Add(arsam);
+
+        var newCate = new Category
+        {
+            Name = "Cate1"
+        };
+
+        context.Categories.Add(newCate);
+
+        for (int i = 0; i < 50; i++)
+        {
+            var newProduct = new Product
+            {
+                Name = $"Product{i}",
+                IsPublished = true,
+                Price = 10000,
+                Description = $"Description {i}",
+                Entity = i,
+                CategoryId = newCate.Id,
+                CategoryName = newCate.Name
+            };
+
+            context.Products.Add(newProduct);
+        }
+
         context.SaveChanges();
     }
 }

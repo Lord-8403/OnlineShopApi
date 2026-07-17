@@ -9,13 +9,11 @@ namespace OnlineShopApi.Persistence.Contexts
     {
         public MainContext CreateDbContext(string[] args)
         {
-            //var basePath = Path.Combine(Directory.GetCurrentDirectory(), "..", "OnlineShopApi.Presentation");
-
             var basePath = Directory.GetCurrentDirectory();
 
             var configuration = new ConfigurationBuilder()
                 .SetBasePath(basePath)
-                .AddJsonFile("appsettings.Arsam.json")  // ✅ نام فایل سفارشی تو
+                .AddJsonFile("appsettings.Arsam.json")  // نام فایل سفارشی تو
                 .Build();
 
             var optionsBuilder = new DbContextOptionsBuilder<MainContext>();

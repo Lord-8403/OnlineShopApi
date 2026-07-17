@@ -25,7 +25,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.GetHomePage
             var products = _mainContext.Products
                 .Include(p => p.Asset)
                 .Include(p => p.Category)
-                .Where(p => p.IsPublished)
+                .Where(p => p.IsPublished && !p.IsDeleted)
                 .AsQueryable();
 
             var minPrice = products.Any() ? products.Min(p => p.Price) : 0;

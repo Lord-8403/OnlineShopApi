@@ -12,7 +12,7 @@ using OnlineShopApi.Persistence.Contexts;
 namespace OnlineShopApi.Persistence.Migrations
 {
     [DbContext(typeof(MainContext))]
-    [Migration("20260604110247_Init")]
+    [Migration("20260719221357_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -110,6 +110,9 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Path")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("ProductId")
                         .HasColumnType("nvarchar(450)");
 
@@ -138,7 +141,6 @@ namespace OnlineShopApi.Persistence.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<string>("AssetId")
-                        .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<DateTime>("CreationTime")
@@ -169,6 +171,40 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.HasIndex("AssetId");
 
                     b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.HomeContents", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Icon")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HomeContents");
                 });
 
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.Order", b =>
@@ -393,6 +429,56 @@ namespace OnlineShopApi.Persistence.Migrations
                     b.ToTable("RoleInPermissions");
                 });
 
+            modelBuilder.Entity("OnlineShopApi.Domain.Entities.SocialAddress", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Aparat")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("CreationTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DeletionTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Instagram")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsDeleted")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LinkedIn")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Telegram")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Twitter")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Whatsapp")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Youtube")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SocialAddresses");
+                });
+
             modelBuilder.Entity("OnlineShopApi.Domain.Entities.User", b =>
                 {
                     b.Property<string>("Id")
@@ -498,9 +584,7 @@ namespace OnlineShopApi.Persistence.Migrations
                 {
                     b.HasOne("OnlineShopApi.Domain.Entities.Asset", "Asset")
                         .WithMany()
-                        .HasForeignKey("AssetId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("AssetId");
 
                     b.Navigation("Asset");
                 });

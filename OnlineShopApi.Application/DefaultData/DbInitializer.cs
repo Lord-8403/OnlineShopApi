@@ -94,7 +94,9 @@ public static class DbInitializer
 
         var newCate = new Category
         {
-            Name = "Cate1"
+            ParentId = "",
+            Name = "Cate1",
+            Description = "description"
         };
 
         context.Categories.Add(newCate);

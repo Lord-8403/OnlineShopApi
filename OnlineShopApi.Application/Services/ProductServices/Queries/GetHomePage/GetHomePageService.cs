@@ -44,50 +44,38 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.GetHomePage
             if (filter.ToPrice.HasValue)
                 products = products.Where(p => p.Price <= filter.ToPrice);
 
+            products = products.OrderByDescending(p => p.CreationTime);
+
             switch (filter.OrderFilter)
             {
                 case OrderFilterEnum.TopScore:
-                    products = products.OrderByDescending(p => p.AverageRating);
-                    break;
+                    products = products.OrderByDescending(p => p.AverageRating); break;
 
                 case OrderFilterEnum.LowScore:
-                    products = products.OrderBy(p => p.AverageRating);
-                    break;
+                    products = products.OrderBy(p => p.AverageRating); break;
 
                 case OrderFilterEnum.HighPrice:
-                    products = products.OrderByDescending(p => p.Price);
-                    break;
+                    products = products.OrderByDescending(p => p.Price); break;
 
                 case OrderFilterEnum.LowPrice:
-                    products = products.OrderBy(p => p.Price);
-                    break;
+                    products = products.OrderBy(p => p.AverageRating); break;
 
                 case OrderFilterEnum.TopSell:
-                    var soldData = _mainContext.OrderItems
+                    var topProductIds = _mainContext.OrderItems
                         .Where(oi => !oi.IsDeleted && oi.Product != null && !oi.Product.IsDeleted)
                         .GroupBy(oi => oi.ProductId)
-                        .Select(g => new
-                        {
-                            ProductId = g.Key,
-                            TotalSold = g.Sum(oi => oi.Quantity)
-                        });
+                        .Select(g => new { ProductId = g.Key, TotalSold = g.Sum(oi => oi.Quantity) })
+                        .OrderByDescending(x => x.TotalSold)
+                        .Select(x => x.ProductId)
+                        .ToList();
 
                     products = products
-                        .Join(soldData,
-                            p => p.Id,
-                            s => s.ProductId,
-                            (p, s) => new { Product = p, s.TotalSold })
-                        .OrderByDescending(x => x.TotalSold)
-                        .Select(x => x.Product);
+                        .Where(p => topProductIds.Contains(p.Id))
+                        .OrderBy(p => topProductIds.IndexOf(p.Id));
                     break;
 
                 case OrderFilterEnum.Discount:
-                    products = products.OrderByDescending(p => p.Discount);
-                    break;
-
-                default:
-                    products = products.OrderByDescending(p => p.CreationTime);
-                    break;
+                    products = products?.OrderByDescending (p => p.Discount); break;
             }
 
             products = products.ToPaged(filter.PageNumber, filter.PageSize, out int RowsCount, out int PageStartRow);

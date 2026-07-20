@@ -26,7 +26,7 @@ jobs:
       run: dotnet build --configuration Release --no-restore
 
     - name: Publish project
-      run: dotnet publish ./OnlineShopApi/OnlineShopApi.csproj -c Release -o publish
+      run: dotnet publish ./OnlineShopApi/OnlineShopApi.Presentation.AdminPanel.csproj -c Release -o publish
 
     - name: Deploy via FTP
       uses: SamKirkland/FTP-Deploy-Action@v4.3.5

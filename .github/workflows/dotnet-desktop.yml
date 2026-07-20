@@ -37,4 +37,4 @@ jobs:
         local-dir: publish/
         server-dir: /Back.Eaonlineshop.ir/ 
         protocol: ftps 
-        port: 21 
+        port: 990

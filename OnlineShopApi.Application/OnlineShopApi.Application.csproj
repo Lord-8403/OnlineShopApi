@@ -7,6 +7,15 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Services\AssetServices\x\**" />
+    <Compile Remove="Services\Asset\**" />
+    <EmbeddedResource Remove="Services\AssetServices\x\**" />
+    <EmbeddedResource Remove="Services\Asset\**" />
+    <None Remove="Services\AssetServices\x\**" />
+    <None Remove="Services\Asset\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.9" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="9.0.9">
@@ -18,14 +27,11 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="9.0.6" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\OnlineShopApi.Domain\OnlineShopApi.Domain.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Services\Dashbord\Queries\NewFolder\" />
   </ItemGroup>
 
 </Project>

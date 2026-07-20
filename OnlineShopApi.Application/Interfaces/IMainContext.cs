@@ -21,6 +21,9 @@ namespace OnlineShopApi.Application.Interfaces
         public DbSet<OrderItem> OrderItems { get; set; }
         public DbSet<Permission> Permissions { get; set; }
         public DbSet<RoleInPermission> RoleInPermissions { get; set; }
+        public DbSet<Asset> Assets { get; set; }
+        public DbSet<SocialAddress> SocialAddresses { get; set; }
+        public DbSet<HomeContents> HomeContents { get; set; }
         int SaveChanges();
     }
 }

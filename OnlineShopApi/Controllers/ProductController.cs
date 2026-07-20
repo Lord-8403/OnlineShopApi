@@ -1,13 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopApi.Application.Interfaces;
-using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
-using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
-using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Create;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Update;
+using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
+using OnlineShopApi.Application.Services.ProductServices.Queries.GetHomePage;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
-using OnlineShopApi.Common.Security;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 {
@@ -20,35 +20,32 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IDeleteProductService _deleteProductService;
         private readonly IIsPublishedUpdateProductService _isPublishedUpdateProductService;
         private readonly IUpdateProductService _updateProductService;
-        private readonly ICategoryService _createCategoryService;
         private readonly IUpdateProductEntityService _updateProductEntityService;
         private readonly IGetProductService _getProductService;
-        private readonly IReadCategoryService _readCategoryService;
-        private readonly IEditCategoryService _editCategoryService;
+        private readonly IDefineDiscountService _defineDiscountService;
+        private readonly IGetHomePageService _getHomePageService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
             IIsPublishedUpdateProductService isPublishedUpdateProductService,
             IUpdateProductService updateProductService,
-            ICategoryService createCategoryService,
             IUpdateProductEntityService updateProductEntityService,
             IGetProductService getProductService,
-            IReadCategoryService readCategoryService,
-            IEditCategoryService editCategoryService)
+            IDefineDiscountService defineDiscountService,
+            IGetHomePageService getHomePageService)
         {
             _createProductService = createProductService;
             _readProductService = readProductService;
             _deleteProductService = deleteProductService;
             _isPublishedUpdateProductService = isPublishedUpdateProductService;
             _updateProductService = updateProductService;
-            _createCategoryService = createCategoryService;
             _updateProductEntityService = updateProductEntityService;
             _getProductService = getProductService;
-            _readCategoryService = readCategoryService;
-            _editCategoryService = editCategoryService;
+            _defineDiscountService = defineDiscountService;
+            _getHomePageService = getHomePageService;
         }
 
-        //[JwtAuthorize("CreateProduct")]
+        [JwtAuthorize("CreateProduct")]
         [HttpPost("Create")]
         public IActionResult Create([FromBody] CreateProductInputDto model)
         {
@@ -56,7 +53,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("ReadProduct")]
+        [JwtAuthorize("ReadProduct")]
         [HttpGet("ReadAll")]
         public IActionResult ReadAll([FromQuery] ReadProductInputDto model)
         {
@@ -64,7 +61,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(users);
         }
 
-        //[JwtAuthorize("DeleteProduct")]
+        [JwtAuthorize("DeleteProduct")]
         [HttpDelete("Delete")]
         public IActionResult Delete([FromQuery] DeleteProductInputDto ProductId)
         {
@@ -72,7 +69,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("UpdateProduct")]
+        [JwtAuthorize("UpdateProduct")]
         [HttpPut("UpdateIsPublished")]
         public IActionResult UpdateIsPublished([FromBody] IsPublishedUpdateProductInputDto input)
         {
@@ -80,7 +77,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("UpdateProduct")]
+        [JwtAuthorize("UpdateProduct")]
         [HttpPut("Update")]
         public IActionResult Update([FromBody] UpdateProductInputDto model)
         {
@@ -88,15 +85,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("CreateCategory")]
-        [HttpPost("CreateCategory")]
-        public IActionResult CreateCategory([FromBody] CreateCategoryInputDto input)
-        {
-            var result = _createCategoryService.CreateCategory(input);
-            return Ok(result);
-        }
-
-        //[JwtAuthorize("UpdateProduct")]
+        [JwtAuthorize("UpdateProduct")]
         [HttpPut("UpdateEntity")]
         public IActionResult UpdateEntity([FromBody] UpdateProductEntityInputDto model)
         {
@@ -111,18 +100,18 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        [HttpGet("ReadCategories")]
-        public IActionResult ReadCategories()
+        [JwtAuthorize("DefineDiscount")]
+        [HttpPost("DefineDiscount")]
+        public IActionResult DefineDiscount([FromBody] DefineDiscountInputDto model)
         {
-            var result = _readCategoryService.RaedCategories();
+            var result = _defineDiscountService.Define(model);
             return Ok(result);
         }
 
-        //[JwtAuthorize("UpdateCategory")]
-        [HttpPut("UpdateCategory")]
-        public IActionResult UpdateCategory([FromQuery] EditCategoryInputDto model)
+        [HttpGet("GetProducts")]
+        public IActionResult GetProducts([FromQuery] GetHomePageInputDto filter)
         {
-            var result = _editCategoryService.EditCategory(model);
+            var result = _getHomePageService.GetProducts(filter);
             return Ok(result);
         }
     }

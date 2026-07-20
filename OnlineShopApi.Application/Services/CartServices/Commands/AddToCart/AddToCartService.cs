@@ -1,6 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Abstractions;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Common.Upload;
 using OnlineShopApi.Domain.Entities;
 
 namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
@@ -8,10 +11,12 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
     public class AddToCartService : IAddToCartService
     {
         private readonly IMainContext _context;
-
-        public AddToCartService(IMainContext context)
+        private readonly FileConfiguration _file;
+        public AddToCartService(IMainContext context,
+            IOptions<FileConfiguration> file)
         {
             _context = context;
+            _file = file.Value;
         }
 
         public GenericResultDto AddToCart(AddToCartInputDto model)
@@ -33,7 +38,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
 
             var cart = _context.Carts.SingleOrDefault(c => c.UserId == model.UserId);
 
-            if (cart == null)
+            if (cart is null)
             {
                 cart = new Cart
                 {
@@ -48,7 +53,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
                 cart.IsDeleted = false;
             }
 
-            var product = _context.Products.SingleOrDefault(p => p.Id.Equals(model.ProductId) && !p.IsDeleted);
+            var product = _context.Products.Include(a => a.Asset).SingleOrDefault(p => p.Id.Equals(model.ProductId) && !p.IsDeleted);
 
             if (product is null)
             {
@@ -67,15 +72,23 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.AddToCart
 
             var cartItem = _context.CartItems.SingleOrDefault(s => s.ProductId == model.ProductId && !s.IsDeleted && s.CartId == cart.Id);
 
-            if (cartItem == null)
+            decimal price = product.Price;
+
+            if (product.PADD != product.Price && product.Discount != 0)
+            {
+                price = product.PADD;
+            }
+
+            if (cartItem is null)
             {
                 cartItem = new CartItem
                 {
                     CartId = cart.Id,
                     ProductId = product.Id,
                     Quantity = model.Quantity,
-                    UnitPrice = product.Price,
+                    UnitPrice = price,
                     ProductName = product.Name,
+                    Path = product.Asset != null ? _file.ToUri(product.Asset.Path) : null
                 };
 
                 _context.CartItems.Add(cartItem);

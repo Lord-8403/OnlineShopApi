@@ -1,8 +1,12 @@
-﻿namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Update
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace OnlineShopApi.Application.Services.ProductServices.Commonds.Update
 {
     public class IsPublishedUpdateProductInputDto
     {
-        public string? Id { get; set; }
+        [Required(ErrorMessage = "شناسه محصول الزامی است")]
+        [MaxLength(50, ErrorMessage = "شناسه محصول حداکثر 50 کاراکتر می‌تواند باشد")]
+        public string Id { get; set; }
         public bool IsPublished { get; set; }
     }
 }

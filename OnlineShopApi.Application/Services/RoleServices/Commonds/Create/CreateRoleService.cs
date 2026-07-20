@@ -20,6 +20,7 @@ namespace OnlineShopApi.Application.Services.RoleServices.Commonds.Create
         public GenericResultDto CreateRole(CreateRoleInputDto role)
         {
             var operationResult = new GenericResultDto();
+
             var isExist = _mainContext.Roles.SingleOrDefault(s => s.RoleName == role.RoleName);
 
             if (isExist is not null)
@@ -29,7 +30,8 @@ namespace OnlineShopApi.Application.Services.RoleServices.Commonds.Create
 
             var newRole = new Role
             {
-                RoleName = role.RoleName
+                RoleName = role.RoleName,
+                IsAdmin = role.IsAdmin
             };
 
             _mainContext.Roles.Add(newRole);

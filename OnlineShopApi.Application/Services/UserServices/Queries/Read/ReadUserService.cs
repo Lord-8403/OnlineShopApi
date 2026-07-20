@@ -24,34 +24,48 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
 
         public ReadUserOutputDto ReadUser(ReadUserInputDto model)
         {
-            var users = _mainContext.Users.Where(s => !s.IsDeleted);
+            var users = _mainContext.Users.AsQueryable();
 
             if (!string.IsNullOrEmpty(model.SearchName))
             {
-                users = users.Where(s => s.Name.Contains(model.SearchName) || s.Email.Contains(model.SearchName)).AsQueryable();
+                users = users.Where(s => s.Name.Contains(model.SearchName) || s.Email.Contains(model.SearchName));
             }
 
             if (!string.IsNullOrEmpty(model.SearchRole))
             {
-                users = users.Where(s => s.Role.Contains(model.SearchRole)).AsQueryable();
+                var role = _mainContext.Roles.SingleOrDefault(r => r.Id == model.SearchRole);
+                if (role is not null)
+                {
+                    users = users.Where(s => s.Role == role.RoleName);
+                }
             }
 
-            var FromDateTime = model.FromDateTime.ToGregorainDateTime();
+            if (model.IsDeleted)
+            {
+                users = users.Where(u => u.IsDeleted);
+            }
+            else
+            {
+                users = users.Where(u => !u.IsDeleted);
+            }
+
+            var FromDateTime = model.FromDateTime.ToGregorianDateTime();
 
             if (FromDateTime.IsSuccess)
             {
                 users = users.Where(v => v.CreationTime > FromDateTime.Model);
             }
 
-            var ToDateTime = model.ToDateTime.ToGregorainDateTime();
+            var ToDateTime = model.ToDateTime.ToGregorianDateTime();
 
             if (ToDateTime.IsSuccess)
             {
                 users = users.Where(v => v.CreationTime < ToDateTime.Model);
             }
 
-            users = users.ToPaged(model.PageNumber, model.PageSize, out int RowsCount, out int PageStartRow);
             users = users.OrderByDescending(p => p.CreationTime);
+
+            users = users.ToPaged(model.PageNumber, model.PageSize, out int RowsCount, out int PageStartRow);
 
             var result = users.Select(u => new ReadUserDto
             {
@@ -59,7 +73,8 @@ namespace OnlineShopApi.Application.Services.UserServices.Queries.Read
                 Name = u.Name,
                 Email = u.Email,
                 Phone = u.Phone,
-                Role = u.Role,
+                RoleName = u.Role,
+                //RoleId = u.UserInRole.RoleId,
                 CreationTime = _gregorianDateToPersian.ToPersianDateTime(u.CreationTime),
             }).ToList();
 

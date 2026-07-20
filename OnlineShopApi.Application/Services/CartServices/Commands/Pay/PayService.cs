@@ -3,6 +3,7 @@ using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.UserServices.Queries.Read;
 using OnlineShopApi.Domain.Entities;
+using OnlineShopApi.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -39,7 +40,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.Pay
                     return operationResult.OperationFailed("سبد خرید پیدا نشد.");
                 }
 
-                int totalAmount = 0;
+                decimal totalAmount = 0;
 
                 var cartItems = _mainContext.CartItems.Where(s => s.CartId.Equals(cart.Id) && !s.IsDeleted).ToList();
 
@@ -70,6 +71,16 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.Pay
                     }
                 }
 
+                if (isNotExistProducts > 0)
+                {
+                    return operationResult.OperationFailed($"{isNotExistProducts} کالا موجود نبود");
+                }
+
+                if (productEntities > 0)
+                {
+                    return operationResult.OperationFailed($"{productEntities} کالا تعداد کافی نداشت");
+                }
+
                 if (!cartItems.Any())
                 {
                     return operationResult.OperationFailed("هیچ کالای قابل خریدی در سبد وجود ندارد");
@@ -78,11 +89,13 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.Pay
                 var order = new Order
                 {
                     UserId = user.Id,
-                    Status = "در حال پردازش",
+                    Status = PayStatus.Start,
                     TotalAmount = 0
                 };
 
                 _mainContext.Orders.Add(order);
+
+                order.Status = PayStatus.InProcess;
 
                 var validCartItems = cartItems.Where(item => _mainContext.Products.Any(p => p.Id == item.ProductId && !p.IsDeleted && p.Entity >= item.Quantity)).ToList();
 
@@ -101,6 +114,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.Pay
                         OrderId = order.Id,
                         ProductId = item.ProductId,
                         Quantity = item.Quantity,
+                        ProductName = product.Name,
                         UnitPrice = item.UnitPrice
                     };
 
@@ -109,7 +123,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.Pay
                 }
 
                 order.TotalAmount = totalAmount;
-                order.Status = "نهایی شده";
+                order.Status = PayStatus.AwaitingStoreApproval;
 
                 cart.IsDeleted = true;
                 cart.DeletionTime = DateTime.Now;
@@ -118,16 +132,6 @@ namespace OnlineShopApi.Application.Services.CartServices.Commands.Pay
                 _mainContext.Carts.Update(cart);
 
                 _mainContext.SaveChanges();
-
-                if (isNotExistProducts > 0)
-                {
-                    return operationResult.OperationSuccessful($"{isNotExistProducts} کالا موجود نبود\nپرداخت با موفقیت انجام شد. مبلغ کل: {totalAmount}");
-                }
-
-                if (productEntities > 0)
-                {
-                    return operationResult.OperationSuccessful($"{productEntities} کالا تعداد کافی نداشتند\nپرداخت با موفقیت انجام شد. مبلغ کل: {totalAmount}");
-                }
 
                 return operationResult.OperationSuccessful($"پرداخت با موفقیت انجام شد. مبلغ کل: {totalAmount}");
             }

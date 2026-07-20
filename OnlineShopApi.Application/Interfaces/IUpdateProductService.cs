@@ -1,5 +1,5 @@
 ﻿using OnlineShop.Common.GenericDtos;
-using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
+using OnlineShopApi.Application.Services.ProductServices.Commands.Update;
 using System;
 using System.Collections.Generic;
 using System.Linq;

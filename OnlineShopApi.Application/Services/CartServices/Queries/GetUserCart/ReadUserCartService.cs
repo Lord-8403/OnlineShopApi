@@ -1,6 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Common.Upload;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,9 +14,12 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart
     public class ReadUserCartService : IReadUserCartService
     {
         private readonly IMainContext _mainContext;
-        public ReadUserCartService(IMainContext mainContext)
+        private readonly FileConfiguration _file;
+        public ReadUserCartService(IMainContext mainContext,
+            IOptions<FileConfiguration> file)
         {
             _mainContext = mainContext;
+            _file = file.Value;
         }
 
         public ReadUserCartOutputDto ReadUserCart(ReadUserCartInputDto id)
@@ -41,7 +46,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart
                 };
             }
 
-            var CartItems = _mainContext.CartItems.Where(s => s.CartId == cartExist.Id && !s.IsDeleted).AsQueryable();
+            var CartItems = _mainContext.CartItems.Where(s => s.CartId == cartExist.Id && !s.IsDeleted).AsQueryable().ToList();
 
             if (!CartItems.Any())
             {
@@ -52,19 +57,22 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart
                 };
             }
 
-            int totalAmount = 0;
+            decimal totalAmount = 0;
 
             foreach (var item in CartItems)
             {
                 totalAmount += item.UnitPrice * item.Quantity;
             }
 
+            //decimal totalAmount = CartItems.Sum(i => i.UnitPrice * i.Quantity);
+
             var result = CartItems.Select(p => new ReadUserCartDto
             {
-                productId = p.ProductId,
+                ProductId = p.ProductId,
                 ProductName = p.ProductName,
                 ProductPrice = p.UnitPrice,
                 Quantity = p.Quantity,
+                Path = p.Path != null ? p.Path : null,
                 CartItemId = p.Id
             }).ToList();
 

@@ -17,7 +17,7 @@ namespace OnlineShopApi.Domain.Entities
         public BaseEntity()
         {
             Id = GuidGenerator.GetNewGuId();
-            CreationTime = DateTime.Now;
+            CreationTime = DateTime.UtcNow;
             IsActive = true;
             IsDeleted = false;
         }

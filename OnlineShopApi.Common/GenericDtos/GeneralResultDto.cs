@@ -32,11 +32,10 @@ namespace OnlineShop.Common.GenericDtos
         public string? Message { get; set; }
         public string? AccessToken { get; set; }
 
-        public AuthenticationResultDto OperationFailed(string accessToken, string message = "Error")
+        public AuthenticationResultDto OperationFailed(string message = "Error")
         {
             IsSuccess = false;
             Message = message;
-            AccessToken = accessToken;
             return this;
         }
 

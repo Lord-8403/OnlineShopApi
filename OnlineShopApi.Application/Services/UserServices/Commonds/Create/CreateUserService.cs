@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.UserServices.Commands.Create;
 using OnlineShopApi.Common.Security;
 using OnlineShopApi.Domain.Entities;
 using System;
@@ -25,12 +26,26 @@ namespace OnlineShopApi.Application.Services.UserServices.Commonds.Create
         public GenericResultDto CreateUser(CreateUserInputDto input)
         {
             var operationResult = new GenericResultDto();
-            var userExist = _mainContext.Users.SingleOrDefault(s => s.Email == input.Email);
-            var roleExist = _mainContext.Roles.SingleOrDefault(p => p.Id == input.Role);
 
-            if (userExist is not null)
+            var userEmailExist = _mainContext.Users.SingleOrDefault(s => s.Email == input.Email && !s.IsDeleted);
+            var userNameExist = _mainContext.Users.SingleOrDefault(s => s.Name == input.Name && !s.IsDeleted);
+            var userPhoneExist = _mainContext.Users.SingleOrDefault(s => s.Phone == input.Phone && !s.IsDeleted);
+
+            var roleExist = _mainContext.Roles.SingleOrDefault(p => p.Id == input.RoleId);
+
+            if (userEmailExist is not null)
             {
                 return operationResult.OperationFailed("Email already is exist!!");
+            }
+
+            if (userNameExist is not null)
+            {
+                return operationResult.OperationFailed("UserName is already exist!!");
+            }
+
+            if (userPhoneExist is not null)
+            {
+                return operationResult.OperationFailed("Phone is already exist!!");
             }
 
             if (roleExist is null)

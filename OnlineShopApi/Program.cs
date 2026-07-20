@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using MongoDB.Bson.IO;
 using OnlineShopApi.Application.Extensions;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
@@ -59,7 +60,7 @@ builder.Services.Configure<FileConfiguration>(d =>
 });
 
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 builder.Services.AddOpenApi();
 
 builder.Services.AddDbContext<MainContext>(option =>
@@ -79,11 +80,15 @@ builder.Services.AddApplicationServices();
 
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
+    options.AddPolicy("AllowFrontends", policy =>
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
+        policy.WithOrigins(
+            "https://adminpanel.eaonlineshop.ir",
+            "https://eaonlineshop.ir"
+        )
+        .AllowAnyMethod()
+        .AllowAnyHeader()
+        .AllowCredentials();
     });
 });
 
@@ -121,7 +126,7 @@ app.MapGet("/", context =>
     return Task.CompletedTask;
 });
 
-app.UseCors("AllowAll");
+app.UseCors("AllowFrontends");
 
 //app.UseHttpsRedirection();
 

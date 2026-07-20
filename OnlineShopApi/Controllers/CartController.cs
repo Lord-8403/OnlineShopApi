@@ -4,9 +4,11 @@ using OnlineShopApi.Application.Services.CartServices.Commands.AddToCart;
 using OnlineShopApi.Application.Services.CartServices.Commands.ChangeQuantity;
 using OnlineShopApi.Application.Services.CartServices.Commands.Pay;
 using OnlineShopApi.Application.Services.CartServices.Commands.RemoveFromCart;
+using OnlineShopApi.Application.Services.CartServices.Commands.UpdateOrderStatus;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetPayStatus;
 using OnlineShopApi.Application.Services.CartServices.Queries.GetUserCart;
+using OnlineShopApi.Application.Services.CartServices.Queries.ReadAllOrders;
 using OnlineShopApi.Common.Security;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
@@ -22,6 +24,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IRemoveFromCartService _removeFromCartService;
         private readonly IGetUserOrdersService _getUserOrdersService;
         private readonly IGetOrderItemsService _getOrderItemsService;
+        private readonly IUpdateOrderStatusService _updateOrderStatusService;
+        private readonly IReadAllOrdersService _readAllOrdersService;
 
         public CartController(
             IAddToCartService addToCartService,
@@ -30,7 +34,9 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             IChangeQuantityService changeQuantityService,
             IRemoveFromCartService removeFromCartService,
             IGetUserOrdersService getUserOrdersService,
-            IGetOrderItemsService getOrderItemsService)
+            IGetOrderItemsService getOrderItemsService,
+            IUpdateOrderStatusService updateOrderStatusService,
+            IReadAllOrdersService readAllOrdersService)
         {
             _addToCartService = addToCartService;
             _payService = payService;
@@ -39,6 +45,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _removeFromCartService = removeFromCartService;
             _getUserOrdersService = getUserOrdersService;
             _getOrderItemsService = getOrderItemsService;
+            _updateOrderStatusService = updateOrderStatusService;
+            _readAllOrdersService = readAllOrdersService;
         }
 
         [JwtAuthorize("AddToCart")]
@@ -92,6 +100,22 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult GetOrderItems([FromQuery] GetOrderItemsInputDto input)
         {
             var result = _getOrderItemsService.Get(input);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("UpdateOrderStatus")]
+        [HttpPut("UpdateOrderStatus")]
+        public IActionResult UpdateOrderStatus([FromBody] UpdateOrderStatusInputDto model)
+        {
+            var result = _updateOrderStatusService.UpdateOrderStatus(model);
+            return Ok(result);
+        }
+
+        [JwtAuthorize("ReadAllOrders")]
+        [HttpGet("ReadAllOrders")]
+        public IActionResult ReadAllOrders([FromQuery] ReadAllOrdersInputDto model)
+        {
+            var result = _readAllOrdersService.Orders(model);
             return Ok(result);
         }
     }

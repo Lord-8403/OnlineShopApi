@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopApi.Application.Interfaces;
+using OnlineShopApi.Application.Services.Auth.ForgotPass;
 using OnlineShopApi.Application.Services.UserServices.Commands.Create;
 using OnlineShopApi.Application.Services.UserServices.Commands.Update;
 using OnlineShopApi.Application.Services.UserServices.Queries.Get;
 using OnlineShopApi.Application.Services.UserServices.Queries.Read;
-using OnlineShopApi.Common.Security;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 {

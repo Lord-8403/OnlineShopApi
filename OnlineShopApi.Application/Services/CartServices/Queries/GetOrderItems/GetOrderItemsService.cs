@@ -27,9 +27,10 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems
             var items = _mainContext.OrderItems.Where(oi => oi.OrderId == input.OrderId)
                 .Select(o => new GetOrderItemsDto
                 {
+                    ProductId = o.Product.Id,
                     ProductName = o.Product.Name,
                     Quantity = o.Quantity,
-                    UnitPrice = o.UnitPrice,
+                    UnitPrice = o.UnitPrice
                 })
                 .ToList();
 
@@ -51,6 +52,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.GetOrderItems
 
     public class GetOrderItemsDto
     {
+        public string ProductId { get; set; }
         public int Quantity { get; set; }
         public decimal UnitPrice { get; set; }
         public string? ProductName { get; set; }

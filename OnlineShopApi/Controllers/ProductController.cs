@@ -1,19 +1,13 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OnlineShopApi.Application.Interfaces;
-using OnlineShopApi.Application.Services.CategoryServices.Commands.Create;
-using OnlineShopApi.Application.Services.CategoryServices.Commands.Edit;
 using OnlineShopApi.Application.Services.ProductServices.Commands.Create;
 using OnlineShopApi.Application.Services.ProductServices.Commands.Update;
-using OnlineShopApi.Application.Services.ProductServices.Commonds.Create;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.DefineDiscount;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Delete;
 using OnlineShopApi.Application.Services.ProductServices.Commonds.Update;
 using OnlineShopApi.Application.Services.ProductServices.Queries.Get;
+using OnlineShopApi.Application.Services.ProductServices.Queries.GetHomePage;
 using OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll;
-using OnlineShopApi.Common.Security;
-using OnlineShopApi.Application.Services.CommentServices.Commands.AddComment;
-using OnlineShopApi.Application.Services.CommentServices.Commands.EditComment;
-using OnlineShopApi.Application.Services.CommentServices.Queries.GetComments;
 
 namespace OnlineShopApi.Presentation.AdminPanel.Controllers
 {
@@ -29,6 +23,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         private readonly IUpdateProductEntityService _updateProductEntityService;
         private readonly IGetProductService _getProductService;
         private readonly IDefineDiscountService _defineDiscountService;
+        private readonly IGetHomePageService _getHomePageService;
         public ProductController(ICreateProductService createProductService,
             IReadProductService readProductService,
             IDeleteProductService deleteProductService,
@@ -36,7 +31,8 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             IUpdateProductService updateProductService,
             IUpdateProductEntityService updateProductEntityService,
             IGetProductService getProductService,
-            IDefineDiscountService defineDiscountService)
+            IDefineDiscountService defineDiscountService,
+            IGetHomePageService getHomePageService)
         {
             _createProductService = createProductService;
             _readProductService = readProductService;
@@ -46,6 +42,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             _updateProductEntityService = updateProductEntityService;
             _getProductService = getProductService;
             _defineDiscountService = defineDiscountService;
+            _getHomePageService = getHomePageService;
         }
 
         [JwtAuthorize("CreateProduct")]
@@ -56,7 +53,7 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
             return Ok(result);
         }
 
-        //[JwtAuthorize("ReadProduct")]
+        [JwtAuthorize("ReadProduct")]
         [HttpGet("ReadAll")]
         public IActionResult ReadAll([FromQuery] ReadProductInputDto model)
         {
@@ -108,6 +105,13 @@ namespace OnlineShopApi.Presentation.AdminPanel.Controllers
         public IActionResult DefineDiscount([FromBody] DefineDiscountInputDto model)
         {
             var result = _defineDiscountService.Define(model);
+            return Ok(result);
+        }
+
+        [HttpGet("GetProducts")]
+        public IActionResult GetProducts([FromQuery] GetHomePageInputDto filter)
+        {
+            var result = _getHomePageService.GetProducts(filter);
             return Ok(result);
         }
     }

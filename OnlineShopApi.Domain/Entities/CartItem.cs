@@ -15,6 +15,7 @@ namespace OnlineShopApi.Domain.Entities
         public string? ProductName { get; set; }
         public Product? Product { get; set; }
         public int Quantity { get; set; }
+        public Uri? Path { get; set; }
 
         [Precision(18, 4)]
         public decimal UnitPrice { get; set; }

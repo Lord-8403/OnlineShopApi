@@ -1,4 +1,5 @@
-﻿using OnlineShop.Common.GenericDtos;
+﻿using Microsoft.EntityFrameworkCore;
+using OnlineShop.Common.GenericDtos;
 using OnlineShopApi.Application.Interfaces;
 using OnlineShopApi.Domain.Entities;
 using System;
@@ -21,17 +22,21 @@ namespace OnlineShopApi.Application.Services.CategoryServices.Commands.Create
         {
             var operationResult = new GenericResultDto();
 
-            var category = _mainContext.Categories.SingleOrDefault(n => n.Name == input.Name);
+            var category = _mainContext.Categories.SingleOrDefault(n => n.Name == input.Name && !n.IsDeleted);
 
-            if(category is not null)
+            if (category is not null)
             {
                 return operationResult.OperationFailed("This category is already exist.");
             }
 
+            bool nullAssetId = string.IsNullOrWhiteSpace(input.AssetId);
+
             var newCategory = new Category
             {
                 Name = input.Name,
-                ParentId = !string.IsNullOrWhiteSpace(input.ParentId) ? input.ParentId : null
+                ParentId = input?.ParentId,
+                AssetId = nullAssetId ? null : input.AssetId,
+                Description = input?.Description
             };
 
             _mainContext.Categories.Add(newCategory);

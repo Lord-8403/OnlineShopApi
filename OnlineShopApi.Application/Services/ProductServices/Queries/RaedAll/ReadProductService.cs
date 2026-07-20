@@ -18,7 +18,9 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
         private readonly IMainContext _context;
         private readonly IGregorianDateToPersian _gregorianDateToPersian;
         private readonly FileConfiguration _file;
-        public ReadProductService(IMainContext context, IGregorianDateToPersian gregorianDateToPersian, IOptions<FileConfiguration> file)
+        public ReadProductService(IMainContext context,
+            IGregorianDateToPersian gregorianDateToPersian,
+            IOptions<FileConfiguration> file)
         {
             _context = context;
             _gregorianDateToPersian = gregorianDateToPersian;
@@ -26,7 +28,7 @@ namespace OnlineShopApi.Application.Services.ProductServices.Queries.RaedAll
         }
         public ReadProductOutputDto ReadAll(ReadProductInputDto model)
         {
-            var products = _context.Products.Include(p => p.Asset).Where(d => !d.IsDeleted).AsQueryable();
+            var products = _context.Products.Include(p => p.Asset).AsQueryable();
 
             var minPrice = products.Any() ? products.Min(p => p.Price) : 0;
             var maxPrice = products.Any() ? products.Max(p => p.Price) : 0;

@@ -44,6 +44,16 @@ namespace OnlineShopApi.Domain.Enums
         ResponseTicket = 35,
         ReadAllTickets = 36,
         ChangeStatusTicket = 37,
-        SetSubsetCategory = 38
+        SetSubsetCategory = 38,
+        Displacement = 39,
+        GetParents = 40,
+        GetChildren = 41,
+        DeleteCategory = 42,
+        ReadAllAssets = 43,
+        DeletePoster = 44,
+        UpdateOrderStatus = 45,
+        ReadAllOrders = 46,
+        SetContent = 47,
+        Me = 48
     }
 }

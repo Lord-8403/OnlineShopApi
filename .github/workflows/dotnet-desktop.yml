@@ -33,6 +33,6 @@ jobs:
       with:
         server: 185.252.29.62
         username: eaonline
-        password: ${{ secrets.FTP_PASSWORD }}
+        password: ErfanArsam7410?
         local-dir: publish/
         server-dir: /Back.Eaonlineshop.ir/ 

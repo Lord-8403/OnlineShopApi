@@ -10,6 +10,6 @@ namespace OnlineShopApi.Application.Interfaces
 {
     public interface IReadAllOrdersService
     {
-        public GenericResultDto<List<ReadAllOrdersDto>> Orders(ReadAllOrdersInputDto filter);
+        public GenericResultDto<ReadAllOrdersOutputDto> Orders(ReadAllOrdersInputDto filter);
     }
 }

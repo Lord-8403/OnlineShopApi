@@ -21,9 +21,9 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.ReadAllOrders
             _mainContext = mainContext;
         }
 
-        public GenericResultDto<List<ReadAllOrdersDto>> Orders(ReadAllOrdersInputDto filter)
+        public GenericResultDto<ReadAllOrdersOutputDto> Orders(ReadAllOrdersInputDto filter)
         {
-            var result = new GenericResultDto<List<ReadAllOrdersDto>>();
+            var result = new GenericResultDto<ReadAllOrdersOutputDto>();
 
             var orders = _mainContext.Orders.Include(o => o.User).AsQueryable();
 
@@ -48,7 +48,7 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.ReadAllOrders
 
             orders = orders.ToPaged(filter.PageNumber, filter.PageSize, out int RowsCount, out int PageStartRow);
 
-            var query = orders.Select(o => new ReadAllOrdersDto
+            var dtos = orders.Select(o => new ReadAllOrdersDto
             {
                 UserId = o.User.Id,
                 UserName = o.User.Name,
@@ -58,7 +58,15 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.ReadAllOrders
                 Status = o.Status
             }).ToList();
 
-            return result.OperationSuccessful(query, $"PageStartRow: {PageStartRow}\n RowsCount: {RowsCount}");
+            var query = new ReadAllOrdersOutputDto
+            {
+                Orders = dtos,
+                Filters = filter,
+                RowsCount = RowsCount,
+                PageStartRow = PageStartRow
+            };
+
+            return result.OperationSuccessful(query);
         }
     }
 
@@ -79,5 +87,13 @@ namespace OnlineShopApi.Application.Services.CartServices.Queries.ReadAllOrders
         public decimal TotalAmount { get; set; }
         public PayStatus Status { get; set; }
         public DateTime CreationTime { get; set; }
+    }
+
+    public class ReadAllOrdersOutputDto
+    {
+        public List<ReadAllOrdersDto>? Orders { get; set; }
+        public ReadAllOrdersInputDto? Filters { get; set; }
+        public int PageStartRow { get; set; }
+        public int RowsCount { get; set; }
     }
 }

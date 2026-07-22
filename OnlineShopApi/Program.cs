@@ -83,8 +83,8 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowFrontends", policy =>
     {
         policy.WithOrigins(
-            "https://adminpanel.eaonlineshop.ir",
-            "https://eaonlineshop.ir"
+            "http://adminpanel.eaonlineshop.ir",
+            "http://eaonlineshop.ir"
         )
         .AllowAnyMethod()
         .AllowAnyHeader()
